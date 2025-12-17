@@ -10,7 +10,6 @@ class CustomTextfield extends StatefulWidget {
   final IconData? prefixIcon;
   final IconData? suffixIcon;
 
-
   const CustomTextfield({
     super.key,
     required this.label,
@@ -34,7 +33,6 @@ class _CustomTextfieldState extends State<CustomTextfield> {
   void initState() {
     super.initState();
     _obscureText = widget.isPassword;
-    
   }
 
   @override
@@ -57,17 +55,18 @@ class _CustomTextfieldState extends State<CustomTextfield> {
                   lastDate: DateTime(2100),
                 );
 
-                if (pickedDate != null) {
-                  widget.controller.text =
-                      "${pickedDate.day}.${pickedDate.month}.${pickedDate.year}";
-                }
+                widget.controller.text =
+                    "${pickedDate?.day}.${pickedDate?.month}.${pickedDate?.year}";
               }
             : null,
         decoration: InputDecoration(
           labelText: widget.label,
           hintText: widget.hint,
           prefixIcon: widget.prefixIcon != null
-              ? Icon(widget.prefixIcon, color: const Color.fromARGB(255, 146, 163, 196))
+              ? Icon(
+                  widget.prefixIcon,
+                  color: const Color.fromARGB(255, 146, 163, 196),
+                )
               : null,
           suffixIcon: widget.isPassword
               ? IconButton(
@@ -82,15 +81,14 @@ class _CustomTextfieldState extends State<CustomTextfield> {
                   },
                 )
               : (widget.isDate
-                  ? const Icon(Icons.calendar_today, color: Color.fromARGB(255, 124, 123, 123))
-                  : null),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+                    ? const Icon(
+                        Icons.calendar_today,
+                        color: Color.fromARGB(255, 124, 123, 123),
+                      )
+                    : null),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
     );
   }
 }
-         
-   
