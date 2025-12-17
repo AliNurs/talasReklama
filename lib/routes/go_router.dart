@@ -7,10 +7,7 @@ import 'package:talas_jarnama/features/auth/presentation/pages/registration_page
 final GoRouter goRouter = GoRouter(
   initialLocation: '/login',
   routes: [
-    GoRoute(
-      path: '/login',
-      builder: (context, state) => const LoginPage(),
-    ),
+    GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
 
     GoRoute(
       path: '/registration',
@@ -22,9 +19,6 @@ final GoRouter goRouter = GoRouter(
       builder: (context, state) => const ForgotPassword(),
     ),
 
-    GoRoute(
-      path: '/home',
-      builder: (context, state) => const HomePage(),
-    ),
+    GoRoute(path: '/home', builder: (context, state) => const HomePage()),
   ],
 );
