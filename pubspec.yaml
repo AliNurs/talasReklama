@@ -44,8 +44,8 @@ flutter:
     - assets/images/
 
   
-  fonts:
-    - family: Roboto
+  # fonts:
+  #   - family: Roboto
   #     fonts:
   #       - asset: fonts/Schyler-Regular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
