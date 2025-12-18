@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:talas_jarnama/features/auth/domain/entities/favorites/favorite_entity.dart';
-import 'package:talas_jarnama/features/auth/presentation/bloc/favorites/favorites_state.dart';
+import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
+import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_state.dart';
 
 class FavoritesCubit extends Cubit<FavoritesState> {
   FavoritesCubit() : super(FavoritesInitial());
