@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
-import 'package:talas_jarnama/features/auth/domain/entities/favorites/favorite_entity.dart';
+import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
 
 class FavoriteItemCard extends StatelessWidget {
   final FavoriteEntity item;
@@ -82,7 +82,7 @@ class FavoriteItemCard extends StatelessWidget {
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.yellow,
-              foregroundColor: Colors.black,
+              foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(30),
