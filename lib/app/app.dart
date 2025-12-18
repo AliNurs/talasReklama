@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/favorites/pages/favorites_page.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 
 /*import 'package:talas_jarnama/routes/go_router.dart';
 
@@ -22,12 +23,12 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: const FavoritesPage(),
+      home: const ProfilePage(),
       theme: ThemeData(primarySwatch: Colors.amber),
     );
   }

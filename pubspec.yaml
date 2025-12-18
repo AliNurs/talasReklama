@@ -39,8 +39,7 @@ flutter:
 
  
   assets:
-    - assets/icons/png/
-    - assets/icons/svg/
+    - assets/icons/
     - assets/images/
 
   
