@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:talas_jarnama/core/core.dart';
+import 'package:go_router/go_router.dart';
+
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_cubit.dart';
@@ -112,10 +113,25 @@ class SearchPage extends StatelessWidget {
               return Scaffold(
                 backgroundColor: Colors.white,
 
-                appBar: const CustomAppBar(
-                  showBackButton: true,
-                  title: 'Поиск',
-                  titleStyle: AppTextStyles.price,
+                appBar: AppBar(
+                  leading: IconButton(
+                    onPressed: () {
+                      context.go('/main_nav_bar');
+                    },
+                    icon: Icon(Icons.arrow_back_ios, size: 32),
+                  ),
+                  title: const Text(
+                    'Поиск',
+
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  centerTitle: true,
+
+                  backgroundColor: Colors.white,
+                  elevation: 0,
                 ),
 
                 body: Center(

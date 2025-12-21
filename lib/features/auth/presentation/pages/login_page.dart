@@ -11,6 +11,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  bool isPasswordError = false;
+
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -23,13 +25,13 @@ class _LoginPageState extends State<LoginPage> {
           CustomTextfield(
             label: 'Email',
             hint: 'example@gmail.com',
-            controller: emailController,
+            controller: emailController, helperText: '', errorText: '',
           ),
           CustomTextfield(
             label: 'Password',
             hint: '********',
             controller: passwordController,
-            isPassword: true,
+            isPassword: true, helperText: '', errorText: '',
           ),
           SizedBox(height: 40),
           CustomButton(text: 'Enter', 

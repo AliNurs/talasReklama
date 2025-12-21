@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:talas_jarnama/core/core.dart';
+import 'package:go_router/go_router.dart';
+
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_cubit.dart';
 import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_state.dart';
 import 'package:talas_jarnama/features/favorite/presentation/widgets/widgets.dart';
@@ -17,7 +17,24 @@ class FavoritesPage extends StatelessWidget {
     if (isGuest) {
       return Scaffold(
         backgroundColor: Colors.white,
-        appBar: const CustomAppBar(showBackButton: true),
+
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: () {
+              context.go('/main_nav_bar');
+            },
+            icon: Icon(Icons.arrow_back_ios, size: 32),
+          ),
+          title: const Text(
+            'Сохранённые объявления',
+
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+
+          backgroundColor: Colors.white,
+          elevation: 0,
+        ),
 
         body: const Center(child: GuestScreen()),
       );
@@ -27,10 +44,23 @@ class FavoritesPage extends StatelessWidget {
       create: (_) => FavoritesCubit()..loadFavorites(),
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: const CustomAppBar(
-          showBackButton: true,
-          title: 'Сохранённые объявления',
-          titleStyle: AppTextStyles.price,
+
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: () {
+              context.go('/main_nav_bar');
+            },
+            icon: Icon(Icons.arrow_back_ios, size: 32),
+          ),
+          title: const Text(
+            'Сохранённые объявления',
+
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+
+          backgroundColor: Colors.white,
+          elevation: 0,
         ),
 
         body: BlocBuilder<FavoritesCubit, FavoritesState>(
