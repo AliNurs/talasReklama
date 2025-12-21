@@ -14,9 +14,7 @@ class FavoriteEntity {
     this.oldPrice,
     this.discount,
   });
-
-  // ignore: non_constant_identifier_names
-  FavoriteEntitycopyWith({
+  FavoriteEntity copyWith({
     String? id,
     String? imageUrl,
     String? title,
@@ -33,14 +31,4 @@ class FavoriteEntity {
       discount: discount ?? this.discount,
     );
   }
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is FavoriteEntity &&
-          runtimeType == other.runtimeType &&
-          id == other.id;
-
-  @override
-  int get hashCode => id.hashCode;
 }

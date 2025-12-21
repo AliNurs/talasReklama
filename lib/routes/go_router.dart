@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/auth_wrapper_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/entry_page.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/home_page.dart';
+
 import 'package:talas_jarnama/features/auth/presentation/pages/login_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/registration_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/sms_page.dart';
@@ -49,6 +49,6 @@ final GoRouter goRouter = GoRouter(
       builder: (context, state) => const EntryPage(),
     ),
 
-    GoRoute(path: '/home', builder: (context, state) => const HomePage()),
+    // GoRoute(path: '/home', builder: (context, state) => const HomePage()),
   ],
 );

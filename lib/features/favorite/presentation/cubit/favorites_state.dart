@@ -1,4 +1,4 @@
-import 'package:talas_jarnama/features/auth/domain/entities/favorites/favorite_entity.dart';
+import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
 
 abstract class FavoritesState {}
 

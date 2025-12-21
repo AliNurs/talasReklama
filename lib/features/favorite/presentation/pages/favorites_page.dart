@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
-import 'package:talas_jarnama/features/auth/presentation/bloc/favorites/favorites_cubit.dart';
-import 'package:talas_jarnama/features/auth/presentation/bloc/favorites/favorites_state.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/favorites/widgets/widgets.dart';
+import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_cubit.dart';
+import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_state.dart';
+import 'package:talas_jarnama/features/favorite/presentation/widgets/widgets.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({Key? key}) : super(key: key);
