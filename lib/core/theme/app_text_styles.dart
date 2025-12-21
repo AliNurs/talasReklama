@@ -27,6 +27,12 @@ class AppTextStyles {
     color: Colors.black,
     fontWeight: FontWeight.bold,
   );
+  static final button = TextStyle(
+    fontSize: 16,
+    fontFamily: 'Nunito',
+    color: Colors.white,
+    fontWeight: FontWeight.bold,
+  );
   static final nunito16 = TextStyle(
     fontSize: 16,
     fontFamily: 'Nunito',
@@ -49,10 +55,6 @@ class AppTextStyles {
     decoration: TextDecoration.lineThrough,
     decorationColor: Colors.red,
   );
-  static const TextStyle button = TextStyle(
-    fontFamily: 'Nunito',
-    fontSize: 16,
-    fontWeight: FontWeight.normal,
-    color: Colors.white,
-  );
+
+  static TextStyle? get nunito20w700 => null;
 }

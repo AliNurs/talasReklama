@@ -15,7 +15,7 @@ class CustomBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 80,
+      height: 75,
       child: CustomPaint(
         painter: MyShape(),
         child: Padding(

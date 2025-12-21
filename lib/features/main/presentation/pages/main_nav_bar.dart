@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
 import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/add_news_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
@@ -35,7 +35,7 @@ class _MainNavBarState extends State<MainNavBar> {
         children: const [
           HomePage(),
           SearchPage(),
-          SizedBox(), // 👈 ортосу FAB үчүн
+          CreateAdPage(), // 👈 ортосу FAB үчүн
           ChatPage(),
           ProfilePage(),
         ],
@@ -45,8 +45,8 @@ class _MainNavBarState extends State<MainNavBar> {
       floatingActionButton: Transform.translate(
         offset: const Offset(0, -2),
         child: SizedBox(
-          width: 76,
-          height: 76,
+          width: 60,
+          height: 60,
           child: FloatingActionButton(
             heroTag: null,
             shape: const CircleBorder(),
@@ -56,7 +56,7 @@ class _MainNavBarState extends State<MainNavBar> {
               Navigator.push(
                 context,
                 PageRouteBuilder(
-                  pageBuilder: (_, __, ___) => const AddNewsPage(),
+                  pageBuilder: (_, __, ___) => const CreateAdPage(),
                   transitionDuration: Duration.zero,
                   reverseTransitionDuration: Duration.zero,
                 ),

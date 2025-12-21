@@ -105,7 +105,6 @@ class _SmsPageState extends State<SmsPage> {
               },
             ),
           ),
-          
 
           const SizedBox(height: 16),
 

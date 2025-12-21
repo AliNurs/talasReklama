@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_cubit.dart';
 import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_state.dart';
 import 'package:talas_jarnama/features/favorite/presentation/widgets/widgets.dart';
@@ -13,37 +14,55 @@ class FavoritesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ============= ЭКРАН ДЛЯ ГОСТЯ =============
     if (isGuest) {
       return Scaffold(
         backgroundColor: Colors.white,
+
         appBar: AppBar(
+          leading: IconButton(
+            onPressed: () {
+              context.go('/main_nav_bar');
+            },
+            icon: Icon(Icons.arrow_back_ios, size: 32),
+          ),
+          title: const Text(
+            'Сохранённые объявления',
+
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+
           backgroundColor: Colors.white,
           elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.pop(context),
-          ),
         ),
+
         body: const Center(child: GuestScreen()),
       );
     }
-    // ============= ОБЫЧНЫЙ ЭКРАН ИЗБРАННОГО =============
+
     return BlocProvider(
       create: (_) => FavoritesCubit()..loadFavorites(),
       child: Scaffold(
         backgroundColor: Colors.white,
+
         appBar: AppBar(
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () {
+              context.go('/main_nav_bar');
+            },
+            icon: Icon(Icons.arrow_back_ios, size: 32),
           ),
-          title: Text('Сохранённые объявления', style: AppTextStyles.price),
+          title: const Text(
+            'Сохранённые объявления',
+
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ),
           centerTitle: true,
+
           backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
           elevation: 0,
         ),
+
         body: BlocBuilder<FavoritesCubit, FavoritesState>(
           builder: (context, state) {
             if (state is FavoritesLoading) {
@@ -75,7 +94,7 @@ class FavoritesPage extends StatelessWidget {
                           child: const Text(
                             'Очистить всё',
                             style: TextStyle(
-                              color: AppColors.yellow,
+                              color: AppColors.primary,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),

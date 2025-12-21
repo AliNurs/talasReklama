@@ -12,8 +12,11 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text(
           'Талас реклама',
+
           style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
+        centerTitle: true,
+
         backgroundColor: Colors.white,
         elevation: 0,
         actions: [

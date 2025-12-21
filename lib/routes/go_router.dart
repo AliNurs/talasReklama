@@ -6,16 +6,21 @@ import 'package:talas_jarnama/features/auth/presentation/pages/entry_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/login_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/registration_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/sms_page.dart';
+
+import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
 import 'package:talas_jarnama/features/detail/presentation/pages/detail_page.dart';
+import 'package:talas_jarnama/features/favorite/presentation/pages/favorites_page.dart';
 import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/pages/splash_page.dart';
+import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
 import 'package:talas_jarnama/injection_container.dart';
 
 final GoRouter goRouter = GoRouter(
   initialLocation: '/splash',
+
   routes: [
     GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
 
@@ -49,6 +54,17 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       path: '/main_nav_bar',
       builder: (context, state) => const MainNavBar(),
+    ),
+
+    GoRoute(path: '/home', builder: (context, state) => const HomePage()),
+    GoRoute(path: '/search', builder: (context, state) => const SearchPage()),
+    GoRoute(
+      path: '/favorite',
+      builder: (context, state) => const FavoritesPage(),
+    ),
+    GoRoute(
+      path: '/createadpage',
+      builder: (context, state) => const CreateAdPage(),
     ),
   ],
 );

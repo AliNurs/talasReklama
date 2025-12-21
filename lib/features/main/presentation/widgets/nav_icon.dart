@@ -23,8 +23,8 @@ class NavIcon extends StatelessWidget {
       onTap: () => onTap(index),
       child: SvgPicture.asset(
         icon,
-        width: 34,
-        height: 34,
+        width: 24,
+        height: 24,
         colorFilter: ColorFilter.mode(
           isActive ? AppColors.primary : Colors.grey,
           BlendMode.srcIn,
