@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/add_news_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/profil_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/user_page.dart';
+import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
 
 class MainNavBar extends StatefulWidget {
-  const MainNavBar({Key? key}) : super(key: key);
+  const MainNavBar({super.key});
 
   @override
   State<MainNavBar> createState() => _MainNavBarState();
@@ -35,8 +36,8 @@ class _MainNavBarState extends State<MainNavBar> {
           HomePage(),
           SearchPage(),
           SizedBox(), // 👈 ортосу FAB үчүн
-          UserPage(),
-          ProfilPage(),
+          ChatPage(),
+          ProfilePage(),
         ],
       ),
 
@@ -49,7 +50,7 @@ class _MainNavBarState extends State<MainNavBar> {
           child: FloatingActionButton(
             heroTag: null,
             shape: const CircleBorder(),
-            backgroundColor: Colors.orange,
+            backgroundColor: AppColors.primary,
             elevation: 0,
             onPressed: () {
               Navigator.push(

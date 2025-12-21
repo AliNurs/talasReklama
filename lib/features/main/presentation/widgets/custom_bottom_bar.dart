@@ -23,7 +23,6 @@ class CustomBottomBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-
               NavIcon(
                 icon: 'assets/icons/home.svg',
                 index: 0,

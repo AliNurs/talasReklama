@@ -8,6 +8,12 @@ class AppTextStyles {
     color: Colors.black,
   );
 
+  static final h2 = TextStyle(
+    fontSize: 20,
+    fontFamily: 'Montserrat',
+    fontWeight: FontWeight.bold,
+    color: Colors.black,
+  );
   static final body = TextStyle(fontFamily: 'Nunito', fontSize: 14);
   static final nunito24 = TextStyle(
     fontSize: 24,
@@ -27,15 +33,15 @@ class AppTextStyles {
     color: Colors.black,
     fontWeight: FontWeight.normal,
   );
-  
+
   static const TextStyle price = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 16,
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  
- static const TextStyle oldPrice = TextStyle(
+
+  static const TextStyle oldPrice = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 16,
     fontWeight: FontWeight.bold,
@@ -48,7 +54,5 @@ class AppTextStyles {
     fontSize: 16,
     fontWeight: FontWeight.normal,
     color: Colors.white,
-    
   );
-  
 }

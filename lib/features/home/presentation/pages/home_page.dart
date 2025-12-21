@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/home/presentation/widgets/build_ad_grid.dart';
 
 class HomePage extends StatelessWidget {
@@ -31,7 +32,7 @@ class HomePage extends StatelessWidget {
           // Жөн гана жүктөө имитациясы
           await Future.delayed(const Duration(seconds: 1));
         },
-        color: Colors.orange,
+        color: AppColors.primary,
         child: Padding(
           padding: const EdgeInsets.only(top: 16),
           child: BuildAdGrid(ads: List.generate(10, (index) => "Ad $index")),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class NavIcon extends StatelessWidget {
   final String icon;
@@ -25,7 +26,7 @@ class NavIcon extends StatelessWidget {
         width: 34,
         height: 34,
         colorFilter: ColorFilter.mode(
-          isActive ? Colors.orange : Colors.grey,
+          isActive ? AppColors.primary : Colors.grey,
           BlendMode.srcIn,
         ),
       ),
