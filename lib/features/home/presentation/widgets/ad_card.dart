@@ -11,14 +11,19 @@ class AdCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 1. Сүрөт
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: AspectRatio(
-            aspectRatio: 1,
-            child: Image.network(
-              'https://st4.depositphotos.com/12985790/23615/i/450/depositphotos_236157110-stock-photo-cropped-view-male-photographer-writing.jpg',
-              fit: BoxFit.cover,
-              width: 167,
+        GestureDetector(
+          onTap: () {
+            context.go('/detail');
+          },
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Image.network(
+                'https://st4.depositphotos.com/12985790/23615/i/450/depositphotos_236157110-stock-photo-cropped-view-male-photographer-writing.jpg',
+                fit: BoxFit.cover,
+                width: 167,
+              ),
             ),
           ),
         ),

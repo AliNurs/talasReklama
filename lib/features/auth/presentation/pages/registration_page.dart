@@ -1,4 +1,7 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_text_field.dart';
 
@@ -13,61 +16,99 @@ class _RegistrationPageState extends State<RegistrationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: AppBar(
+        backgroundColor: AppColors.white,
+        title: Text('Регистрация'),
+        centerTitle: true,
+        leading: Icon(Icons.arrow_back_ios_new_outlined),
+      ),
       body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.only(left: 20),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  const Padding(
-                    padding: const EdgeInsets.only(left: 20),
-                    child: Text('Create an \naccount'),
-                  ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
 
-                  const SizedBox(height: 30),
-
-                  CustomTextfield(
-                    label: 'user name',
-                    hint: 'email',
-                    controller: TextEditingController(),
-                    prefixIcon: Icons.email,
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  CustomTextfield(
-                    label: 'password',
-                    hint: '**********',
-                    controller: TextEditingController(),
-                    prefixIcon: Icons.lock,
-                    isPassword: true,
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  CustomTextfield(
-                    label: 'confirm password',
-                    hint: '**********',
-                    controller: TextEditingController(),
-                    prefixIcon: Icons.lock,
-                    isPassword: true,
-                  ),
-
-                  const SizedBox(height: 30),
-
-                  CustomButton(
-                    text: 'Create Account',
-                    backgroundColor: Colors.amber,
-                    foregroundColor: Colors.black87,
-                    onPressed: () {
-                      // context.go('/home');
-                    },
-                  ),
-                ],
+              CustomTextfield(
+                label: 'Фамилия',
+                hint: 'Введите фамилию',
+                controller: TextEditingController(),
               ),
-            ),
+
+              const SizedBox(height: 12),
+
+              CustomTextfield(
+                label: 'Имя',
+                hint: 'Введите имя',
+                controller: TextEditingController(),
+              ),
+
+              const SizedBox(height: 12),
+
+              CustomTextfield(
+                label: 'Номер телефона',
+                hint: '+996',
+                controller: TextEditingController(),
+              ),
+
+              const SizedBox(height: 12),
+
+              CustomTextfield(
+                label: 'Пароль',
+                hint: '********',
+                isPassword: true,
+                helperText: 'Минимум 8 символов, одна цифра и одна заглавная',
+                prefixIcon: Icons.lock,
+                controller: TextEditingController(),
+              ),
+
+              const SizedBox(height: 12),
+
+              CustomTextfield(
+                label: 'Повторите пароль',
+                hint: '********',
+                isPassword: true,
+                prefixIcon: Icons.lock,
+                controller: TextEditingController(),
+              ),
+
+              const SizedBox(height: 32),
+
+              CustomButton(
+                text: 'Зарегистрироваться',
+                onPressed: () {
+                  context.go('/main_nav_bar');
+                },
+                backgroundColor: AppColors.secondary,
+                foregroundColor: AppColors.white,
+              ),
+
+              const SizedBox(height: 16),
+
+              Center(
+                child: RichText(
+                  text: TextSpan(
+                    text: 'Уже есть аккаунт? ',
+                    style: const TextStyle(color: Colors.black),
+                    children: [
+                      TextSpan(
+                        text: 'Войти',
+                        style: const TextStyle(
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            context.go('/login');
+                          },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
