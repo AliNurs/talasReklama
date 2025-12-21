@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppTextStyles {
@@ -9,15 +8,47 @@ class AppTextStyles {
     color: Colors.black,
   );
 
-
-  static final body = TextStyle(
-    fontSize: 18,
+  static final body = TextStyle(fontFamily: 'Nunito', fontSize: 14);
+  static final nunito24 = TextStyle(
+    fontSize: 24,
+    fontFamily: 'Nunito',
+    color: Colors.black,
+    fontWeight: FontWeight.normal,
   );
-
-  static final nunito = TextStyle(
+  static final nunito24Bold = TextStyle(
+    fontSize: 24,
+    fontFamily: 'Nunito',
+    color: Colors.black,
+    fontWeight: FontWeight.bold,
+  );
+  static final nunito16 = TextStyle(
     fontSize: 16,
     fontFamily: 'Nunito',
     color: Colors.black,
     fontWeight: FontWeight.normal,
   );
+  
+  static const TextStyle price = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: Colors.black,
+  );
+  
+ static const TextStyle oldPrice = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: Colors.red,
+    decoration: TextDecoration.lineThrough,
+    decorationColor: Colors.red,
+  );
+  static const TextStyle button = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16,
+    fontWeight: FontWeight.normal,
+    color: Colors.white,
+    
+  );
+  
 }

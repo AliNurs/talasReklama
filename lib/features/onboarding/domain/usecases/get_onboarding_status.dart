@@ -6,7 +6,7 @@ class GetOnboardingStatus {
 
   GetOnboardingStatus(this.repository);
 
-  OnboardingEntity call() {
+  Future<OnboardingEntity> call() {
     return repository.getStatus();
   }
 }

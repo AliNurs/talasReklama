@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'package:talas_jarnama/routes/go_router.dart';
 
-class MyApp extends StatelessWidget {
+ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
@@ -9,10 +10,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: goRouter,
-      
-      theme: ThemeData(
-        
-      ),
+      theme: ThemeData(),
     );
   }
 }
+
+
+
+ 
+

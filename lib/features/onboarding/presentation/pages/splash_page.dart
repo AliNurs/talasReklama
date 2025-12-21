@@ -25,7 +25,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(AppColors.whiteColor),
+      backgroundColor: AppColors.white,
       body: Stack(
         children: [
           Positioned(
@@ -40,11 +40,11 @@ class _SplashPageState extends State<SplashPage> {
               children: [
                 Image.asset('assets/images/image 1.png', width: 375,height: 375,),
                 SizedBox(height: 16),
-                Text('Издегенин табасын!',
+                Text('Издегениң табасын!',
                   style: TextStyle(
                     fontSize: 24,
                     
-                    color: Color(AppColors.blackColor),
+                    color: AppColors.black,
                   ),
                 ),
               ],

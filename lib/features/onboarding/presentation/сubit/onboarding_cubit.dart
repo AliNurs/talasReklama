@@ -10,8 +10,8 @@ class OnboardingCubit extends Cubit<OnboardingEntity> {
   OnboardingCubit(this.getStatus, this.setComplete)
       : super(OnboardingEntity(isCompleted: false));
 
-  void checkStatus() {
-    emit(getStatus());
+  Future<void> checkStatus() async {
+    emit(await getStatus());
   }
 
   Future<void> complete() async {

@@ -8,13 +8,13 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   OnboardingRepositoryImpl(this.local);
 
   @override
-  OnboardingEntity getStatus() {
-    final status = local.getStatus();
-    return OnboardingEntity(isCompleted: status);
+  Future<OnboardingEntity> getStatus() async {
+    final completed = await local.isCompleted();
+    return OnboardingEntity(isCompleted: completed);
   }
 
   @override
-  Future<void> setCompleted() {
-    return local.setCompleted();
+  Future<void> setCompleted() async {
+    await local.setCompleted();
   }
 }
