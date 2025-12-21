@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
+import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class DetailPage extends StatefulWidget {
@@ -30,6 +30,10 @@ class _DetailPageState extends State<DetailPage> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
+           onPressed: () => Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => MainNavBar()),
+          ),
           icon: SvgPicture.asset(
             'assets/icons/back.svg',
             colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
