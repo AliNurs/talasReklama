@@ -79,7 +79,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
               CustomButton(
                 text: 'Зарегистрироваться',
                 onPressed: () {
-                  context.go('/home');
+                  context.go('/main_nav_bar');
                 },
                 backgroundColor: AppColors.secondary,
                 foregroundColor: AppColors.white,

@@ -14,8 +14,8 @@ class _DetailPageState extends State<DetailPage> {
 
   final List<String> images = [
     'assets/images/leptop.png',
-    'assets/images/math.png',
-    'assets/images/leptop3.png',
+    'assets/images/leptop.png',
+    'assets/images/leptop.png',
   ];
 
   @override
@@ -30,10 +30,7 @@ class _DetailPageState extends State<DetailPage> {
         leading: IconButton(
           icon: SvgPicture.asset(
             'assets/icons/back.svg',
-            colorFilter: const ColorFilter.mode(
-              Colors.black,
-              BlendMode.srcIn,
-            ),
+            colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -71,10 +68,7 @@ class _DetailPageState extends State<DetailPage> {
                     });
                   },
                   itemBuilder: (context, index) {
-                    return Image.asset(
-                      images[index],
-                      fit: BoxFit.cover,
-                    );
+                    return Image.asset(images[index], fit: BoxFit.cover);
                   },
                 ),
               ),
@@ -159,16 +153,20 @@ class _DetailPageState extends State<DetailPage> {
 
                     const Text(
                       'Сдается офисное помещение в центре Таласа',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
 
                     const SizedBox(height: 8),
 
                     Row(
                       children: const [
-                        Text('Категория: ',
-                            style: TextStyle(color: Colors.grey)),
+                        Text(
+                          'Категория: ',
+                          style: TextStyle(color: Colors.grey),
+                        ),
                         Text('Офис, аренда квартир'),
                       ],
                     ),
@@ -192,8 +190,7 @@ class _DetailPageState extends State<DetailPage> {
 
                     Row(
                       children: const [
-                        Text('Создано: ',
-                            style: TextStyle(color: Colors.grey)),
+                        Text('Создано: ', style: TextStyle(color: Colors.grey)),
                         Text('12.12.2022'),
                       ],
                     ),
@@ -202,8 +199,10 @@ class _DetailPageState extends State<DetailPage> {
 
                     Row(
                       children: const [
-                        Text('Местоположение: ',
-                            style: TextStyle(color: Colors.grey)),
+                        Text(
+                          'Местоположение: ',
+                          style: TextStyle(color: Colors.grey),
+                        ),
                         Text('Город Бишкек'),
                       ],
                     ),
@@ -221,8 +220,9 @@ class _DetailPageState extends State<DetailPage> {
                       children: [
                         const CircleAvatar(
                           radius: 22,
-                          backgroundImage:
-                              NetworkImage('https://i.pravatar.cc/150'),
+                          backgroundImage: NetworkImage(
+                            'https://i.pravatar.cc/150',
+                          ),
                         ),
                         const SizedBox(width: 12),
                         const Expanded(
@@ -232,18 +232,15 @@ class _DetailPageState extends State<DetailPage> {
                           ),
                         ),
                         IconButton(
-                          icon:
-                              const Icon(Icons.call, color: Colors.green),
+                          icon: const Icon(Icons.call, color: Colors.green),
                           onPressed: () {},
                         ),
                         IconButton(
-                          icon: const Icon(Icons.message,
-                              color: Colors.green),
+                          icon: const Icon(Icons.message, color: Colors.green),
                           onPressed: () {},
                         ),
                         IconButton(
-                          icon:
-                              const Icon(Icons.send, color: Colors.blue),
+                          icon: const Icon(Icons.send, color: Colors.blue),
                           onPressed: () {},
                         ),
                       ],

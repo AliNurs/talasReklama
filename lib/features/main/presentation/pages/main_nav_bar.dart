@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
+import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/add_news_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/profil_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/user_page.dart';
@@ -31,7 +31,13 @@ class _MainNavBarState extends State<MainNavBar> {
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
-        children: const [SearchPage(), SizedBox(), UserPage(), ProfilPage()],
+        children: const [
+          HomePage(),
+          SearchPage(),
+          SizedBox(), // 👈 ортосу FAB үчүн
+          UserPage(),
+          ProfilPage(),
+        ],
       ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
