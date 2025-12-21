@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
 import 'package:talas_jarnama/features/profile/widgets/announcement_widget.dart';
@@ -21,7 +20,9 @@ class ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
         ),
         title: Text(
@@ -34,76 +35,78 @@ class ProfilePageState extends State<ProfilePage> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(
-          left: 24,
-          top: 20,
-          right: 24,
-          bottom: 25,
-        ),
-        child: Column(
-          children: [
-            ListTile(
-              leading: CircleAvatar(
-                backgroundColor: AppColors.white,
-                child: Image.asset(
-                  'assets/icons/person.png',
-                  width: 60,
-                  height: 60,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 24,
+            top: 20,
+            right: 24,
+            bottom: 70,
+          ),
+          child: Column(
+            children: [
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: AppColors.white,
+                  child: Image.asset(
+                    'assets/icons/person.png',
+                    width: 60,
+                    height: 60,
+                  ),
+                ),
+                title: Text(
+                  "Аман Аманов",
+                  style: TextStyle(
+                    color: AppColors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                subtitle: Text(
+                  "+996 700 123 456",
+                  style: TextStyle(color: AppColors.black, fontSize: 11),
                 ),
               ),
-              title: Text(
-                "Аман Аманов",
-                style: TextStyle(
-                  color: AppColors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+              SizedBox(height: 24),
+              ButtonWidget(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => EditProfilePage()),
+                  );
+                },
+                iconPath: 'assets/icons/pencil.png',
+                text: "Редактировать профиль",
+                textColor: AppColors.black,
+                iconColor: AppColors.black,
               ),
-              subtitle: Text(
-                "+996 700 123 456",
-                style: TextStyle(color: AppColors.black, fontSize: 11),
+              SizedBox(height: 8),
+              ButtonWidget(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => NotificationPage()),
+                  );
+                },
+                iconPath: 'assets/icons/notification.png',
+                text: "Уведомления",
+                textColor: AppColors.black,
+                iconColor: AppColors.black,
               ),
-            ),
-            SizedBox(height: 24),
-            ButtonWidget(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => EditProfilePage()),
-                );
-              },
-              iconPath: 'assets/icons/pencil.png',
-              text: "Редактировать профиль",
-              textColor: AppColors.black,
-              iconColor: AppColors.black,
-            ),
-            SizedBox(height: 8),
-            ButtonWidget(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => NotificationPage()),
-                );
-              },
-              iconPath: 'assets/icons/notification.png',
-              text: "Уведомления",
-              textColor: AppColors.black,
-              iconColor: AppColors.black,
-            ),
-            SizedBox(height: 8),
-            ButtonWidget(
-              onPressed: () {
-                _showDialog(context);
-              },
-              iconPath: 'assets/icons/rightbar_close.png',
-              text: "Выйти",
-              textColor: AppColors.red,
-              iconColor: AppColors.red,
-            ),
-            SizedBox(height: 25),
-            noAds ? AnnoucementWidget() : NoAnnouncementWidget(),
-          ],
+              SizedBox(height: 8),
+              ButtonWidget(
+                onPressed: () {
+                  _showDialog(context);
+                },
+                iconPath: 'assets/icons/rightbar_close.png',
+                text: "Выйти",
+                textColor: AppColors.red,
+                iconColor: AppColors.red,
+              ),
+              SizedBox(height: 25),
+              noAds ? AnnoucementWidget() : NoAnnouncementWidget(),
+            ],
+          ),
         ),
       ),
     );

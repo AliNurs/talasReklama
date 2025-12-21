@@ -73,7 +73,7 @@ class AdCard extends StatelessWidget {
               context.go('/favorites');
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.yellow,
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: const StadiumBorder(),
