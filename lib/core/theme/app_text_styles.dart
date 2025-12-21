@@ -43,4 +43,6 @@ class AppTextStyles {
     decoration: TextDecoration.lineThrough,
     decorationColor: Colors.red,
   );
+
+  static TextStyle? get nunito20w700 => null;
 }

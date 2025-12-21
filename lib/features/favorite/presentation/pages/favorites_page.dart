@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:talas_jarnama/core/core.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_cubit.dart';
@@ -13,37 +14,25 @@ class FavoritesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ============= ЭКРАН ДЛЯ ГОСТЯ =============
     if (isGuest) {
       return Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
+        appBar: const CustomAppBar(showBackButton: true),
+
         body: const Center(child: GuestScreen()),
       );
     }
-    // ============= ОБЫЧНЫЙ ЭКРАН ИЗБРАННОГО =============
+
     return BlocProvider(
       create: (_) => FavoritesCubit()..loadFavorites(),
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          title: Text('Сохранённые объявления', style: AppTextStyles.price),
-          centerTitle: true,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 0,
+        appBar: const CustomAppBar(
+          showBackButton: true,
+          title: 'Сохранённые объявления',
+          titleStyle: AppTextStyles.price,
         ),
+
         body: BlocBuilder<FavoritesCubit, FavoritesState>(
           builder: (context, state) {
             if (state is FavoritesLoading) {
@@ -75,7 +64,7 @@ class FavoritesPage extends StatelessWidget {
                           child: const Text(
                             'Очистить всё',
                             style: TextStyle(
-                              color: AppColors.yellow,
+                              color: AppColors.primary,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
