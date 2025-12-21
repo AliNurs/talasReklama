@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class DetailPage extends StatefulWidget {
@@ -34,9 +34,7 @@ class _DetailPageState extends State<DetailPage> {
             'assets/icons/back.svg',
             colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
           ),
-          onPressed: () {
-            context.go('/main_nav_bar');
-          },
+
         ),
         actions: [
           IconButton(
