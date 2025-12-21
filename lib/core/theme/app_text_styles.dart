@@ -27,15 +27,15 @@ class AppTextStyles {
     color: Colors.black,
     fontWeight: FontWeight.normal,
   );
-  // Специально для цены — большой и жирный
+  
   static const TextStyle price = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 16,
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  // Специально для скидки — красный + жирный
-  static const TextStyle oldPrice = TextStyle(
+  
+ static const TextStyle oldPrice = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 16,
     fontWeight: FontWeight.bold,
@@ -43,4 +43,12 @@ class AppTextStyles {
     decoration: TextDecoration.lineThrough,
     decorationColor: Colors.red,
   );
+  static const TextStyle button = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16,
+    fontWeight: FontWeight.normal,
+    color: Colors.white,
+    
+  );
+  
 }

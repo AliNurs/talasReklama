@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/home_page.dart';
+
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
 import 'package:talas_jarnama/features/profile/widgets/announcement_widget.dart';
@@ -133,10 +133,10 @@ class ProfilePageState extends State<ProfilePage> {
               ),
             ),
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => HomePage()),
-              );
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(builder: (context) => HomePage()),
+              // );
             },
             child: const Text(
               "Выйти",

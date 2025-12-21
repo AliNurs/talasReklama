@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/home_page.dart';
+
 import 'package:talas_jarnama/features/main/presentation/pages/add_news_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/profil_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/user_page.dart';
@@ -31,14 +31,7 @@ class _MainNavBarState extends State<MainNavBar> {
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
-        children: const [
-          HomePage(),
-          SearchPage(),
-          SizedBox(), // 👈 ортосу FAB үчүн
-          UserPage(),
-          ProfilPage(),
-
-        ],
+        children: const [SearchPage(), SizedBox(), UserPage(), ProfilPage()],
       ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -54,13 +47,13 @@ class _MainNavBarState extends State<MainNavBar> {
             elevation: 0,
             onPressed: () {
               Navigator.push(
-  context,
-  PageRouteBuilder(
-    pageBuilder: (_, __, ___) => const AddNewsPage(),
-    transitionDuration: Duration.zero,
-    reverseTransitionDuration: Duration.zero,
-  ),
-);
+                context,
+                PageRouteBuilder(
+                  pageBuilder: (_, __, ___) => const AddNewsPage(),
+                  transitionDuration: Duration.zero,
+                  reverseTransitionDuration: Duration.zero,
+                ),
+              );
             },
             child: SvgPicture.asset(
               'assets/icons/plus.svg',
@@ -75,10 +68,10 @@ class _MainNavBarState extends State<MainNavBar> {
         ),
       ),
 
-      bottomNavigationBar:  CustomBottomBar(
-  currentIndex: _currentIndex,
-  onTap: _onItemTapped,
-),
+      bottomNavigationBar: CustomBottomBar(
+        currentIndex: _currentIndex,
+        onTap: _onItemTapped,
+      ),
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:go_router/go_router.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_text_field.dart';
 
@@ -14,52 +14,34 @@ class ForgotPassword extends StatefulWidget {
 class _ForgotPasswordState extends State<ForgotPassword> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.only(left: 20),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(left: 20),
-                    child: Text('Forgot\nPassword'),
-                  ),
-                  SizedBox(height: 200),
-                  CustomTextfield(
-                    label: 'email',
-                    hint: 'enter your email',
-                    controller: TextEditingController(),
-                    prefixIcon: Icons.mail,
-                  ),
-                  SizedBox(height: 20),
-                  CustomButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          duration: Duration(seconds: 1),
-                          content: Text(
-                            '* We will send you a message to set or reset your new password',
-                          ),
-                        ),
-                      );
+    return  Scaffold(
+      backgroundColor: AppColors.white,
+       appBar: AppBar(
+        backgroundColor: AppColors.white,
+        title: Text('Забыли пароль?'),
+        centerTitle: true,
+        leading: Icon(Icons.arrow_back_ios_new_outlined),
+      ),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Image.asset('assets/images/1.jpg'),
+          const SizedBox(height: 12),
 
-                      Future.delayed(Duration(seconds: 1), () {
-                       
-                        context.go('/login');
-                      });
-                    },
-                    text: 'Submit',
-                    backgroundColor: Colors.amber,
-                    foregroundColor: Colors.black87,
-                  ),
-                ],
+              CustomTextfield(
+                label: 'Номер телефона',
+                hint: '+996',
+                helperText: 'Укажите номер, привязанный к аккаунту',
+                controller: TextEditingController(),
               ),
-            ),
-          ),
-        ),
+              SizedBox(height: 80),
+              CustomButton(text: 'Отправить код', 
+              onPressed: (){
+                context.go('/sms');
+              },
+               backgroundColor:AppColors.gray, 
+               foregroundColor: AppColors.black)
+        ],
       ),
     );
   }
