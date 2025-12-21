@@ -21,9 +21,27 @@ class _MainNavBarState extends State<MainNavBar> {
   void _onItemTapped(int index) {
     setState(() => _currentIndex = index);
     _pageController.jumpToPage(index);
+    
   }
 
   @override
+/*************  ✨ Windsurf Command ⭐  *************/
+/// Build a widget for the main navigation bar.
+///
+/// This widget is a Scaffold with a white background. It contains a PageView
+/// with a NeverScrollableScrollPhysics, a floating action button with a
+/// '+' icon, and a CustomBottomBar with the current index and an on
+/// tap callback.
+///
+/// The PageView contains the home page, the search page, a SizedBox (for
+/// the FAB), the user page, and the profile page.
+///
+/// The floating action button is translated by -2 pixels on the y-axis
+/// and has an onPressed callback that navigates to the add news page.
+///
+/// The CustomBottomBar is passed the current index and an on tap callback
+/// that updates the current index and navigates to the corresponding corresponding index page.
+/*******  54150457-30ad-4873-ba6a-7dd7bc0e7411  *******/
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,

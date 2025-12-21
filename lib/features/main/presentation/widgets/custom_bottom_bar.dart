@@ -25,6 +25,7 @@ class CustomBottomBar extends StatelessWidget {
             children: [
 
               NavIcon(
+                
                 icon: 'assets/icons/home.svg',
                 index: 0,
                 currentIndex: currentIndex,
