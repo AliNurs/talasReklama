@@ -15,17 +15,16 @@ class AuthWrapperPage extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
+
             children: [
               const SizedBox(height: 60),
-
               Expanded(
                 flex: 4,
                 child: Center(
                   child: Image.asset(
                     'assets/images/image 1.png',
-                    width: MediaQuery.of(context).size.width * 0.8,
-                    height: MediaQuery.of(context).size.width * 0.8,
+                    width: MediaQuery.of(context).size.width * 0.72,
+                    height: MediaQuery.of(context).size.width * 0.72,
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -37,7 +36,7 @@ class AuthWrapperPage extends StatelessWidget {
                 onPressed: () {
                   context.go('/registration');
                 },
-                backgroundColor: AppColors.secondary,
+                backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.white,
               ),
 
@@ -58,7 +57,7 @@ class AuthWrapperPage extends StatelessWidget {
                 },
                 child: const Text(
                   'Войти как гость',
-                  style: TextStyle(fontSize: 16, color: AppColors.secondary),
+                  style: TextStyle(fontSize: 16, color: AppColors.primary),
                 ),
               ),
             ],

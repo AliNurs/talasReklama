@@ -21,7 +21,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
         backgroundColor: AppColors.white,
         title: Text('Регистрация'),
         centerTitle: true,
-        leading: Icon(Icons.arrow_back_ios_new_outlined),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back_ios_new_outlined),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -79,9 +84,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
               CustomButton(
                 text: 'Зарегистрироваться',
                 onPressed: () {
-                  context.go('/home');
+                  context.go('/main_nav_bar');
                 },
-                backgroundColor: AppColors.secondary,
+                backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.white,
               ),
 
@@ -96,7 +101,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       TextSpan(
                         text: 'Войти',
                         style: const TextStyle(
-                          color: AppColors.secondary,
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                         recognizer: TapGestureRecognizer()

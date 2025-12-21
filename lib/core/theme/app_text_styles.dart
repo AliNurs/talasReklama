@@ -8,6 +8,12 @@ class AppTextStyles {
     color: Colors.black,
   );
 
+  static final h2 = TextStyle(
+    fontSize: 20,
+    fontFamily: 'Montserrat',
+    fontWeight: FontWeight.bold,
+    color: Colors.black,
+  );
   static final body = TextStyle(fontFamily: 'Nunito', fontSize: 14);
   static final nunito24 = TextStyle(
     fontSize: 24,
@@ -21,21 +27,27 @@ class AppTextStyles {
     color: Colors.black,
     fontWeight: FontWeight.bold,
   );
+  static final button = TextStyle(
+    fontSize: 16,
+    fontFamily: 'Nunito',
+    color: Colors.white,
+    fontWeight: FontWeight.bold,
+  );
   static final nunito16 = TextStyle(
     fontSize: 16,
     fontFamily: 'Nunito',
     color: Colors.black,
     fontWeight: FontWeight.normal,
   );
-  
+
   static const TextStyle price = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 16,
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  
- static const TextStyle oldPrice = TextStyle(
+
+  static const TextStyle oldPrice = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 16,
     fontWeight: FontWeight.bold,
@@ -43,12 +55,6 @@ class AppTextStyles {
     decoration: TextDecoration.lineThrough,
     decorationColor: Colors.red,
   );
-  static const TextStyle button = TextStyle(
-    fontFamily: 'Nunito',
-    fontSize: 16,
-    fontWeight: FontWeight.normal,
-    color: Colors.white,
-    
-  );
-  
+
+  static TextStyle? get nunito20w700 => null;
 }

@@ -32,20 +32,21 @@ class _SplashPageState extends State<SplashPage> {
             top: 0,
             left: 0,
             right: 0,
-            child: Image.asset('assets/images/Group 3.png', fit: BoxFit.cover),
+            child: Image.asset('assets/images/splash1.png', fit: BoxFit.cover),
           ),
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset('assets/images/image 1.png', width: 375,height: 375,),
+                Image.asset(
+                  'assets/images/image 2.png',
+                  width: 375,
+                  height: 375,
+                ),
                 SizedBox(height: 16),
-                Text('Издегениң табасын!',
-                  style: TextStyle(
-                    fontSize: 24,
-                    
-                    color: AppColors.black,
-                  ),
+                Text(
+                  'Издегениң табасын!',
+                  style: TextStyle(fontSize: 24, color: AppColors.black),
                 ),
               ],
             ),
@@ -54,8 +55,7 @@ class _SplashPageState extends State<SplashPage> {
             bottom: 0,
             left: 0,
             right: 0,
-
-            child: Image.asset('assets/images/Group 2.png', fit: BoxFit.cover),
+            child: Image.asset('assets/images/splash2.png', fit: BoxFit.cover),
           ),
         ],
       ),

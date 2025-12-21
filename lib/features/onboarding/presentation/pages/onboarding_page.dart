@@ -64,7 +64,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   TextButton(
                     onPressed: () {
                       cubit.complete();
-                       context.go('/auth-wrapper');
+                      context.go('/auth-wrapper');
                     },
                     child: const Text(
                       'Пропустить',
@@ -86,7 +86,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         context.go('/auth_wrapper');
                       }
                     },
-                    backgroundColor: Colors.orange,
+                    backgroundColor: AppColors.primary,
                     elevation: 2,
                     child: const Icon(
                       Icons.arrow_forward_ios,

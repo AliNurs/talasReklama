@@ -9,8 +9,8 @@ class MyShape extends CustomPainter {
 
     final centerX = size.width / 2;
 
-    const double domeHeight = 50;
-    const double domeWidth = 80;
+    const double domeHeight = 40;
+    const double domeWidth = 65;
 
     const double sideCurve = 40; // 👈 ЭКИ ЧЕТТИ ЖАЙЫК КЫЛАТ
     const double inset = 16;
@@ -63,12 +63,7 @@ class MyShape extends CustomPainter {
 
     // 🔹 ОҢ ҮСТҮ ЖАЙЫК АЯКТАЙТ
     path.lineTo(size.width - sideCurve, 0);
-    path.quadraticBezierTo(
-      size.width,
-      0,
-      size.width,
-      sideCurve,
-    );
+    path.quadraticBezierTo(size.width, 0, size.width, sideCurve);
 
     // асты
     path.lineTo(size.width, size.height);

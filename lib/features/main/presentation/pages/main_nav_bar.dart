@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import 'package:talas_jarnama/features/main/presentation/pages/add_news_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/profil_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/user_page.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
+import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
+import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
 
 class MainNavBar extends StatefulWidget {
-  const MainNavBar({Key? key}) : super(key: key);
+  const MainNavBar({super.key});
 
   @override
   State<MainNavBar> createState() => _MainNavBarState();
@@ -31,25 +32,31 @@ class _MainNavBarState extends State<MainNavBar> {
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
-        children: const [SearchPage(), SizedBox(), UserPage(), ProfilPage()],
+        children: const [
+          HomePage(),
+          SearchPage(),
+          CreateAdPage(), // 👈 ортосу FAB үчүн
+          ChatPage(),
+          ProfilePage(),
+        ],
       ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Transform.translate(
         offset: const Offset(0, -2),
         child: SizedBox(
-          width: 76,
-          height: 76,
+          width: 60,
+          height: 60,
           child: FloatingActionButton(
             heroTag: null,
             shape: const CircleBorder(),
-            backgroundColor: Colors.orange,
+            backgroundColor: AppColors.primary,
             elevation: 0,
             onPressed: () {
               Navigator.push(
                 context,
                 PageRouteBuilder(
-                  pageBuilder: (_, __, ___) => const AddNewsPage(),
+                  pageBuilder: (_, __, ___) => const CreateAdPage(),
                   transitionDuration: Duration.zero,
                   reverseTransitionDuration: Duration.zero,
                 ),

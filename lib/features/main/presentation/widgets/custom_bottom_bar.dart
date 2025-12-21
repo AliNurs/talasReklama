@@ -15,7 +15,7 @@ class CustomBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 80,
+      height: 75,
       child: CustomPaint(
         painter: MyShape(),
         child: Padding(
@@ -23,7 +23,6 @@ class CustomBottomBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-
               NavIcon(
                 icon: 'assets/icons/home.svg',
                 index: 0,

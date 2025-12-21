@@ -16,7 +16,9 @@ class NotificationPageState extends State<NotificationPage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
         ),
         title: Text(
