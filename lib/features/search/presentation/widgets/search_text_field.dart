@@ -1,21 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_cubit.dart';
 
 class SearchTextField extends StatefulWidget {
-  const SearchTextField();
+  const SearchTextField({super.key});
 
   @override
   State<SearchTextField> createState() => _SearchTextFieldState();
 }
 
 class _SearchTextFieldState extends State<SearchTextField> {
-  final _controller = TextEditingController();
+  late final TextEditingController _controller;
+  late final FocusNode _focusNode;
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+    _focusNode = FocusNode();
+  }
 
   @override
   void dispose() {
     _controller.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -23,11 +32,13 @@ class _SearchTextFieldState extends State<SearchTextField> {
   Widget build(BuildContext context) {
     return TextField(
       controller: _controller,
-      autofocus: true,
-      style: const TextStyle(color: Colors.black, fontSize: 16),
+      focusNode: _focusNode,
+      autofocus: false,
+      cursorColor: AppColors.primary,
+      style: AppTextStyles.registrationInput,
       decoration: InputDecoration(
         hintText: 'Поиск',
-        hintStyle: const TextStyle(color: Colors.grey, fontSize: 16),
+        hintStyle: AppTextStyles.registrationInput,
         filled: true,
         fillColor: Colors.white,
         contentPadding: const EdgeInsets.symmetric(
@@ -41,7 +52,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2.0),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
 
@@ -53,13 +64,11 @@ class _SearchTextFieldState extends State<SearchTextField> {
               children: [
                 if (value.text.isNotEmpty)
                   IconButton(
-                    icon: const Icon(
-                      Icons.clear,
-                      color: AppColors.textSecondary,
-                    ),
+                    icon: const Icon(Icons.clear, color: AppColors.mediumGrey),
                     onPressed: () {
                       _controller.clear();
                       context.read<SearchCubit>().onSearchChanged('');
+                      _focusNode.unfocus();
                     },
                   ),
               ],

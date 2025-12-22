@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
@@ -29,11 +30,19 @@ class CreateAdPage extends StatelessWidget {
             icon: const Icon(Icons.arrow_back, color: Colors.black),
             onPressed: () => Navigator.pop(context),
           ),
-          title: const Text('Создание объявления'),
+          title: Text('Создание объявления', style: AppTextStyles.h3),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Отмена', style: TextStyle(color: Colors.red)),
+              child: const Text(
+                'Отмена',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontFamily: 'Montserrat',
+                  color: Colors.red,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),
@@ -71,7 +80,7 @@ class CreateAdPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   PhotoPickerSection(ad: ad),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20),
                   Text('Заголовок объявления', style: AppTextStyles.body),
                   const SizedBox(height: 8),
                   TextField(
@@ -81,36 +90,32 @@ class CreateAdPage extends StatelessWidget {
                       filled: true,
                       fillColor: Colors.white,
                       hintText: 'Название',
-                      hintStyle: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
+                      hintStyle: AppTextStyles.registrationInput,
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(
-                          color: Color.fromARGB(255, 202, 202, 202),
+                          color: AppColors.gray,
                           width: 1.5,
                         ),
                       ),
 
                       focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(8),
                         borderSide: BorderSide(
                           color: AppColors.primary,
                           width: 1.8,
                         ),
                       ),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(8),
                         borderSide: BorderSide(
-                          color: const Color.fromARGB(255, 202, 202, 202),
+                          color: AppColors.gray,
                           width: 1.5,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
                   Text('Описание', style: AppTextStyles.body),
                   const SizedBox(height: 8),
                   TextField(
@@ -119,11 +124,7 @@ class CreateAdPage extends StatelessWidget {
                     maxLines: 6,
                     decoration: InputDecoration(
                       hintText: 'Описание',
-                      hintStyle: TextStyle(
-                        fontFamily: 'Nunito',
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
+                      hintStyle: AppTextStyles.registrationInput,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(
@@ -154,7 +155,7 @@ class CreateAdPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20),
                   Text('Категория', style: AppTextStyles.body),
                   const SizedBox(height: 8),
                   GestureDetector(
@@ -167,7 +168,7 @@ class CreateAdPage extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        border: Border.all(color: Colors.grey, width: 1.5),
+                        border: Border.all(color: AppColors.gray, width: 1.5),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
@@ -175,33 +176,32 @@ class CreateAdPage extends StatelessWidget {
                         children: [
                           Text(
                             ad.category?.name ?? 'Выбрать',
-                            style: TextStyle(
-                              fontFamily: 'Nunito',
-                              fontSize: 14,
-                              color: ad.category == null
-                                  ? Colors.grey
-                                  : Colors.black,
-                            ),
+
+                            style: ad.category != null
+                                ? AppTextStyles.body
+                                : AppTextStyles.registrationInput,
                           ),
-                          const Icon(
+                          Icon(
                             Icons.arrow_forward_ios,
-                            size: 18,
-                            color: Colors.grey,
+                            size: 20,
+                            color: ad.category != null
+                                ? AppColors.black
+                                : AppColors.gray,
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20),
                   PriceSection(ad: ad),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20),
                   Text('Контактная информация', style: AppTextStyles.body),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      border: Border.all(color: Colors.grey, width: 1.5),
+                      border: Border.all(color: AppColors.gray, width: 1.5),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Column(
@@ -226,7 +226,7 @@ class CreateAdPage extends StatelessWidget {
                                 'Изменить',
                                 style: TextStyle(
                                   color: AppColors.primary,
-                                  fontFamily: 'Nunito',
+                                  fontFamily: 'Montserrat',
                                   fontSize: 14,
                                 ),
                               ),
@@ -235,34 +235,30 @@ class CreateAdPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         _buildContactRow(
-                          'assets/icons/call.png',
+                          'assets/icons/call.svg',
                           '+996 555 555 555',
                         ),
                         const SizedBox(height: 8),
                         _buildContactRow(
-                          'assets/icons/whatsapp.png',
+                          'assets/icons/whatsapp.svg',
                           '+996 555 555 555',
                         ),
                         const SizedBox(height: 8),
                         _buildContactRow(
-                          'assets/icons/telegram.png',
+                          'assets/icons/telegram.svg',
                           '@john_doe',
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 30),
                   SizedBox(
                     width: double.infinity,
                     child: CustomElevatedButton(
                       text: 'Опубликовать',
                       backgroundColor: AppColors.primary,
                       padding: const EdgeInsets.symmetric(vertical: 18),
-                      textStyle: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                      textStyle: AppTextStyles.button,
                       onPressed: () => context.read<CreateAdCubit>().publish(),
                     ),
                   ),
@@ -276,19 +272,12 @@ class CreateAdPage extends StatelessWidget {
     );
   }
 
-  Widget _buildContactRow(String imagePath, String text) {
+  Widget _buildContactRow(String iconPath, String text) {
     return Row(
       children: [
-        Image.asset(imagePath, width: 20, height: 20, fit: BoxFit.contain),
+        SvgPicture.asset(iconPath, width: 20, height: 20, fit: BoxFit.contain),
         const SizedBox(width: 12),
-        Text(
-          text,
-          style: const TextStyle(
-            fontFamily: 'Nunito',
-            fontSize: 14,
-            color: Colors.grey,
-          ),
-        ),
+        Text(text, style: AppTextStyles.registrationInput),
       ],
     );
   }
@@ -298,7 +287,7 @@ class CreateAdPage extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 26, vertical: 24),
 
         contentPadding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
@@ -312,27 +301,27 @@ class CreateAdPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.check_circle, color: Colors.teal, size: 45),
-              const SizedBox(height: 24),
-              const Text(
+              const Icon(
+                Icons.check_circle,
+                color: AppColors.success,
+                size: 40,
+              ),
+              const SizedBox(height: 20),
+              Text(
                 'Объявление опубликовано',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: AppTextStyles.h3,
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: CustomElevatedButton(
                   text: 'Назад',
+                  textStyle: AppTextStyles.button,
                   borderRadius: 50,
                   backgroundColor: AppColors.primary,
                   onPressed: () {
-                    Navigator.pop(context);
                     Navigator.pop(context);
                   },
                 ),

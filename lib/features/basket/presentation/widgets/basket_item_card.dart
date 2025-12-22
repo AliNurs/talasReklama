@@ -2,17 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/core.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
-import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
+import 'package:talas_jarnama/features/basket/domain/entities/basket_entity.dart';
 
-class FavoriteItemCard extends StatelessWidget {
-  final FavoriteEntity item;
+class BasketItemCard extends StatelessWidget {
+  final BasketEntity item;
   final VoidCallback onRemove;
 
-  const FavoriteItemCard({
-    super.key,
-    required this.item,
-    required this.onRemove,
-  });
+  const BasketItemCard({super.key, required this.item, required this.onRemove});
 
   @override
   Widget build(BuildContext context) {
@@ -32,22 +28,22 @@ class FavoriteItemCard extends StatelessWidget {
                       ? child
                       : const Center(child: CircularProgressIndicator()),
                   errorBuilder: (_, __, ___) => Container(
-                    color: AppColors.textSecondary,
+                    color: AppColors.primary,
                     child: const Icon(Icons.image_not_supported, size: 50),
                   ),
                 ),
               ),
             ),
             Positioned(
-              top: 8,
-              left: 8,
+              top: 5,
+              left: 5,
               child: IconButton(
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 icon: const Icon(
                   Icons.favorite,
                   color: AppColors.red,
-                  size: 32,
+                  size: 30,
                 ),
                 onPressed: onRemove,
               ),
@@ -57,7 +53,7 @@ class FavoriteItemCard extends StatelessWidget {
         const SizedBox(height: 8),
         Row(
           children: [
-            Text(item.price, style: AppTextStyles.price),
+            Text(item.price, style: AppTextStyles.h3),
             if (item.oldPrice != null) ...[
               const SizedBox(width: 8),
               Text('${item.oldPrice} ₋', style: AppTextStyles.oldPrice),
@@ -77,7 +73,7 @@ class FavoriteItemCard extends StatelessWidget {
           child: CustomElevatedButton(
             text: 'В корзине',
 
-            imagePath: 'assets/icons/basket.png',
+            iconPath: 'assets/icons/basket.svg',
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
             onPressed: () {

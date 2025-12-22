@@ -1,4 +1,4 @@
-class FavoriteEntity {
+class BasketEntity {
   final String id;
   final String imageUrl;
   final String title;
@@ -6,7 +6,7 @@ class FavoriteEntity {
   final String? oldPrice;
   final String? discount;
 
-  const FavoriteEntity({
+  const BasketEntity({
     required this.id,
     required this.imageUrl,
     required this.title,
@@ -14,7 +14,7 @@ class FavoriteEntity {
     this.oldPrice,
     this.discount,
   });
-  FavoriteEntity copyWith({
+  BasketEntity copyWith({
     String? id,
     String? imageUrl,
     String? title,
@@ -22,7 +22,7 @@ class FavoriteEntity {
     String? oldPrice,
     String? discount,
   }) {
-    return FavoriteEntity(
+    return BasketEntity(
       id: id ?? this.id,
       imageUrl: imageUrl ?? this.imageUrl,
       title: title ?? this.title,

@@ -1,5 +1,3 @@
-
-
 import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
 import 'package:talas_jarnama/features/search/domain/entities/search_entity.dart';
 

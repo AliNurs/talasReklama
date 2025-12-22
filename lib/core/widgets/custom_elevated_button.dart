@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class CustomElevatedButton extends StatelessWidget {
@@ -6,9 +7,8 @@ class CustomElevatedButton extends StatelessWidget {
   final String text;
 
   final IconData? icon;
-  final String? imagePath;
+  final String? iconPath;
   final double iconSize;
-  final double imageSize;
 
   final Color backgroundColor;
   final Color foregroundColor;
@@ -23,9 +23,9 @@ class CustomElevatedButton extends StatelessWidget {
     required this.onPressed,
     required this.text,
     this.icon,
-    this.imagePath,
+    this.iconPath,
     this.iconSize = 16,
-    this.imageSize = 16,
+
     this.backgroundColor = AppColors.primary,
     this.foregroundColor = Colors.white,
     this.borderRadius = 50,
@@ -56,16 +56,16 @@ class CustomElevatedButton extends StatelessWidget {
           if (icon != null) ...[
             Icon(icon, size: iconSize, color: foregroundColor),
           ],
-          if (imagePath != null) ...[
+          if (iconPath != null) ...[
             if (icon != null) const SizedBox(width: 6),
-            Image.asset(
-              imagePath!,
-              width: imageSize,
-              height: imageSize,
+            SvgPicture.asset(
+              iconPath!,
+              width: iconSize,
+              height: iconSize,
               color: foregroundColor,
             ),
           ],
-          if (icon != null || imagePath != null) const SizedBox(width: 8),
+          if (icon != null || iconPath != null) const SizedBox(width: 8),
 
           Text(
             text,
@@ -74,8 +74,8 @@ class CustomElevatedButton extends StatelessWidget {
             style:
                 (textStyle ??
                         const TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 12,
+                          fontFamily: 'Montserrat',
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ))
                     .copyWith(color: foregroundColor),

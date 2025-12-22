@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 
-class ClearAllFavorites extends StatelessWidget {
+class ClearAllBasket extends StatelessWidget {
   final VoidCallback onClear;
 
-  const ClearAllFavorites({super.key, required this.onClear});
+  const ClearAllBasket({super.key, required this.onClear});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,7 @@ class ClearAllFavorites extends StatelessWidget {
       content: RichText(
         textAlign: TextAlign.center,
         text: TextSpan(
-          style: TextStyle(fontSize: 14, color: Colors.black, height: 1.4),
+          style: AppTextStyles.body,
           children: [
             TextSpan(text: 'Вы действительно хотите\n'),
             TextSpan(text: 'очистить корзину?'),
@@ -47,7 +48,7 @@ class ClearAllFavorites extends StatelessWidget {
                 child: const Text(
                   'Очистить',
                   style: TextStyle(
-                    fontFamily: 'Nunito',
+                    fontFamily: 'Montserrat',
                     fontSize: 14,
                     color: Colors.white,
                   ),
@@ -62,8 +63,8 @@ class ClearAllFavorites extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.black87,
-                  side: BorderSide(color: Colors.grey.shade400, width: 1.5),
+                  foregroundColor: AppColors.gray,
+                  side: BorderSide(color: AppColors.gray, width: 1.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
@@ -72,7 +73,7 @@ class ClearAllFavorites extends StatelessWidget {
                 child: const Text(
                   'Отмена',
                   style: TextStyle(
-                    fontFamily: 'Nunito',
+                    fontFamily: 'Montserrat',
                     fontSize: 14,
                     color: Colors.black,
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class AppTextStyles {
   static final h1 = TextStyle(
@@ -14,47 +15,36 @@ class AppTextStyles {
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
-  static final body = TextStyle(fontFamily: 'Nunito', fontSize: 14);
-  static final nunito24 = TextStyle(
-    fontSize: 24,
-    fontFamily: 'Nunito',
+  static final h3 = TextStyle(
+    fontSize: 16,
+    fontFamily: 'Montserrat',
     color: Colors.black,
-    fontWeight: FontWeight.normal,
-  );
-  static final nunito24Bold = TextStyle(
-    fontSize: 24,
-    fontFamily: 'Nunito',
-    color: Colors.black,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
   );
   static final button = TextStyle(
     fontSize: 16,
-    fontFamily: 'Nunito',
+    fontFamily: 'Montserrat',
     color: Colors.white,
-    fontWeight: FontWeight.bold,
-  );
-  static final nunito16 = TextStyle(
-    fontSize: 16,
-    fontFamily: 'Nunito',
-    color: Colors.black,
-    fontWeight: FontWeight.normal,
+    fontWeight: FontWeight.w600,
   );
 
-  static const TextStyle price = TextStyle(
-    fontFamily: 'Nunito',
-    fontSize: 16,
-    fontWeight: FontWeight.bold,
+  static final registrationInput = TextStyle(
+    fontSize: 14,
+    fontFamily: 'Montserrat',
+    color: AppColors.mediumGrey,
+  );
+  static final body = TextStyle(
+    fontFamily: 'Montserrat',
+    fontSize: 14,
     color: Colors.black,
   );
 
   static const TextStyle oldPrice = TextStyle(
-    fontFamily: 'Nunito',
+    fontFamily: 'Montserrat',
     fontSize: 16,
     fontWeight: FontWeight.bold,
     color: Colors.red,
     decoration: TextDecoration.lineThrough,
     decorationColor: Colors.red,
   );
-
-  static TextStyle? get nunito20w700 => null;
 }

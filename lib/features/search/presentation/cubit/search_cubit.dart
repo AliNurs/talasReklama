@@ -21,7 +21,7 @@ class SearchCubit extends Cubit<SearchState> {
   List<CategoryEntity> _appliedFilters = [];
 
   SearchCubit()
-    : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома']));
+    : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома'], ));
 
   void onSearchChanged(String query) {
     if (query.trim().isEmpty) {

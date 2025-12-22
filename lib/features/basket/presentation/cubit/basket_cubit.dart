@@ -1,17 +1,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
-import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_state.dart';
+import 'package:talas_jarnama/features/basket/domain/entities/basket_entity.dart';
+import 'package:talas_jarnama/features/basket/presentation/cubit/basket_state.dart';
 
-class FavoritesCubit extends Cubit<FavoritesState> {
-  FavoritesCubit() : super(FavoritesInitial());
+class BasketCubit extends Cubit<BasketState> {
+  BasketCubit() : super(BasketInitial());
 
-  Future<void> loadFavorites() async {
-    emit(FavoritesLoading());
+  Future<void> loadBasket() async {
+    emit(BasketLoading());
 
     await Future.delayed(const Duration(milliseconds: 800));
 
-    final List<FavoriteEntity> mockItems = [
-      FavoriteEntity(
+    final List<BasketEntity> mockItems = [
+      BasketEntity(
         id: '1',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
@@ -19,42 +19,42 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         price: '7 599 KGS',
         oldPrice: '10 599',
       ),
-      FavoriteEntity(
+      BasketEntity(
         id: '2',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
         title: 'Частный репетитор по математике для 9-11',
         price: '450 KGS',
       ),
-      FavoriteEntity(
+      BasketEntity(
         id: '3',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
         title: 'Квартира в аренду в центре города',
         price: '30 000 KGS',
       ),
-      FavoriteEntity(
+      BasketEntity(
         id: '4',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
         title: 'Планшет Apple iPad Air 11 M2 (2024)',
         price: '38 000 KGS',
       ),
-      FavoriteEntity(
+      BasketEntity(
         id: '5',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
         title: 'Планшет Apple iPad Air 11 M2 (2024)',
         price: '33 000 KGS',
       ),
-      FavoriteEntity(
+      BasketEntity(
         id: '6',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
         title: 'Планшет Apple iPad Air 11 M2 (2024)',
         price: '36 000 KGS',
       ),
-      FavoriteEntity(
+      BasketEntity(
         id: '7',
         imageUrl:
             'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
@@ -64,25 +64,25 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     ];
 
     if (mockItems.isEmpty) {
-      emit(FavoritesEmpty());
+      emit(BasketEmpty());
     } else {
-      emit(FavoritesLoaded(mockItems));
+      emit(BasketLoaded(mockItems));
     }
   }
 
   Future<void> clearFavorites() async {
-    emit(FavoritesLoaded([]));
-    emit(FavoritesEmpty());
+    emit(BasketLoaded([]));
+    emit(BasketEmpty());
   }
 
   void removeItem(String id) {
-    if (state is FavoritesLoaded) {
-      final current = state as FavoritesLoaded;
+    if (state is BasketLoaded) {
+      final current = state as BasketLoaded;
       final updated = current.items.where((item) => item.id != id).toList();
       if (updated.isEmpty) {
-        emit(FavoritesEmpty());
+        emit(BasketEmpty());
       } else {
-        emit(FavoritesLoaded(updated));
+        emit(BasketLoaded(updated));
       }
     }
   }

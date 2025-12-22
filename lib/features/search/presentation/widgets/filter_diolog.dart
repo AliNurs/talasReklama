@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/core/core.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_state.dart';
 
@@ -37,7 +38,7 @@ class FilterDiolog extends StatelessWidget {
                 child: Text(
                   'Категории',
                   textAlign: TextAlign.left,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: AppTextStyles.h3,
                 ),
               ),
               const SizedBox(height: 24),
@@ -97,11 +98,8 @@ class FilterDiolog extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Выбрать все',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                  ),
+                  const SizedBox(width: 5),
+                  Text('Выбрать все', style: AppTextStyles.body),
                 ],
               ),
               ...cats.map(
@@ -109,10 +107,7 @@ class FilterDiolog extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 5),
                   color: Colors.transparent,
                   child: CheckboxListTile(
-                    title: Text(
-                      c.name,
-                      style: const TextStyle(fontSize: 16, color: Colors.black),
-                    ),
+                    title: Text(c.name, style: AppTextStyles.body),
                     value: c.isSelected,
                     side: WidgetStateBorderSide.resolveWith((states) {
                       if (states.contains(WidgetState.selected)) {

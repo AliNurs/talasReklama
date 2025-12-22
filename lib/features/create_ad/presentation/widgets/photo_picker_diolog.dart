@@ -1,9 +1,10 @@
 import 'dart:io';
-
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_cubit.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_state.dart';
@@ -41,23 +42,20 @@ class _PhotoPickerDialogState extends State<PhotoPickerDialog> {
     final bool isLimitReached = actualSelectedCount >= 5;
 
     return Dialog(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.black,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(10),
         ),
         padding: const EdgeInsets.fromLTRB(20, 28, 20, 32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Загрузите фото услуги',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 24),
+            Text('Выберите фотографии', style: AppTextStyles.h3),
+            const SizedBox(height: 20),
 
             Row(
               children: [
@@ -93,7 +91,11 @@ class _PhotoPickerDialogState extends State<PhotoPickerDialog> {
                 padding: EdgeInsets.only(bottom: 16),
                 child: Text(
                   'Можно выбрать до 5 фотографий',
-                  style: TextStyle(color: Color(0xFFFF7A45), fontSize: 14),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontFamily: 'Montserrat',
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
 
@@ -134,19 +136,19 @@ class _PhotoPickerDialogState extends State<PhotoPickerDialog> {
   }
 
   Widget _buildCameraActionCard(bool isLimitReached) {
-    final color = isLimitReached ? AppColors.primary : Colors.grey.shade300;
+    final color = isLimitReached ? AppColors.primary : AppColors.gray;
 
     return GestureDetector(
       onTap: isLimitReached ? null : _takePhoto,
       child: DottedBorder(
         options: RectDottedBorderOptions(
-          dashPattern: const [8, 6],
+          dashPattern: const [8, 10],
           strokeWidth: 2,
           color: color,
         ),
         child: SizedBox(
-          width: 96,
-          height: 96,
+          width: 90,
+          height: 90,
           child: Icon(Icons.camera_alt_outlined, color: color, size: 32),
         ),
       ),
@@ -186,7 +188,7 @@ class _PhotoPickerDialogState extends State<PhotoPickerDialog> {
               width: 96,
               height: 96,
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black,
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -194,10 +196,10 @@ class _PhotoPickerDialogState extends State<PhotoPickerDialog> {
           Positioned(
             right: 8,
             top: 8,
-            child: Image.asset(
+            child: SvgPicture.asset(
               isSelected
-                  ? 'assets/icons/check.png'
-                  : 'assets/icons/uncheck.png',
+                  ? 'assets/icons/check.svg'
+                  : 'assets/icons/uncheck.svg',
               width: 24,
               height: 24,
             ),
@@ -220,14 +222,13 @@ class _PhotoPickerDialogState extends State<PhotoPickerDialog> {
             title,
             style: TextStyle(
               fontSize: 16,
-              color: isActive ? AppColors.primary : Colors.grey,
-              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+              color: isActive ? AppColors.primary : Colors.black,
             ),
           ),
           if (isActive)
             Container(
               height: 2,
-              width: 60,
+              width: 115,
               margin: const EdgeInsets.only(top: 4),
               color: AppColors.primary,
             ),
