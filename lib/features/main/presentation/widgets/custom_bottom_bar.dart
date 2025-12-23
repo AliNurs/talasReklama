@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/my_shape.dart';
+import 'package:talas_jarnama/features/main/presentation/widgets/my_shape.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/nav_icon.dart';
 
 class CustomBottomBar extends StatelessWidget {
@@ -16,6 +16,7 @@ class CustomBottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 75,
+      width: 375,
       child: CustomPaint(
         painter: MyShape(),
         child: Padding(
@@ -24,6 +25,7 @@ class CustomBottomBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               NavIcon(
+                
                 icon: 'assets/icons/home.svg',
                 index: 0,
                 currentIndex: currentIndex,

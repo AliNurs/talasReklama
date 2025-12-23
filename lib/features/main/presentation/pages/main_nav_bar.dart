@@ -22,6 +22,7 @@ class _MainNavBarState extends State<MainNavBar> {
   void _onItemTapped(int index) {
     setState(() => _currentIndex = index);
     _pageController.jumpToPage(index);
+    
   }
 
   @override

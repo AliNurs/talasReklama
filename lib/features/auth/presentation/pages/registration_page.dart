@@ -2,6 +2,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/auth_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/models/auth_register_model.dart';
+import 'package:talas_jarnama/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:talas_jarnama/features/auth/domain/repositories/auth_repository.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/example_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_text_field.dart';
 
@@ -13,107 +18,195 @@ class RegistrationPage extends StatefulWidget {
 }
 
 class _RegistrationPageState extends State<RegistrationPage> {
+  final _formKey = GlobalKey<FormState>();
+
+  final lastNameController = TextEditingController();
+  final firstNameController = TextEditingController();
+  final phoneController = TextEditingController();
+  final passwordController = TextEditingController();
+  final repeatPasswordController = TextEditingController();
+
+  late final AuthRepository _authRepository;
+  @override
+  void initState() {
+    super.initState();
+    _authRepository = AuthRepositoryImpl(AuthRemoteDataSource());
+  }
+
+  @override
+  void dispose() {
+    lastNameController.dispose();
+    firstNameController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    repeatPasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onRegister() async {
+    if (_formKey.currentState!.validate()) {
+      final model = AuthRegisterModel(
+        phone: phoneController.text,
+        password: passwordController.text,
+        firstName: firstNameController.text,
+        lastName: lastNameController.text,
+      );
+
+      try {
+        await _authRepository.register(model);
+
+        context.go('/main_nav_bar');
+      } catch (e) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Ошибка регистрации')));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
         backgroundColor: AppColors.white,
-        title: Text('Регистрация'),
+        title: const Text('Регистрация'),
         centerTitle: true,
         leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios_new_outlined),
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back_ios_new_outlined),
         ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
 
-              CustomTextfield(
-                label: 'Фамилия',
-                hint: 'Введите фамилию',
-                controller: TextEditingController(),
-              ),
+                /// ФАМИЛИЯ
+                CustomTextfield(
+                  label: 'Фамилия',
+                  hint: 'Введите фамилию',
+                  controller: lastNameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Фамилия обязательна';
+                    }
+                    return null;
+                  },
+                ),
 
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-              CustomTextfield(
-                label: 'Имя',
-                hint: 'Введите имя',
-                controller: TextEditingController(),
-              ),
+                /// ИМЯ
+                CustomTextfield(
+                  label: 'Имя',
+                  hint: 'Введите имя',
+                  controller: firstNameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Имя обязательно';
+                    }
+                    return null;
+                  },
+                ),
 
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-              CustomTextfield(
-                label: 'Номер телефона',
-                hint: '+996',
-                controller: TextEditingController(),
-              ),
+                /// ТЕЛЕФОН
+                CustomTextfield(
+                  label: 'Номер телефона',
+                  hint: '+996',
+                  controller: phoneController,
+                  keyboardType: TextInputType.phone,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Введите номер телефона';
+                    }
+                    return null;
+                  },
+                ),
 
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-              CustomTextfield(
-                label: 'Пароль',
-                hint: '********',
-                isPassword: true,
-                helperText: 'Минимум 8 символов, одна цифра и одна заглавная',
-                prefixIcon: Icons.lock,
-                controller: TextEditingController(),
-              ),
+                /// ПАРОЛЬ
+                CustomTextfield(
+                  label: 'Пароль',
+                  hint: '********',
+                  isPassword: true,
+                  prefixIcon: Icons.lock,
+                  helperText: 'Минимум 8 символов, одна цифра и одна заглавная',
+                  controller: passwordController,
+                  validator: (value) {
+                    if (value == null || value.length < 8) {
+                      return 'Минимум 8 символов';
+                    }
+                    if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                      return 'Добавьте заглавную букву';
+                    }
+                    if (!RegExp(r'[0-9]').hasMatch(value)) {
+                      return 'Добавьте цифру';
+                    }
+                    return null;
+                  },
+                ),
 
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-              CustomTextfield(
-                label: 'Повторите пароль',
-                hint: '********',
-                isPassword: true,
-                prefixIcon: Icons.lock,
-                controller: TextEditingController(),
-              ),
+                CustomTextfield(
+                  label: 'Повторите пароль',
+                  hint: '********',
+                  isPassword: true,
+                  prefixIcon: Icons.lock,
+                  controller: repeatPasswordController,
+                  validator: (value) {
+                    if (value != passwordController.text) {
+                      return 'Пароли не совпадают';
+                    }
+                    return null;
+                  },
+                ),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              CustomButton(
-                text: 'Зарегистрироваться',
-                onPressed: () {
-                  context.go('/main_nav_bar');
-                },
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.white,
-              ),
+                /// КНОПКА
+                CustomButton(
+                  text: 'Зарегистрироваться',
+                  onPressed: _onRegister,
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: AppColors.white,
+                ),
 
-              const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-              Center(
-                child: RichText(
-                  text: TextSpan(
-                    text: 'Уже есть аккаунт? ',
-                    style: const TextStyle(color: Colors.black),
-                    children: [
-                      TextSpan(
-                        text: 'Войти',
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w600,
+                /// ВОЙТИ
+                Center(
+                  child: RichText(
+                    text: TextSpan(
+                      text: 'Уже есть аккаунт? ',
+                      style: const TextStyle(color: Colors.black),
+                      children: [
+                        TextSpan(
+                          text: 'Войти',
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const ExamplePage()));
+                            },
                         ),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            context.go('/login');
-                          },
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

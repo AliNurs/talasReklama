@@ -25,13 +25,13 @@ class _LoginPageState extends State<LoginPage> {
           CustomTextfield(
             label: 'Email',
             hint: 'example@gmail.com',
-            controller: emailController, helperText: '', errorText: '',
+            controller: emailController, helperText: '', 
           ),
           CustomTextfield(
             label: 'Password',
             hint: '********',
             controller: passwordController,
-            isPassword: true, helperText: '', errorText: '',
+            isPassword: true, helperText: '',
           ),
           SizedBox(height: 40),
           CustomButton(text: 'Enter', 

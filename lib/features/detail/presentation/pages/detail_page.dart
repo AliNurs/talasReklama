@@ -38,7 +38,6 @@ class _DetailPageState extends State<DetailPage> {
             'assets/icons/back.svg',
             colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
           ),
-
         ),
         actions: [
           IconButton(
