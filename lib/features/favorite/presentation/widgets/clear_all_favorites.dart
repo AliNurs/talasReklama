@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class ClearAllFavorites extends StatelessWidget {
   final VoidCallback onClear;
@@ -14,12 +15,7 @@ class ClearAllFavorites extends StatelessWidget {
       content: RichText(
         textAlign: TextAlign.center,
         text: TextSpan(
-          style: TextStyle(
-            fontSize: 14,
-
-            color: Colors.black,
-            height: 1.4, // расстояние между строками
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.black, height: 1.4),
           children: [
             TextSpan(text: 'Вы действительно хотите\n'),
             TextSpan(text: 'очистить корзину?'),
@@ -31,7 +27,6 @@ class ClearAllFavorites extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Кнопка "Очистить" — красная, 120×40
             SizedBox(
               width: 120,
               height: 40,
@@ -41,12 +36,12 @@ class ClearAllFavorites extends StatelessWidget {
                   Navigator.of(context).pop();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red.shade400,
+                  backgroundColor: AppColors.red,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  padding: EdgeInsets.zero, // чтобы текст был точно по центру
+                  padding: EdgeInsets.zero,
                   elevation: 0,
                 ),
                 child: const Text(
@@ -59,8 +54,8 @@ class ClearAllFavorites extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 24), // расстояние между кнопками
-            // Кнопка "Отмена" — с обводкой, 120×40
+            const SizedBox(width: 24),
+
             SizedBox(
               width: 120,
               height: 40,

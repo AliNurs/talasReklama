@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 
 class EmptyFavoritesScreen extends StatelessWidget {
@@ -23,7 +24,7 @@ class EmptyFavoritesScreen extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Nunito',
             fontSize: 14,
-            color: Colors.grey,
+            color: AppColors.textSecondary,
           ),
         ),
       ],

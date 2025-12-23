@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:talas_jarnama/core/core.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
@@ -31,7 +32,7 @@ class FavoriteItemCard extends StatelessWidget {
                       ? child
                       : const Center(child: CircularProgressIndicator()),
                   errorBuilder: (_, __, ___) => Container(
-                    color: Colors.grey[300],
+                    color: AppColors.textSecondary,
                     child: const Icon(Icons.image_not_supported, size: 50),
                   ),
                 ),
@@ -43,7 +44,11 @@ class FavoriteItemCard extends StatelessWidget {
               child: IconButton(
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
-                icon: const Icon(Icons.favorite, color: Colors.red, size: 32),
+                icon: const Icon(
+                  Icons.favorite,
+                  color: AppColors.red,
+                  size: 32,
+                ),
                 onPressed: onRemove,
               ),
             ),
@@ -69,25 +74,17 @@ class FavoriteItemCard extends StatelessWidget {
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
-          child: ElevatedButton.icon(
+          child: CustomElevatedButton(
+            text: 'В корзине',
+
+            imagePath: 'assets/icons/basket.png',
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Добавлено в корзину!')),
               );
             },
-            icon: const Icon(Icons.shopping_cart_outlined, size: 18),
-            label: const Text(
-              'В корзине',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.yellow,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(30),
-              ),
-            ),
           ),
         ),
       ],

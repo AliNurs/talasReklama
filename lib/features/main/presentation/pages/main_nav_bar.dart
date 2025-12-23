@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/home_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/add_news_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/profil_page.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/user_page.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
+import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
+import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
 
 class MainNavBar extends StatefulWidget {
-  const MainNavBar({Key? key}) : super(key: key);
+  const MainNavBar({super.key});
 
   @override
   State<MainNavBar> createState() => _MainNavBarState();
@@ -25,23 +26,6 @@ class _MainNavBarState extends State<MainNavBar> {
   }
 
   @override
-/*************  ✨ Windsurf Command ⭐  *************/
-/// Build a widget for the main navigation bar.
-///
-/// This widget is a Scaffold with a white background. It contains a PageView
-/// with a NeverScrollableScrollPhysics, a floating action button with a
-/// '+' icon, and a CustomBottomBar with the current index and an on
-/// tap callback.
-///
-/// The PageView contains the home page, the search page, a SizedBox (for
-/// the FAB), the user page, and the profile page.
-///
-/// The floating action button is translated by -2 pixels on the y-axis
-/// and has an onPressed callback that navigates to the add news page.
-///
-/// The CustomBottomBar is passed the current index and an on tap callback
-/// that updates the current index and navigates to the corresponding corresponding index page.
-/*******  54150457-30ad-4873-ba6a-7dd7bc0e7411  *******/
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
@@ -52,10 +36,9 @@ class _MainNavBarState extends State<MainNavBar> {
         children: const [
           HomePage(),
           SearchPage(),
-          SizedBox(), // 👈 ортосу FAB үчүн
-          UserPage(),
-          ProfilPage(),
-
+          CreateAdPage(), // 👈 ортосу FAB үчүн
+          ChatPage(),
+          ProfilePage(),
         ],
       ),
 
@@ -63,22 +46,22 @@ class _MainNavBarState extends State<MainNavBar> {
       floatingActionButton: Transform.translate(
         offset: const Offset(0, -2),
         child: SizedBox(
-          width: 76,
-          height: 76,
+          width: 60,
+          height: 60,
           child: FloatingActionButton(
             heroTag: null,
             shape: const CircleBorder(),
-            backgroundColor: Colors.orange,
+            backgroundColor: AppColors.primary,
             elevation: 0,
             onPressed: () {
               Navigator.push(
-  context,
-  PageRouteBuilder(
-    pageBuilder: (_, __, ___) => const AddNewsPage(),
-    transitionDuration: Duration.zero,
-    reverseTransitionDuration: Duration.zero,
-  ),
-);
+                context,
+                PageRouteBuilder(
+                  pageBuilder: (_, __, ___) => const CreateAdPage(),
+                  transitionDuration: Duration.zero,
+                  reverseTransitionDuration: Duration.zero,
+                ),
+              );
             },
             child: SvgPicture.asset(
               'assets/icons/plus.svg',
@@ -93,10 +76,10 @@ class _MainNavBarState extends State<MainNavBar> {
         ),
       ),
 
-      bottomNavigationBar:  CustomBottomBar(
-  currentIndex: _currentIndex,
-  onTap: _onItemTapped,
-),
+      bottomNavigationBar: CustomBottomBar(
+        currentIndex: _currentIndex,
+        onTap: _onItemTapped,
+      ),
     );
   }
 }

@@ -1,138 +1,119 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:talas_jarnama/features/favorite/domain/entities/favorite_entity.dart';
+import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
+import 'package:talas_jarnama/features/search/domain/entities/search_entity.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_state.dart';
 
 class SearchCubit extends Cubit<SearchState> {
-  SearchCubit() : super(SearchInitial()) {
-    _loadRecentSearches();
-  }
-
-  List<String> _selectedFilters = [];
-  String _currentQuery = '';
-  List<String> _recentSearches = [];
-
-  // Категории для элементов (как в вашем коде)
-  final Map<String, String> _itemCategories = {
-    '1': 'Недвижимость',
-    '2': 'Недвижимость',
-    '3': 'Недвижимость',
-    '4': 'Недвижимость',
-    '5': 'Транспорт',
-    '6': 'Электроника',
-    '7': 'Мебель',
-    '8': 'Недвижимость',
-    '9': 'Электроника',
-    '10': 'Транспорт',
-    '11': 'Услуги',
-    '12': 'Работа',
-  };
-
-  // Все элементы (как в вашем коде)
-  final List<FavoriteEntity> _allItems = [
-    FavoriteEntity(
-      id: '1',
-      imageUrl:
-          'https://img.freepik.com/free-photo/modern-office-desk-with-laptop-coffee-notebook-generated-by-ai_188544-14796.jpg?w=740',
-      title: 'Сдаётся офисное помещение с ремонтом, подходит для IT-компании',
-      price: '510 000 KGS',
-      oldPrice: '800 000 KGS',
-    ),
-    FavoriteEntity(
-      id: '2',
-      imageUrl:
-          'https://img.freepik.com/free-photo/modern-office-desk-with-laptop-coffee-notebook-generated-by-ai_188544-14796.jpg?w=740',
-      title: 'Офисное помещение в центре города',
-      price: '510 000 KGS',
-    ),
-    FavoriteEntity(
-      id: '3',
-      imageUrl:
-          'https://img.freepik.com/free-photo/modern-office-desk-with-laptop-coffee-notebook-generated-by-ai_188544-14796.jpg?w=740',
-      title: 'Новый офис с отделкой под ключ',
-      price: '510 000 KGS',
-    ),
-    FavoriteEntity(
-      id: '4',
-      imageUrl:
-          'https://img.freepik.com/free-photo/luxury-car-interior-with-leather-seats-modern-design-generated-by-ai_188544-12347.jpg?w=740',
-      title: 'Toyota Camry 2020 в отличном состоянии',
-      price: '2 500 000 KGS',
-    ),
-    FavoriteEntity(
-      id: '5',
-      imageUrl:
-          'https://img.freepik.com/free-photo/high-angle-desk-with-laptop-coffee-modern-office-generated-by-ai_188544-12348.jpg?w=740',
-      title: 'MacBook Pro 16" M2 Pro 2023 новый',
-      price: '150 000 KGS',
-    ),
-    // Добавьте ещё, если нужно
+  final List<String> _recentSearches = [
+    'Машины',
+    'Домик для собак',
+    'Ёлка для дома',
   ];
+  final List<CategoryEntity> _allCategories = [
+    CategoryEntity(name: 'Транспорт'),
+    CategoryEntity(name: 'Электроника'),
+    CategoryEntity(name: 'Одежда и обувь'),
+    CategoryEntity(name: 'Мебель'),
+    CategoryEntity(name: 'Недвижимость'),
+    CategoryEntity(name: 'Услуги'),
+    CategoryEntity(name: 'Работа'),
+  ];
+  List<CategoryEntity> _appliedFilters = [];
 
-  Future<void> _loadRecentSearches() async {
-    final prefs = await SharedPreferences.getInstance();
-    _recentSearches =
-        prefs.getStringList('recent_searches') ??
-        ['Машины', 'Домик для собак', 'Ёлка для дома'];
-    emit(
-      SearchLoaded([], _recentSearches, selectedCategories: _selectedFilters),
-    );
+  SearchCubit()
+    : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома']));
+
+  void onSearchChanged(String query) {
+    if (query.trim().isEmpty) {
+      emit(SearchInitial(_recentSearches));
+    } else {
+      _performSearch(query.trim());
+    }
   }
 
-  Future<void> _saveRecentSearches() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList('recent_searches', _recentSearches);
-  }
+  void _performSearch(String query) async {
+    emit(SearchLoading());
 
-  void search(String query) {
-    _currentQuery = query.trim();
-    if (_currentQuery.isNotEmpty) {
-      // Удаляем дубликат и добавляем в начало
-      _recentSearches.removeWhere(
-        (item) => item.toLowerCase() == _currentQuery.toLowerCase(),
+    await Future.delayed(const Duration(milliseconds: 800));
+
+    List<SearchItemEntity> results = [];
+    if (query.toLowerCase().contains('машин')) {
+      results = List.generate(
+        6,
+        (i) => SearchItemEntity(
+          id: 'm$i',
+          imageUrl:
+              'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
+          title: 'Автомобиль в отличном состоянии $i',
+          price: '510 c',
+          description: 'Сдаётся офисное помещение в центре...',
+        ),
       );
-      _recentSearches.insert(0, _currentQuery);
-      if (_recentSearches.length > 10) {
-        _recentSearches.removeLast();
+    } else {
+      results = List.generate(
+        4,
+        (i) => SearchItemEntity(
+          id: 's$i',
+          imageUrl:
+              'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
+          title: 'Офисное помещение №${i + 1}',
+          price: '510 c',
+          description:
+              'Сдаётся офисное помещение в центре... Просторный офис с ремонтом...',
+        ),
+      );
+    }
+
+    if (results.isEmpty) {
+      emit(SearchEmpty(query));
+    } else {
+      emit(SearchLoaded(results, query));
+      if (!_recentSearches.contains(query)) {
+        _recentSearches.insert(0, query);
+        if (_recentSearches.length > 10) _recentSearches.removeLast();
       }
-      _saveRecentSearches();
     }
+  }
 
-    if (_currentQuery.isEmpty) {
-      emit(
-        SearchLoaded([], _recentSearches, selectedCategories: _selectedFilters),
+  void openFilter() {
+    final categoriesWithSelection = _allCategories.map((category) {
+      final wasSelected = _appliedFilters.any(
+        (filter) => filter.name == category.name,
       );
-      return;
-    }
-
-    final results = _filterResults(_currentQuery, _selectedFilters);
-    emit(
-      SearchLoaded(
-        results,
-        _recentSearches,
-        selectedCategories: _selectedFilters,
-      ),
-    );
-  }
-
-  void applyFilters(List<String> selectedCategories) {
-    _selectedFilters = selectedCategories;
-    search(_currentQuery); // Применяем фильтры к текущему запросу
-  }
-
-  List<FavoriteEntity> _filterResults(String query, List<String> categories) {
-    var results = _allItems.where((item) {
-      return item.title.toLowerCase().contains(query.toLowerCase());
+      return category.copyWith(isSelected: wasSelected);
     }).toList();
 
-    if (categories.isNotEmpty &&
-        categories.length < _itemCategories.values.toSet().length) {
-      results = results.where((item) {
-        final itemCategory = _itemCategories[item.id];
-        return itemCategory != null && categories.contains(itemCategory);
-      }).toList();
-    }
+    final count = categoriesWithSelection.where((c) => c.isSelected).length;
+    emit(SearchFilterOpen(categoriesWithSelection, count));
+  }
 
-    return results;
+  void toggleCategory(String name) {
+    if (state is SearchFilterOpen) {
+      final current = state as SearchFilterOpen;
+      final updated = current.categories.map((c) {
+        return c.name == name ? c.copyWith(isSelected: !c.isSelected) : c;
+      }).toList();
+      final count = updated.where((c) => c.isSelected).length;
+      emit(SearchFilterOpen(updated, count));
+    }
+  }
+
+  void applyFilter() {
+    if (state is SearchFilterOpen) {
+      final current = state as SearchFilterOpen;
+      _appliedFilters = current.categories.where((c) => c.isSelected).toList();
+
+      emit(SearchInitial(_recentSearches));
+    }
+  }
+
+  void clearRecent(String item) {
+    _recentSearches.remove(item);
+    emit(SearchInitial(List.from(_recentSearches)));
+  }
+
+  void clearAllRecent() {
+    _recentSearches.clear();
+    emit(SearchInitial([]));
   }
 }
