@@ -39,14 +39,12 @@ class _EntryPageState extends State<EntryPage> {
                     hint: '+996 ',
                     controller: TextEditingController(),
                     helperText: '',
-                    errorText: '',
+                   
                   ),
                   CustomTextfield(
                     label: 'Пароль',
                     hint: '**********',
-                    errorText: isPasswordError
-                        ? 'Неверный пароль. Проверьте ваш пароль.'
-                        : null,
+                
                     prefixIcon: Icons.lock,
                     isPassword: true,
                     helperText:
