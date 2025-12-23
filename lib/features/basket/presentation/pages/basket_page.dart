@@ -3,14 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_cubit.dart';
-import 'package:talas_jarnama/features/favorite/presentation/cubit/favorites_state.dart';
-import 'package:talas_jarnama/features/favorite/presentation/widgets/widgets.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
+import 'package:talas_jarnama/features/basket/presentation/cubit/basket_cubit.dart';
+import 'package:talas_jarnama/features/basket/presentation/cubit/basket_state.dart';
+import 'package:talas_jarnama/features/basket/presentation/widgets/widgets.dart';
 
-class FavoritesPage extends StatelessWidget {
-  const FavoritesPage({Key? key}) : super(key: key);
+class BasketPage extends StatelessWidget {
+  const BasketPage({super.key});
 
-  final bool isGuest = false; // поменяй на true для теста гостя
+  final bool isGuest = false; //  true для теста гостя
 
   @override
   Widget build(BuildContext context) {
@@ -25,11 +26,7 @@ class FavoritesPage extends StatelessWidget {
             },
             icon: Icon(Icons.arrow_back_ios, size: 32),
           ),
-          title: const Text(
-            'Сохранённые объявления',
-
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-          ),
+          title: Text('Сохранённые объявления', style: AppTextStyles.h3),
           centerTitle: true,
 
           backgroundColor: Colors.white,
@@ -41,7 +38,7 @@ class FavoritesPage extends StatelessWidget {
     }
 
     return BlocProvider(
-      create: (_) => FavoritesCubit()..loadFavorites(),
+      create: (_) => BasketCubit()..loadBasket(),
       child: Scaffold(
         backgroundColor: Colors.white,
 
@@ -52,27 +49,23 @@ class FavoritesPage extends StatelessWidget {
             },
             icon: Icon(Icons.arrow_back_ios, size: 32),
           ),
-          title: const Text(
-            'Сохранённые объявления',
-
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-          ),
+          title: Text('Сохранённые объявления', style: AppTextStyles.h3),
           centerTitle: true,
 
           backgroundColor: Colors.white,
           elevation: 0,
         ),
 
-        body: BlocBuilder<FavoritesCubit, FavoritesState>(
+        body: BlocBuilder<BasketCubit, BasketState>(
           builder: (context, state) {
-            if (state is FavoritesLoading) {
+            if (state is BasketLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-            if (state is FavoritesEmpty || state is FavoritesInitial) {
+            if (state is BasketEmpty || state is BasketInitial) {
               return const Center(child: EmptyFavoritesScreen());
             }
 
-            if (state is FavoritesLoaded) {
+            if (state is BasketLoaded) {
               return Column(
                 children: [
                   Padding(
@@ -84,19 +77,19 @@ class FavoritesPage extends StatelessWidget {
                           onPressed: () {
                             showDialog(
                               context: context,
-                              builder: (_) => ClearAllFavorites(
+                              builder: (_) => ClearAllBasket(
                                 onClear: () => context
-                                    .read<FavoritesCubit>()
+                                    .read<BasketCubit>()
                                     .clearFavorites(),
                               ),
                             );
                           },
-                          child: const Text(
+                          child: Text(
                             'Очистить всё',
                             style: TextStyle(
+                              fontFamily: 'Montserrat',
                               color: AppColors.primary,
                               fontSize: 16,
-                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
@@ -116,11 +109,10 @@ class FavoritesPage extends StatelessWidget {
                       itemCount: state.items.length,
                       itemBuilder: (context, index) {
                         final item = state.items[index];
-                        return FavoriteItemCard(
+                        return BasketItemCard(
                           item: item,
-                          onRemove: () => context
-                              .read<FavoritesCubit>()
-                              .removeItem(item.id),
+                          onRemove: () =>
+                              context.read<BasketCubit>().removeItem(item.id),
                         );
                       },
                     ),

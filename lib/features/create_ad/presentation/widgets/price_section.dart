@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_cubit.dart';
@@ -11,16 +13,17 @@ class PriceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool hasPrice = ad.price.isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Цена', style: AppTextStyles.body),
         const SizedBox(height: 8),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 1.5),
+            border: Border.all(color: AppColors.gray, width: 1.5),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
@@ -32,20 +35,15 @@ class PriceSection extends StatelessWidget {
                   onChanged: (v) =>
                       context.read<CreateAdCubit>().updatePrice(v),
                   keyboardType: TextInputType.number,
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 14,
-                    height: 1.0,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 16,
+                    color: Colors.black,
                   ),
                   decoration: InputDecoration(
                     hintText: 'Договорная',
-                    hintStyle: const TextStyle(
-                      fontFamily: 'Nunito',
-                      fontSize: 14,
-                      color: Colors.grey,
-                      height: 1.0,
-                    ),
-                    suffixText: ' ₸',
+                    hintStyle: AppTextStyles.registrationInput,
+
                     border: InputBorder.none,
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
@@ -55,12 +53,16 @@ class PriceSection extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 4),
-              Image.asset(
-                'assets/icons/som.png',
-                width: 12,
-                height: 12,
+
+              SvgPicture.asset(
+                'assets/icons/som.svg',
+                width: 10,
+                height: 14,
                 fit: BoxFit.contain,
+                colorFilter: ColorFilter.mode(
+                  hasPrice ? Colors.black : AppColors.mediumGrey,
+                  BlendMode.srcIn,
+                ),
               ),
             ],
           ),

@@ -28,7 +28,7 @@ class SearchItemCard extends StatelessWidget {
                 loadingBuilder: (context, child, progress) {
                   if (progress == null) return child;
                   return Container(
-                    color: Colors.grey[200],
+                    color: Colors.white,
                     child: const Center(
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
@@ -36,7 +36,7 @@ class SearchItemCard extends StatelessWidget {
                 },
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    color: Colors.grey[200],
+                    color: Colors.white,
                     child: const Icon(
                       Icons.image_not_supported,
                       size: 48,
@@ -52,7 +52,7 @@ class SearchItemCard extends StatelessWidget {
 
           Text(
             item.price,
-            style: AppTextStyles.price,
+            style: AppTextStyles.h1,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -61,12 +61,7 @@ class SearchItemCard extends StatelessWidget {
 
           Text(
             item.title,
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              color: Colors.black,
-            ),
+            style: AppTextStyles.h3,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -77,12 +72,7 @@ class SearchItemCard extends StatelessWidget {
             flex: 4,
             child: Text(
               item.description,
-              style: const TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 14,
-                color: AppColors.textSecondary,
-                height: 1.3,
-              ),
+              style: AppTextStyles.body,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
@@ -91,7 +81,7 @@ class SearchItemCard extends StatelessWidget {
           const SizedBox(height: 8),
 
           SizedBox(
-            height: 46,
+            height: 44,
             width: double.infinity,
             child: CustomElevatedButton(
               text: 'Добавить в корзину',

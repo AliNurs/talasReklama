@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:talas_jarnama/core/core.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
@@ -13,21 +14,21 @@ class GuestScreen extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset('assets/images/phone.png', width: 220, height: 220),
+          SvgPicture.asset('assets/icons/phone.svg', width: 220, height: 220),
           const SizedBox(height: 40),
           Text(
             'Вы не вошли в аккаунт',
             textAlign: TextAlign.center,
-            style: AppTextStyles.nunito24Bold,
+            style: AppTextStyles.h1,
           ),
           const SizedBox(height: 16),
           const Text(
             'Войдите или зарегистрируйтесь, чтобы\nполучить доступ к полному функционалу.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Nunito',
+              fontFamily: 'Montserrat',
               fontSize: 14,
-              color: Colors.grey,
+              color: AppColors.mediumGrey,
             ),
           ),
           const SizedBox(height: 48),
@@ -39,9 +40,10 @@ class GuestScreen extends StatelessWidget {
               backgroundColor: AppColors.primary,
               borderRadius: 50,
               textStyle: const TextStyle(
-                fontFamily: 'Nunito',
                 fontSize: 16,
-                fontWeight: FontWeight.bold,
+                fontFamily: 'Montserrat',
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
               ),
               onPressed: () {},
             ),
@@ -59,14 +61,7 @@ class GuestScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(50),
                 ),
               ),
-              child: const Text(
-                'Войти в аккаунт',
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              child: Text('Войти в аккаунт', style: AppTextStyles.h3),
             ),
           ),
         ],

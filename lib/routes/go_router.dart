@@ -9,7 +9,7 @@ import 'package:talas_jarnama/features/auth/presentation/pages/sms_page.dart';
 
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
 import 'package:talas_jarnama/features/detail/presentation/pages/detail_page.dart';
-import 'package:talas_jarnama/features/favorite/presentation/pages/favorites_page.dart';
+import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
@@ -58,10 +58,7 @@ final GoRouter goRouter = GoRouter(
 
     GoRoute(path: '/home', builder: (context, state) => const HomePage()),
     GoRoute(path: '/search', builder: (context, state) => const SearchPage()),
-    GoRoute(
-      path: '/favorite',
-      builder: (context, state) => const FavoritesPage(),
-    ),
+    GoRoute(path: '/basket', builder: (context, state) => const BasketPage()),
     GoRoute(
       path: '/createadpage',
       builder: (context, state) => const CreateAdPage(),

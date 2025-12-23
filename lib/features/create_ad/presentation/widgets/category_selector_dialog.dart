@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_cubit.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_state.dart';
@@ -35,17 +36,21 @@ class CategorySelectorDialog extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Категории',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Text('Категории', style: AppTextStyles.h3),
                   ),
 
                   const SizedBox(height: 24),
 
                   ...cats.map(
                     (c) => CheckboxListTile(
-                      title: Text(c.name, style: const TextStyle(fontSize: 16)),
+                      title: Transform.translate(
+                        offset: const Offset(-12, 0),
+                        child: Text(c.name, style: AppTextStyles.body),
+                      ),
                       value: c.isSelected,
                       onChanged: (_) =>
                           context.read<CreateAdCubit>().selectCategory(c.name),
