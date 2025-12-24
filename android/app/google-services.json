@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "601810957366",
+    "project_id": "talasreklama-c5465",
+    "storage_bucket": "talasreklama-c5465.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601810957366:android:2f882a7d617ad3fa04d497",
+        "android_client_info": {
+          "package_name": "com.example.talas_jarnama"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDnXCnHZ-RVYe-JWUzB2AV17Mjr6TC9mY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
