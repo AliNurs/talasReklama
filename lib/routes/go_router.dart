@@ -1,9 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/auth_wrapper_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/entry_page.dart';
 
 import 'package:talas_jarnama/features/auth/presentation/pages/login_page.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/register_phone.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/registration_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/sms_page.dart';
 
@@ -31,21 +33,40 @@ final GoRouter goRouter = GoRouter(
         child: const OnboardingPage(),
       ),
     ),
-
+    GoRoute(
+      path: '/registerphone',
+      builder: (context, state) => BlocProvider(
+        // sl<AuthCubit>() өзү автоматтык түрдө sendCodeUsecase-ти ичине салып алат
+        create: (_) => sl<AuthCubit>(),
+        child: const RegisterPhone(),
+      ),
+    ),
     GoRoute(
       path: '/auth_wrapper',
       builder: (context, state) => const AuthWrapperPage(),
     ),
 
     GoRoute(path: '/entry', builder: (context, state) => const EntryPage()),
-    GoRoute(path: '/sms', builder: (context, state) => const SmsPage()),
+    GoRoute(
+  path: '/sms',
+  builder: (context, state) => BlocProvider.value(
+    value: context.read<AuthCubit>(),
+    child: SmsPage(),
+  ),
+),
+
+
     GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
     GoRoute(path: '/detail', builder: (context, state) => const DetailPage()),
 
-    GoRoute(
-      path: '/registration',
-      builder: (context, state) => const RegistrationPage(),
-    ),
+   GoRoute(
+  path: '/registration',
+  builder: (context, state) => BlocProvider(
+    create: (_) => sl<AuthCubit>(),
+    child: RegistrationPage(),
+  ),
+),
+
 
     GoRoute(path: '/forgot', builder: (context, state) => const EntryPage()),
 
