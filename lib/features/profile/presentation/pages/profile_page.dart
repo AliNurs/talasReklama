@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-<<<<<<< HEAD
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_state.dart';
-=======
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
->>>>>>> 4e4063d3efd1413ef7e46008d44be9316c7fe338
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
 import 'package:talas_jarnama/features/profile/widgets/announcement_widget.dart';
@@ -29,7 +26,6 @@ class ProfilePageState extends State<ProfilePage> {
       backgroundColor: Colors.red,
       appBar: AppBar(
         leading: IconButton(
-<<<<<<< HEAD
           onPressed: () {
             if (context.canPop()) {
               context.pop();
@@ -38,13 +34,6 @@ class ProfilePageState extends State<ProfilePage> {
             }
           },
           icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
-=======
-          onPressed: () => Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => MainNavBar()),
-          ),
-          icon: Icon(Icons.arrow_back_ios, size: 32),
->>>>>>> 4e4063d3efd1413ef7e46008d44be9316c7fe338
         ),
         title: Text(
           "Мой Профиль",

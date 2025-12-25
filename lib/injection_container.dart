@@ -43,8 +43,6 @@ Future<void> init() async {
     () => OnboardingLocalDataSourceImpl(),
   );
 
-<<<<<<< HEAD
-  // Remote Datasource
   sl.registerLazySingleton<ProfileRemoteDatasource>(
     () => ProfileRemoteDatasourceImpl(),
   );
@@ -59,7 +57,7 @@ Future<void> init() async {
 
   // Cubit
   sl.registerFactory(() => ProfileCubit(sl<GetProfileUseCase>()));
-=======
+
   sl.registerLazySingleton<SendCodeRemoteDatasource>(
     () => SendCodeRemoteDatasource(dio: sl<Dio>()),
   );
@@ -85,7 +83,7 @@ Future<void> init() async {
       registerUsecase: sl<RegisterUsecase>(), // Кошулду
     ),
   );
- sl.registerLazySingleton<Dio>(
+  sl.registerLazySingleton<Dio>(
     () => Dio(BaseOptions(baseUrl: 'https://www.talasreklama.com/'))
       ..interceptors.add(
         LogInterceptor(
@@ -96,8 +94,8 @@ Future<void> init() async {
       ),
   );
   sl.registerLazySingleton<AuthRemoteDataSource>(
-  () => AuthRemoteDataSource(dio: sl<Dio>()),
-);
+    () => AuthRemoteDataSource(dio: sl<Dio>()),
+  );
 
   sl.registerLazySingleton<VerifyCodeRemoteDatasource>(
     // Кошулду
@@ -108,5 +106,4 @@ Future<void> init() async {
   );
 
   sl.registerLazySingleton(() => RegisterUsecase(repository: sl()));
->>>>>>> 4e4063d3efd1413ef7e46008d44be9316c7fe338
 }

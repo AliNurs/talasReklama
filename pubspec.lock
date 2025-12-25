@@ -97,8 +97,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.1"
-<<<<<<< HEAD
-=======
   dotted_border:
     dependency: "direct main"
     description:
@@ -107,7 +105,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
->>>>>>> 4e4063d3efd1413ef7e46008d44be9316c7fe338
   equatable:
     dependency: "direct main"
     description:
