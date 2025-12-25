@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/utils/validators.dart';
 import 'package:talas_jarnama/features/auth/data/models/register/auth_register_model.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/register/register_entity.dart';
@@ -104,12 +105,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     label: 'Фамилия',
                     hint: 'Введите фамилию',
                     controller: lastNameController,
+                 
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Фамилия обязательна';
                       }
                       return null;
-                    },
+                    }, isError: false, helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -123,7 +125,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         return 'Имя обязательно';
                       }
                       return null;
-                    },
+                    }, isError: false, helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -133,7 +135,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     hint: '996',
                     controller: phoneController,
                     keyboardType: TextInputType.phone,
-                    validator: Validators.validatePhone,
+                    validator: Validators.validatePhone, isError: false, helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -142,9 +144,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     label: 'Пароль',
                     hint: '********',
                     isPassword: true,
-                    prefixIcon: Icons.lock,
-                    helperText:
-                        'Минимум 8 символов, одна цифра и одна заглавная',
+                    
                     controller: passwordController,
                     validator: (value) {
                       if (value == null || value.length < 8) {
@@ -157,7 +157,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         return 'Добавьте цифру';
                       }
                       return null;
-                    },
+                    }, isError: false, helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -166,12 +166,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     label: 'Повторите пароль',
                     hint: '********',
                     isPassword: true,
-                    prefixIcon: Icons.lock,
+                    
                     controller: repeatPasswordController,
-                    validator: Validators.validatePassword,
+                    validator: Validators.validatePassword, isError: false, helperText: '',
                   ),
 
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 140),
 
                   CustomButton(
                     text: 'Зарегистрироваться',
@@ -198,12 +198,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     child: RichText(
                       text: TextSpan(
                         text: 'Уже есть аккаунт? ',
-                        style: const TextStyle(color: Colors.black),
+                        style: AppTextStyles.text,
                         children: [
                           TextSpan(
                             text: 'Войти ',
                             style: const TextStyle(
-                              color: AppColors.secondary,
+                              color: AppColors.primary,
                               fontWeight: FontWeight.w600,
                             ),
                             recognizer: TapGestureRecognizer()

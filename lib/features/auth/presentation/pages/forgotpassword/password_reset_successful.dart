@@ -30,26 +30,36 @@ class _PasswordResetSuccessfulState extends State<PasswordResetSuccessful> {
       },
       child: Scaffold(
         backgroundColor: AppColors.white,
-        body: Center(
+        body: Padding(
+          padding: const EdgeInsets.all(20),
           child: Column(
+            
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset('assets/images/image.png'),
+              const Spacer(),
+              Image.asset('assets/images/successpassword.png'),
               SizedBox(height: 10),
               Center(
                 child: Text(
-                  'Пароль успешно\n сброшен',
+                  'Пароль успешно\n         сброшен',
                   style: AppTextStyles.h1,
                 ),
               ),
-              SizedBox(height: 260),
-              CustomButton(
-                text: 'Войти с новым паролем',
-                onPressed: () {
-                  context.go('/entry');
-                },
-                backgroundColor: AppColors.secondary,
-                foregroundColor: AppColors.white,
+              
+              Expanded(
+                 flex: 1,
+                child: Align(
+                   alignment: Alignment.bottomCenter,
+                  child: CustomButton(
+                    text: 'Войти с новым паролем',
+                    onPressed: () {
+                      context.go('/entry');
+                    },
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.white,
+                  ),
+                ),
               ),
             ],
           ),

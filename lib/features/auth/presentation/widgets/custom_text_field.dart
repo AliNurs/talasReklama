@@ -1,29 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class CustomTextfield extends StatefulWidget {
   final String label;
   final String hint;
-  final String? helperText;
-
   final TextEditingController controller;
+
   final bool isPassword;
   final TextInputType keyboardType;
-  final bool isDate;
-  final IconData? prefixIcon;
-
   final String? Function(String?)? validator;
+
+  final FocusNode? focusNode;
+  final FocusNode? nextFocus;
 
   const CustomTextfield({
     super.key,
     required this.label,
     required this.hint,
     required this.controller,
-    this.helperText,
     this.isPassword = false,
     this.keyboardType = TextInputType.text,
-    this.isDate = false,
-    this.prefixIcon,
     this.validator,
+    this.focusNode,
+    this.nextFocus,
+    required bool isError,
+    String? errorText,
+    required String helperText,
   });
 
   @override
@@ -31,12 +34,13 @@ class CustomTextfield extends StatefulWidget {
 }
 
 class _CustomTextfieldState extends State<CustomTextfield> {
-  late bool _obscureText;
+  late bool _isPasswordHidden;
 
   @override
   void initState() {
     super.initState();
-    _obscureText = widget.isPassword;
+
+    _isPasswordHidden = widget.isPassword;
   }
 
   @override
@@ -47,104 +51,91 @@ class _CustomTextfieldState extends State<CustomTextfield> {
         Text(
           widget.label,
           style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF6A6A6A),
-            fontWeight: FontWeight.w500,
+            fontSize: 14,
+            color: AppColors.black
           ),
         ),
         const SizedBox(height: 6),
 
-        TextFormField(
-          controller: widget.controller,
-          obscureText: _obscureText,
-          keyboardType: widget.keyboardType,
-          readOnly: widget.isDate,
-          validator: widget.validator,
-          onTap: widget.isDate
-              ? () async {
-                  FocusScope.of(context).unfocus();
+        Stack(
+          children: [
+            TextFormField(
+              controller: widget.controller,
+              focusNode: widget.focusNode,
+              keyboardType: widget.keyboardType,
 
-                  final pickedDate = await showDatePicker(
-                    context: context,
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(1950),
-                    lastDate: DateTime(2100),
-                  );
+              obscureText: widget.isPassword ? _isPasswordHidden : false,
 
-                  if (pickedDate != null) {
-                    widget.controller.text =
-                        "${pickedDate.day.toString().padLeft(2, '0')}."
-                        "${pickedDate.month.toString().padLeft(2, '0')}."
-                        "${pickedDate.year}";
-                  }
-                }
-              : null,
-          decoration: InputDecoration(
-            hintText: widget.hint,
-            hintStyle: const TextStyle(fontSize: 14, color: Color(0xFFBDBDBD)),
+              validator: widget.validator,
+              textInputAction: widget.nextFocus != null
+                  ? TextInputAction.next
+                  : TextInputAction.done,
+              onFieldSubmitted: (_) {
+                widget.nextFocus?.requestFocus();
+              },
+              style: const TextStyle(fontSize: 14, color: Colors.black),
+              decoration: InputDecoration(
+                hintText: widget.hint,
+                hintStyle: const TextStyle(
+                  fontSize: 16,
+                  color: AppColors.black,
+                ),
+                filled: true,
+                fillColor: Colors.white,
+                contentPadding: EdgeInsets.fromLTRB(
+                  16,
+                  14,
+                  widget.isPassword ? 48 : 16,
+                  14,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: Color(0xFFFF7A00),
+                    width: 1.5,
+                  ),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: Colors.red),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: Colors.red, width: 1.5),
+                ),
+              ),
+            ),
 
-            prefixIcon: widget.prefixIcon != null
-                ? Icon(widget.prefixIcon, color: const Color(0xFF9E9E9E))
-                : null,
-
-            suffixIcon: widget.isPassword
-                ? IconButton(
-                    icon: Icon(
-                      _obscureText ? Icons.visibility_off : Icons.visibility,
-                      color: const Color(0xFF9E9E9E),
+            if (widget.isPassword)
+              Positioned(
+                right: 14,
+                top: 14,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () {
+                    setState(() {
+                      _isPasswordHidden = !_isPasswordHidden;
+                    });
+                  },
+                  child: SvgPicture.asset(
+                    _isPasswordHidden
+                        ? 'assets/icons/eye_closed.svg'
+                        : 'assets/icons/eye_opened.svg',
+                    width: 20,
+                    height: 20,
+                    colorFilter: const ColorFilter.mode(
+                      Color(0xFF9E9E9E),
+                      BlendMode.srcIn,
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscureText = !_obscureText;
-                      });
-                    },
-                  )
-                : widget.isDate
-                ? const Icon(
-                    Icons.calendar_today,
-                    size: 20,
-                    color: Color(0xFF9E9E9E),
-                  )
-                : null,
-
-            filled: true,
-            fillColor: Colors.white,
-
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 16,
-            ),
-
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
-            ),
-
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Colors.orange, width: 1.5),
-            ),
-
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Colors.red),
-            ),
-
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Colors.red, width: 1.5),
-            ),
-          ),
+                  ),
+                ),
+              ),
+          ],
         ),
-
-        if (widget.helperText != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 6, left: 4),
-            child: Text(
-              widget.helperText!,
-              style: const TextStyle(fontSize: 12, color: Colors.black45),
-            ),
-          ),
       ],
     );
   }
