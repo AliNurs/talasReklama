@@ -1,63 +1,94 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
-import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
+
+import 'package:flutter_svg/svg.dart';
+
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
+import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
 
 class AuthWrapperPage extends StatelessWidget {
   const AuthWrapperPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Dialog(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 500),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 60),
-              Expanded(
-                flex: 4,
-                child: Center(
-                  child: Image.asset(
-                    'assets/images/image 1.png',
-                    width: MediaQuery.of(context).size.width * 0.72,
-                    height: MediaQuery.of(context).size.width * 0.72,
-                    fit: BoxFit.contain,
-                  ),
+              SvgPicture.asset(
+                'assets/icons/phone.svg',
+                width: 220,
+                height: 220,
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Войдите в аккаунт \nили зарегистрируйтесь',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.h1,
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Чтобы разместить объявление, \nнеобходимо войти в аккаунт\n или зарегистрироваться.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Montserrat',
+                  fontSize: 14,
+                  color: AppColors.mediumGrey,
                 ),
               ),
-
-              const SizedBox(height: 290),
-              CustomButton(
-                text: 'Зарегистрироваться',
-                onPressed: () {
-                  context.go('/registration');
-                },
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.white,
+              const SizedBox(height: 48),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: CustomElevatedButton(
+                  text: 'Зарегистрироваться',
+                  backgroundColor: AppColors.primary,
+                  borderRadius: 50,
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontFamily: 'Montserrat',
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  onPressed: () {
+                    context.go('/registration');
+                  },
+                ),
               ),
-
-              const SizedBox(height: 5),
-
-              CustomButton(
-                text: 'Войти в аккаунт',
-                onPressed: () {},
-                backgroundColor: AppColors.gray,
-                foregroundColor: AppColors.black,
-              ),
-
-              const SizedBox(height: 5),
-
-              TextButton(
-                onPressed: () {
-                  context.go('/home');
-                },
-                child: const Text(
-                  'Войти как гость',
-                  style: TextStyle(fontSize: 16, color: AppColors.primary),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () {
+                    context.go('/entry');
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.primary,
+                    side: const BorderSide(color: AppColors.primary, width: 2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                  ),
+                  child: Text(
+                    'Войти ',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontFamily: 'Montserrat',
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
             ],

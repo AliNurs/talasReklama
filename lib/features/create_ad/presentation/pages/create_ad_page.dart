@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+
 import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_cubit.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_state.dart';
@@ -259,7 +261,17 @@ class CreateAdPage extends StatelessWidget {
                       backgroundColor: AppColors.primary,
                       padding: const EdgeInsets.symmetric(vertical: 18),
                       textStyle: AppTextStyles.button,
-                      onPressed: () => context.read<CreateAdCubit>().publish(),
+                      onPressed: () {
+                        if (context.read<AuthCubit>().canCreateAd()) {
+                          context.read<CreateAdCubit>().publish();
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Сначала авторизуйтесь'),
+                            ),
+                          );
+                        }
+                      },
                     ),
                   ),
                   const SizedBox(height: 20),

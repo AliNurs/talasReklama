@@ -115,12 +115,19 @@ class ProfilePageState extends State<ProfilePage> {
               SizedBox(height: 8),
               ButtonWidget(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => NotificationPage()),
-                  );
+                  onPressed:
+                  () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => NotificationPage(),
+                      ),
+                    );
+                  };
                 },
+
                 iconPath: 'assets/icons/notification.svg',
+
                 text: "Уведомления",
                 textColor: AppColors.black,
                 iconColor: AppColors.black,

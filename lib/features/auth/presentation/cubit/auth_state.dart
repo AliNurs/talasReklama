@@ -1,4 +1,3 @@
-// States
 import 'package:equatable/equatable.dart';
 
 abstract class AuthState extends Equatable {
@@ -22,3 +21,9 @@ class AuthError extends AuthState {
 class AuthCodeVerified extends AuthState {}
 
 class AuthRegistered extends AuthState {}
+
+class AuthLoggedIn extends AuthState {}
+
+class AuthPasswordResetSuccess extends AuthState {}
+
+class AuthGuest extends AuthState {}

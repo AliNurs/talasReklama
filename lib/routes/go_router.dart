@@ -1,12 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/auth_wrapper_page.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/entry_page.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/login_page.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/register_phone.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/registration_page.dart';
-import 'package:talas_jarnama/features/auth/presentation/pages/sms_page.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/forgot_password.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/forgot_password_send_code.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/password_reset.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/password_reset_error.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/password_reset_successful.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/login/entry_page.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/register/registration_page.dart';
+import 'package:talas_jarnama/features/auth/presentation/pages/register/register_send_code.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
 import 'package:talas_jarnama/features/detail/presentation/pages/detail_page.dart';
 import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
@@ -15,16 +19,40 @@ import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/pages/splash_page.dart';
-import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
-import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
-import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
-import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
 import 'package:talas_jarnama/injection_container.dart';
+import 'package:talas_jarnama/routes/go_router_refresh.dart';
 
 final GoRouter goRouter = GoRouter(
   initialLocation: '/splash',
+  refreshListenable: GoRouterRefreshBloc(sl<AuthCubit>()),
+  redirect: (context, state) {
+    final authState = context.read<AuthCubit>().state;
+    print(
+      'redirect called | current path: ${state.uri.path} | auth: $authState',
+    );
 
+    if (authState is AuthGuest) {
+      if (state.uri.path == '/createadpage' ||
+          state.uri.path.startsWith('/profile')) {
+        return '/auth_wrapper';
+      }
+      if (authState is AuthLoggedIn &&
+          (state.uri.path == '/entry' || state.uri.path == '/registration')) {
+        print('→ redirecting logged-in user away from auth pages');
+        return '/main_nav_bar';
+      }
+      return null;
+    }
+
+    // Optional: if logged in and trying to go to login/register → redirect to home
+    if (authState is AuthLoggedIn &&
+        (state.uri.path == '/entry' || state.uri.path == '/registration')) {
+      return '/main_nav_bar';
+    }
+
+    return null;
+  },
   routes: [
     GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
 
@@ -36,65 +64,50 @@ final GoRouter goRouter = GoRouter(
       ),
     ),
     GoRoute(
-      path: '/registerphone',
-      builder: (context, state) => BlocProvider(
-        // sl<AuthCubit>() өзү автоматтык түрдө sendCodeUsecase-ти ичине салып алат
-        create: (_) => sl<AuthCubit>(),
-        child: const RegisterPhone(),
-      ),
+      path: '/main_nav_bar',
+      builder: (context, state) => const MainNavBar(),
     ),
     GoRoute(
       path: '/auth_wrapper',
       builder: (context, state) => const AuthWrapperPage(),
     ),
 
-    GoRoute(path: '/entry', builder: (context, state) => const EntryPage()),
-    GoRoute(
-      path: '/sms',
-      builder: (context, state) => BlocProvider.value(
-        value: context.read<AuthCubit>(),
-        child: SmsPage(),
-      ),
-    ),
-
-    GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
-    GoRoute(path: '/detail', builder: (context, state) => const DetailPage()),
-
     GoRoute(
       path: '/registration',
-      builder: (context, state) => BlocProvider(
-        create: (_) => sl<AuthCubit>(),
-        child: RegistrationPage(),
-      ),
+      builder: (context, state) => const RegistrationPage(),
+    ),
+    GoRoute(
+      path: '/registersendcode',
+      builder: (context, state) => const RegisterSendCode(),
     ),
 
-    GoRoute(path: '/forgot', builder: (context, state) => const EntryPage()),
+    GoRoute(path: '/entry', builder: (context, state) => const EntryPage()),
+
+    GoRoute(
+      path: '/forgotpassword',
+      builder: (context, state) => const ForgotPassword(),
+    ),
+    GoRoute(
+      path: '/forgotpasswordsendcode',
+      builder: (context, state) => const ForgotPasswordSendCode(),
+    ),
+    GoRoute(
+      path: '/resetpassword',
+      builder: (context, state) => const PasswordReset(),
+    ),
+    GoRoute(
+      path: '/passwordresetsuccses',
+      builder: (context, state) => const PasswordResetSuccessful(),
+    ),
+    GoRoute(
+      path: '/passwordreseterror',
+      builder: (context, state) => const PasswordresetError(),
+    ),
+    GoRoute(path: '/detail', builder: (context, state) => const DetailPage()),
 
     GoRoute(path: '/home', builder: (context, state) => const HomePage()),
 
-    GoRoute(
-      path: '/main_nav_bar',
-      builder: (context, state) => const MainNavBar(),
-    ),
-
-    // Profile routes
-    GoRoute(
-      path: '/profile',
-      builder: (context, state) => BlocProvider(
-        create: (_) => sl<ProfileCubit>()..loadProfile(),
-        child: const ProfilePage(),
-      ),
-    ),
-
-    GoRoute(
-      path: '/edit-profile',
-      builder: (context, state) => EditProfilePage(),
-    ),
-    GoRoute(
-      path: '/notifications',
-      builder: (context, state) => NotificationPage(),
-    ),
-
+    GoRoute(path: '/home', builder: (context, state) => const HomePage()),
     GoRoute(path: '/search', builder: (context, state) => const SearchPage()),
     GoRoute(path: '/basket', builder: (context, state) => const BasketPage()),
     GoRoute(
