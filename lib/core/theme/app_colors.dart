@@ -10,4 +10,6 @@ class AppColors {
   static const Color red = Color(0xFFE53935);
   static const Color background = Color(0xFFF5F5F5);
   static const Color textSecondary = Color(0xFF666666);
+  static const Color mediumGrey = Color(0xFFA3A3A3);
+  static const Color success = Color(0xFF2BCCBD);
 }

@@ -25,9 +25,14 @@ dependencies:
   equatable: ^2.0.7
   get_it: ^7.6.7
   shared_preferences: ^2.5.4
-
+  image_picker: ^1.2.1
+  dotted_border: ^3.1.0
   pin_code_fields: ^8.0.1
   dio: ^5.9.0
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4e4063d3efd1413ef7e46008d44be9316c7fe338
 
 dev_dependencies:
   flutter_test:
@@ -44,7 +49,6 @@ flutter:
 
  
   assets:
-    - assets/icons/
     - assets/icons/
     - assets/images/
 

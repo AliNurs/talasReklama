@@ -20,18 +20,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   final pages = const [
     OnboardingItem(
-      image: 'assets/images/advertising.jpg',
+      image: 'assets/images/advertising.png',
       title: 'Все объявления — в одном\n месте',
       description:
           'Находите товары и услуги быстро и\n удобно. Всё, что нужно — рядом.',
     ),
     OnboardingItem(
-      image: 'assets/images/designing-a-website.jpg',
+      image: 'assets/images/designing-a-website.png',
       title: 'Размещайте объявления\n за пару минут',
       description: 'Добавьте фото, описание и контакты.\nБез лишних шагов.',
     ),
     OnboardingItem(
-      image: 'assets/images/facetime-meeting.jpg',
+      image: 'assets/images/assets/images/facetime-meeting.png',
       title: 'Связывайтесь\n напрямую',
       description:
           'Звоните или пишите продавцу сразу.\nБез посредников и ожиданий.',

@@ -35,7 +35,6 @@ class _PasswordResetState extends State<PasswordReset> {
                     hint: 'Пароль123',
                     controller: TextEditingController(),
                     helperText: '',
-                    errorText: '',
                   ),
                   CustomTextfield(
                     label: 'Повторите пароль',

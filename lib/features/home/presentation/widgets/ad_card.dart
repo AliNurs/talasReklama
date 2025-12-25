@@ -70,7 +70,7 @@ class AdCard extends StatelessWidget {
           height: 36,
           child: ElevatedButton(
             onPressed: () {
-              context.go('/favorites');
+              context.go('/basket');
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,

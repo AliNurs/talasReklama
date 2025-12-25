@@ -1,7 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/auth_local_datasource.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
+import 'package:talas_jarnama/injection_container.dart';
 
 class SmsPage extends StatefulWidget {
   const SmsPage({super.key});
@@ -13,7 +19,9 @@ class SmsPage extends StatefulWidget {
 class _SmsPageState extends State<SmsPage> {
   int seconds = 59;
   Timer? timer;
-
+  final TextEditingController pinController = TextEditingController();
+  final StreamController<ErrorAnimationType> errorController =
+      StreamController<ErrorAnimationType>();
   @override
   void initState() {
     super.initState();
@@ -36,101 +44,131 @@ class _SmsPageState extends State<SmsPage> {
   @override
   void dispose() {
     timer?.cancel();
+    pinController.dispose();
+    errorController.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: AppBar(
+    return BlocListener<AuthCubit, AuthState>(
+      listener: (context, state) async {
+        if (state is AuthCodeVerified) {
+          final phone = await sl<AuthLocalDataSource>().getPhone();
+          context.read<AuthCubit>().completeRegistration();
+        }
+
+        if (state is AuthRegistered) {
+          context.go('/main_nav_bar');
+        }
+
+        if (state is AuthError) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
+        }
+      },
+      child: Scaffold(
         backgroundColor: AppColors.white,
-        title: const Text('Введите код из сообщений'),
-        centerTitle: true,
-        leading: const Icon(Icons.arrow_back_ios_new_outlined),
-      ),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            'Мы отправили 6-значный код на ваш\nномер +996 700 123 456',
-            textAlign: TextAlign.center,
+        appBar: AppBar(
+          backgroundColor: AppColors.white,
+          title: FutureBuilder<String?>(
+            future: sl<AuthLocalDataSource>().getPhone(),
+            builder: (context, snapshot) {
+              if (!snapshot.hasData) return const SizedBox();
+              return Text(
+                'Мы отправили 6-значный код на ваш\nномер ${snapshot.data}',
+                textAlign: TextAlign.center,
+              );
+            },
           ),
 
-          const SizedBox(height: 24),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: PinCodeTextField(
-              appContext: context,
-              length: 6,
-              autoFocus: true,
-              keyboardType: TextInputType.number,
-
-              enableActiveFill: true,
-              animationType: AnimationType.fade,
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
-
-              textStyle: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
-
-              pinTheme: PinTheme(
-                shape: PinCodeFieldShape.box,
-                borderRadius: BorderRadius.circular(8),
-                fieldHeight: 50,
-                fieldWidth: 44,
-
-                inactiveColor: Colors.grey.shade300,
-                inactiveFillColor: Colors.white,
-
-                selectedColor: AppColors.secondary,
-                selectedFillColor: Colors.white,
-
-                activeColor: AppColors.secondary,
-                activeFillColor: Colors.white,
-              ),
-
-              onCompleted: (code) async {
-                debugPrint('Код толук киргизилди: $code');
-
-                final isValid = true;
-
-                if (!mounted) return;
-
-                if (isValid) {
-                  Navigator.pushNamed(context, '/reset-password');
-                }
+          centerTitle: true,
+          leading: const Icon(Icons.arrow_back_ios_new_outlined),
+        ),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FutureBuilder<String?>(
+              future: sl<AuthLocalDataSource>().getPhone(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) return const SizedBox();
+                return Text(
+                  'Мы отправили 6-значный код на ваш\nномер ${snapshot.data}',
+                  textAlign: TextAlign.center,
+                );
               },
             ),
-          ),
-          
 
-          const SizedBox(height: 16),
+            const SizedBox(height: 24),
 
-          GestureDetector(
-            onTap: seconds == 0
-                ? () {
-                    setState(() {
-                      seconds = 59;
-                    });
-                    startTimer();
-                    debugPrint('Код кайра жөнөтүлдү');
-                  }
-                : null,
-            child: Text(
-              seconds > 0
-                  ? 'Отправить код повторно: 00:${seconds.toString().padLeft(2, '0')}'
-                  : 'Отправить код повторно',
-              style: TextStyle(
-                fontSize: 14,
-                color: seconds > 0 ? Colors.grey : AppColors.secondary,
-                fontWeight: FontWeight.w500,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: PinCodeTextField(
+                appContext: context,
+                length: 6,
+                controller: pinController,
+                errorAnimationController: errorController,
+                autoFocus: true,
+                keyboardType: TextInputType.number,
+
+                enableActiveFill: true,
+                animationType: AnimationType.fade,
+                separatorBuilder: (_, __) => const SizedBox(width: 6),
+
+                textStyle: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+
+                pinTheme: PinTheme(
+                  shape: PinCodeFieldShape.box,
+                  borderRadius: BorderRadius.circular(8),
+                  fieldHeight: 50,
+                  fieldWidth: 44,
+
+                  inactiveColor: Colors.grey.shade300,
+                  inactiveFillColor: Colors.white,
+
+                  selectedColor: AppColors.secondary,
+                  selectedFillColor: Colors.white,
+
+                  activeColor: AppColors.secondary,
+                  activeFillColor: Colors.white,
+                ),
+
+                onCompleted: (code) {
+                  context.read<AuthCubit>().verifyCode(code);
+                },
               ),
             ),
-          ),
-        ],
+
+            const SizedBox(height: 16),
+
+            GestureDetector(
+              onTap: seconds == 0
+                  ? () async {
+                      setState(() => seconds = 59);
+                      startTimer();
+                      pinController.clear();
+                      final phone = await sl<AuthLocalDataSource>().getPhone();
+                      context.read<AuthCubit>().sendCode(phone!);
+                    }
+                  : null,
+
+              child: Text(
+                seconds > 0
+                    ? 'Отправить код повторно: 00:${seconds.toString().padLeft(2, '0')}'
+                    : 'Отправить код повторно',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: seconds > 0 ? Colors.grey : AppColors.secondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
