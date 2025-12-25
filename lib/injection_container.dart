@@ -6,6 +6,12 @@ import 'package:talas_jarnama/features/onboarding/domain/repositories/onboarding
 import 'package:talas_jarnama/features/onboarding/domain/usecases/get_onboarding_status.dart';
 import 'package:talas_jarnama/features/onboarding/domain/usecases/set_onboarding_complete.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
+import 'package:talas_jarnama/features/profile/data/datasource/profile_remote_datasource.dart';
+import 'package:talas_jarnama/features/profile/data/repository_impl/profile_remote_datasource_impl.dart';
+import 'package:talas_jarnama/features/profile/data/repository_impl/profile_repositpry_impl.dart';
+import 'package:talas_jarnama/features/profile/domain/repository/profile_repository.dart';
+import 'package:talas_jarnama/features/profile/domain/usecases/get_profile_usecase.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -25,4 +31,20 @@ Future<void> init() async {
   sl.registerLazySingleton<OnboardingLocalDataSource>(
     () => OnboardingLocalDataSourceImpl(),
   );
+
+  // Remote Datasource
+  sl.registerLazySingleton<ProfileRemoteDatasource>(
+    () => ProfileRemoteDatasourceImpl(),
+  );
+
+  // Repository
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl<ProfileRemoteDatasource>()),
+  );
+
+  // UseCase
+  sl.registerLazySingleton(() => GetProfileUseCase(sl<ProfileRepository>()));
+
+  // Cubit
+  sl.registerFactory(() => ProfileCubit(sl<GetProfileUseCase>()));
 }

@@ -12,6 +12,11 @@ import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/pages/splash_page.dart';
+import 'package:talas_jarnama/features/profile/domain/usecases/get_profile_usecase.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
+import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 import 'package:talas_jarnama/injection_container.dart';
 
 final GoRouter goRouter = GoRouter(
@@ -49,6 +54,24 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       path: '/main_nav_bar',
       builder: (context, state) => const MainNavBar(),
+    ),
+
+    // Profile routes
+    GoRoute(
+      path: '/profile',
+      builder: (context, state) => BlocProvider(
+        create: (_) => sl<ProfileCubit>()..loadProfile(),
+        child: const ProfilePage(),
+      ),
+    ),
+  
+    GoRoute(
+      path: '/edit-profile',
+      builder: (context, state) => EditProfilePage(),
+    ),
+    GoRoute(
+      path: '/notifications',
+      builder: (context, state) => NotificationPage(),
     ),
   ],
 );

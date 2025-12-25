@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class GuestProfilePage extends StatefulWidget {
@@ -43,7 +44,9 @@ class GuestProfilePageState extends State<GuestProfilePage> {
               ),
               SizedBox(height: 155),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.go('/registration');
+                },
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   minimumSize: Size(double.infinity, 50),
@@ -65,7 +68,9 @@ class GuestProfilePageState extends State<GuestProfilePage> {
               ),
               SizedBox(height: 19),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.go('/home');
+                },
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   minimumSize: Size(double.infinity, 50),

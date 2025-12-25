@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_state.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
 import 'package:talas_jarnama/features/profile/widgets/announcement_widget.dart';
@@ -18,10 +22,15 @@ class ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.red,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            Navigator.pop(context);
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/home');
+            }
           },
           icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
         ),
@@ -31,42 +40,65 @@ class ProfilePageState extends State<ProfilePage> {
             fontSize: 16,
             color: AppColors.black,
             fontFamily: 'Montserrat',
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.only(
-            left: 24,
-            top: 20,
-            right: 24,
-            bottom: 70,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 25),
           child: Column(
             children: [
-              ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: AppColors.white,
-                  child: Image.asset(
-                    'assets/icons/person.png',
-                    width: 60,
-                    height: 60,
-                  ),
-                ),
-                title: Text(
-                  "Аман Аманов",
-                  style: TextStyle(
-                    color: AppColors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                subtitle: Text(
-                  "+996 700 123 456",
-                  style: TextStyle(color: AppColors.black, fontSize: 11),
-                ),
+              BlocBuilder<ProfileCubit, ProfileState>(
+                builder: (context, state) {
+                  if (state.status == ProfileStatus.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (state.status == ProfileStatus.error) {
+                    return Center(child: Text(state.error ?? 'Error'));
+                  }
+
+                  if (state.status == ProfileStatus.success) {
+                    final profile = state.profile!;
+
+                    return ListTile(
+                      leading: CircleAvatar(
+                        radius: 30,
+                        backgroundColor: AppColors.white,
+                        backgroundImage:
+                            profile.avatar != null && profile.avatar!.isNotEmpty
+                            ? NetworkImage(profile.avatar!)
+                            : null,
+                        child: profile.avatar == null || profile.avatar!.isEmpty
+                            ? Icon(
+                                Icons.person,
+                                size: 32,
+                                color: AppColors.gray,
+                              )
+                            : null,
+                      ),
+
+                      title: Text(
+                        profile.username,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        profile.phone,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    );
+                  }
+                  return const SizedBox();
+                },
               ),
+
               SizedBox(height: 24),
               ButtonWidget(
                 onPressed: () {
@@ -75,7 +107,7 @@ class ProfilePageState extends State<ProfilePage> {
                     MaterialPageRoute(builder: (context) => EditProfilePage()),
                   );
                 },
-                iconPath: 'assets/icons/pencil.png',
+                iconPath: 'assets/icons/pencil.svg',
                 text: "Редактировать профиль",
                 textColor: AppColors.black,
                 iconColor: AppColors.black,
@@ -88,7 +120,7 @@ class ProfilePageState extends State<ProfilePage> {
                     MaterialPageRoute(builder: (context) => NotificationPage()),
                   );
                 },
-                iconPath: 'assets/icons/notification.png',
+                iconPath: 'assets/icons/notification.svg',
                 text: "Уведомления",
                 textColor: AppColors.black,
                 iconColor: AppColors.black,
@@ -136,10 +168,11 @@ class ProfilePageState extends State<ProfilePage> {
               ),
             ),
             onPressed: () {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (context) => HomePage()),
-              // );
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/main_nav_bar');
+              }
             },
             child: const Text(
               "Выйти",
@@ -156,7 +189,7 @@ class ProfilePageState extends State<ProfilePage> {
               elevation: 0,
             ),
             onPressed: () {
-              Navigator.pop(context);
+              context.canPop();
             },
             child: const Text(
               "Отмена",
