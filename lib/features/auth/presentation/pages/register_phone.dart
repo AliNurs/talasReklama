@@ -29,7 +29,7 @@ class _RegisterPhoneState extends State<RegisterPhone> {
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthCodeSent) {
-            context.go('/sms'); // Код кеткенде SMS баракчасына өтүү
+            context.go('/sms'); 
           } else if (state is AuthError) {
             ScaffoldMessenger.of(
               context,

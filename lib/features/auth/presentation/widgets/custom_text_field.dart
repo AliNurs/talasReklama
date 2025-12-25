@@ -11,7 +11,6 @@ class CustomTextfield extends StatefulWidget {
   final bool isDate;
   final IconData? prefixIcon;
 
-  /// ✅ Form үчүн
   final String? Function(String?)? validator;
 
   const CustomTextfield({
@@ -45,7 +44,6 @@ class _CustomTextfieldState extends State<CustomTextfield> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /// LABEL
         Text(
           widget.label,
           style: const TextStyle(
@@ -56,7 +54,6 @@ class _CustomTextfieldState extends State<CustomTextfield> {
         ),
         const SizedBox(height: 6),
 
-        /// TEXT FORM FIELD
         TextFormField(
           controller: widget.controller,
           obscureText: _obscureText,
@@ -84,10 +81,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
               : null,
           decoration: InputDecoration(
             hintText: widget.hint,
-            hintStyle: const TextStyle(
-              fontSize: 14,
-              color: Color(0xFFBDBDBD),
-            ),
+            hintStyle: const TextStyle(fontSize: 14, color: Color(0xFFBDBDBD)),
 
             prefixIcon: widget.prefixIcon != null
                 ? Icon(widget.prefixIcon, color: const Color(0xFF9E9E9E))
@@ -96,9 +90,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
-                      _obscureText
-                          ? Icons.visibility_off
-                          : Icons.visibility,
+                      _obscureText ? Icons.visibility_off : Icons.visibility,
                       color: const Color(0xFF9E9E9E),
                     ),
                     onPressed: () {
@@ -108,12 +100,12 @@ class _CustomTextfieldState extends State<CustomTextfield> {
                     },
                   )
                 : widget.isDate
-                    ? const Icon(
-                        Icons.calendar_today,
-                        size: 20,
-                        color: Color(0xFF9E9E9E),
-                      )
-                    : null,
+                ? const Icon(
+                    Icons.calendar_today,
+                    size: 20,
+                    color: Color(0xFF9E9E9E),
+                  )
+                : null,
 
             filled: true,
             fillColor: Colors.white,
@@ -125,46 +117,32 @@ class _CustomTextfieldState extends State<CustomTextfield> {
 
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: Color(0xFFE0E0E0),
-              ),
+              borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
             ),
 
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: Colors.orange,
-                width: 1.5,
-              ),
+              borderSide: const BorderSide(color: Colors.orange, width: 1.5),
             ),
 
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: Colors.red,
-              ),
+              borderSide: const BorderSide(color: Colors.red),
             ),
 
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: Colors.red,
-                width: 1.5,
-              ),
+              borderSide: const BorderSide(color: Colors.red, width: 1.5),
             ),
           ),
         ),
 
-        /// HELPER TEXT
         if (widget.helperText != null)
           Padding(
             padding: const EdgeInsets.only(top: 6, left: 4),
             child: Text(
               widget.helperText!,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.black45,
-              ),
+              style: const TextStyle(fontSize: 12, color: Colors.black45),
             ),
           ),
       ],

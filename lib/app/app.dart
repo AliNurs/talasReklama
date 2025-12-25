@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:talas_jarnama/injection_container.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
+import 'package:talas_jarnama/injection_container.dart' as di;
 import 'package:talas_jarnama/routes/go_router.dart';
 
 class MyApp extends StatelessWidget {
@@ -9,9 +10,26 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => sl<AuthCubit>(),
-      child: MaterialApp.router(routerConfig: goRouter),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthCubit>(
+          create: (_) => di.sl<AuthCubit>()..checkAuthStatus(),
+        ),
+
+        BlocProvider<DeviceCubit>(
+          create: (_) => di.sl<DeviceCubit>(),
+          lazy: true,
+        ),
+      ],
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routerConfig: goRouter,
+        title: 'Talas Reklama',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
+        ),
+      ),
     );
   }
 }

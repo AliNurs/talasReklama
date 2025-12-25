@@ -1,15 +1,27 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
-import 'package:talas_jarnama/features/auth/data/datasource/auth_local_datasource.dart';
-import 'package:talas_jarnama/features/auth/data/datasource/auth_remote_datasource.dart';
-import 'package:talas_jarnama/features/auth/data/datasource/send_code_remote_datasource.dart';
-import 'package:talas_jarnama/features/auth/data/datasource/verify_code_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/device/device_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/login/login_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/login/reset_password_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/register/auth_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/register/send_code_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/register/verify_code_remote_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:talas_jarnama/features/auth/data/repositories/device/device_repository_impl.dart';
 import 'package:talas_jarnama/features/auth/domain/repositories/auth_repository.dart';
-import 'package:talas_jarnama/features/auth/domain/usecases/register_usecase.dart';
-import 'package:talas_jarnama/features/auth/domain/usecases/send_code_usecase.dart';
-import 'package:talas_jarnama/features/auth/domain/usecases/verify_code_usecase.dart';
+import 'package:talas_jarnama/features/auth/domain/repositories/device/device_repository.dart';
+import 'package:talas_jarnama/features/auth/domain/usecases/device/register_device_usecase.dart';
+import 'package:talas_jarnama/features/auth/domain/usecases/device/unregister_device_usecase.dart';
+
+import 'package:talas_jarnama/features/auth/domain/usecases/login/login_usecase.dart';
+import 'package:talas_jarnama/features/auth/domain/usecases/login/reset_password_usecase.dart';
+import 'package:talas_jarnama/features/auth/domain/usecases/register/register_usecase.dart';
+import 'package:talas_jarnama/features/auth/domain/usecases/register/send_code_usecase.dart';
+import 'package:talas_jarnama/features/auth/domain/usecases/register/verify_code_usecase.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource_impl.dart';
 import 'package:talas_jarnama/features/onboarding/data/repositories/onboarding_repository_impl.dart';
@@ -21,48 +33,22 @@ import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboar
 final sl = GetIt.instance;
 
 Future<void> init() async {
+  // ================= Onboarding =================
   sl.registerFactory(
     () =>
         OnboardingCubit(sl<GetOnboardingStatus>(), sl<SetOnboardingComplete>()),
   );
-
   sl.registerLazySingleton(() => GetOnboardingStatus(sl()));
   sl.registerLazySingleton(() => SetOnboardingComplete(sl()));
-
   sl.registerLazySingleton<OnboardingRepository>(
     () => OnboardingRepositoryImpl(sl()),
   );
-
   sl.registerLazySingleton<OnboardingLocalDataSource>(
     () => OnboardingLocalDataSourceImpl(),
   );
 
-  sl.registerLazySingleton<SendCodeRemoteDatasource>(
-    () => SendCodeRemoteDatasource(dio: sl<Dio>()),
-  );
-  sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(
-      // Атын AuthRepositoryImpl деп колдонуңуз
-      sendCodeRemote: sl(),
-      verifyCodeRemote: sl(),
-      authRemote: sl(),
-      local: sl(),
-    ),
-  );
-  sl.registerLazySingleton(
-    () => SendCodeUsecase(repository: sl<AuthRepository>()),
-  );
-  sl.registerLazySingleton(
-    () => VerifyCodeUsecase(repository: sl<AuthRepository>()),
-  );
-  sl.registerFactory(
-    () => AuthCubit(
-      sendCodeUsecase: sl<SendCodeUsecase>(),
-      verifyCodeUsecase: sl<VerifyCodeUsecase>(),
-      registerUsecase: sl<RegisterUsecase>(), // Кошулду
-    ),
-  );
- sl.registerLazySingleton<Dio>(
+  // ================= Dio =================
+  sl.registerLazySingleton<Dio>(
     () => Dio(BaseOptions(baseUrl: 'https://www.talasreklama.com/'))
       ..interceptors.add(
         LogInterceptor(
@@ -72,17 +58,75 @@ Future<void> init() async {
         ),
       ),
   );
-  sl.registerLazySingleton<AuthRemoteDataSource>(
-  () => AuthRemoteDataSource(dio: sl<Dio>()),
-);
 
+  // ================= Auth DataSources =================
+  sl.registerLazySingleton<SendCodeRemoteDatasource>(
+    () => SendCodeRemoteDatasource(dio: sl<Dio>()),
+  );
   sl.registerLazySingleton<VerifyCodeRemoteDatasource>(
-    // Кошулду
     () => VerifyCodeRemoteDatasource(dio: sl<Dio>()),
   );
+  sl.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSource(dio: sl<Dio>()),
+  );
+  sl.registerLazySingleton<LoginRemoteDataSource>(
+    () => LoginRemoteDataSourceImpl(dio: sl<Dio>()),
+  ); // concrete
   sl.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(),
   );
-
-  sl.registerLazySingleton(() => RegisterUsecase(repository: sl()));
+  sl.registerLazySingleton<ResetPasswordRemoteDataSource>(
+    () => ResetPasswordRemoteDataSourceImpl(dio: sl()),
+  );
+  sl.registerLazySingleton<DeviceRemoteDataSource>(
+    () => DeviceRemoteDataSourceImpl(dio: sl()),
+  );
+  // ================= Auth Repository =================
+  sl.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      sendCodeRemote: sl(),
+      verifyCodeRemote: sl(),
+      authRemote: sl(),
+      local: sl(),
+      remote: sl(),
+      resetPasswordRemote: sl(),
+    ),
+  );
+  sl.registerLazySingleton<DeviceRepository>(
+    () => DeviceRepositoryImpl(remoteDataSource: sl()),
+  );
+  // ================= Auth Usecases =================
+  sl.registerLazySingleton(
+    () => SendCodeUsecase(repository: sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton(
+    () => VerifyCodeUsecase(repository: sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton(
+    () => RegisterUsecase(repository: sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton(
+    () => LoginUsecase(repository: sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton(() => ResetPasswordUsecase(repository: sl()));
+  sl.registerLazySingleton(() => RegisterDeviceUseCase(sl()));
+  sl.registerLazySingleton(() => UnregisterDeviceUseCase(sl()));
+  // ================= Auth Cubit =================
+  sl.registerFactory(
+    () => AuthCubit(
+      sendCodeUsecase: sl(),
+      verifyCodeUsecase: sl(),
+      registerUsecase: sl(),
+      loginUsecase: sl(),
+      resetPasswordUsecase: sl(),
+      deviceCubit: sl(),
+    ),
+  );
+  sl.registerFactory(
+    () => DeviceCubit(
+      registerDevice: sl(),
+      unregisterDevice: sl(),
+      messaging: FirebaseMessaging.instance,
+    ),
+  );
 }

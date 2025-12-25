@@ -36,6 +36,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
       description:
           'Звоните или пишите продавцу сразу.\nБез посредников и ожиданий.',
     ),
+    OnboardingItem(
+      image: 'assets/images/designing-a-website.png',
+      title: '4',
+      description: '4',
+    ),
   ];
 
   @override
@@ -64,7 +69,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   TextButton(
                     onPressed: () {
                       cubit.complete();
-                      context.go('/auth-wrapper');
+                      context.go('/main_nav_bar');
                     },
                     child: const Text(
                       'Пропустить',
@@ -83,7 +88,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         );
                       } else {
                         cubit.complete();
-                        context.go('/auth_wrapper');
+                        context.go('/main_nav_bar');
                       }
                     },
                     backgroundColor: AppColors.primary,

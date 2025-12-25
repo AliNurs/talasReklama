@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class NotificationPage extends StatefulWidget {
@@ -76,7 +77,6 @@ class NotificationPageState extends State<NotificationPage> {
                 ],
               ),
             ),
-            SizedBox(height: 31),
             Container(
               padding: const EdgeInsets.all(8),
               child: Row(
