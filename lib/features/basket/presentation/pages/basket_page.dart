@@ -11,7 +11,7 @@ import 'package:talas_jarnama/features/basket/presentation/widgets/widgets.dart'
 class BasketPage extends StatelessWidget {
   const BasketPage({super.key});
 
-  final bool isGuest = false; //  true для теста гостя
+  final bool isGuest = true; //  true для теста гостя
 
   @override
   Widget build(BuildContext context) {
