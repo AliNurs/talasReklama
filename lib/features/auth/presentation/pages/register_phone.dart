@@ -46,7 +46,7 @@ class _RegisterPhoneState extends State<RegisterPhone> {
               label: 'Номер телефона',
               hint: '+996',
               helperText: 'Укажите номер, привязанный к аккаунту',
-              controller: phoneController,
+              controller: phoneController, isError: false,
             ),
             SizedBox(height: 80),
             CustomButton(

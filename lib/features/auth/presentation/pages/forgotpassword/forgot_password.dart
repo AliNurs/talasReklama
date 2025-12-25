@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
@@ -44,28 +45,38 @@ class _ForgotPasswordState extends State<ForgotPassword> {
             icon: Icon(Icons.arrow_back_ios_new_outlined),
           ),
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Image.asset('assets/images/1.jpg'),
-            const SizedBox(height: 12),
-
-            CustomTextfield(
-              label: 'Номер телефона',
-              hint: '996',
-              helperText: 'Укажите номер, привязанный к аккаунту',
-              controller: phoneController,
-            ),
-            SizedBox(height: 80),
-            CustomButton(
-              text: 'Отправить код',
-              onPressed: () {
-                context.read<AuthCubit>().sendCode(phoneController.text);
-              },
-              backgroundColor: AppColors.gray,
-              foregroundColor: AppColors.black,
-            ),
-          ],
+        body: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(child: Image.asset('assets/images/1.jpg')),
+              const SizedBox(height: 12),
+          
+              CustomTextfield(
+                label: 'Номер телефона',
+                hint: '996',
+                
+                controller: phoneController, isError: false, helperText: '',
+              ),
+              const SizedBox(height: 12),
+             
+              Text('Укажите номер, привязанный к аккаунту',style:AppTextStyles.body,textAlign: TextAlign.start,),
+               Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: CustomButton(
+                  text: 'Отправить код',
+                  onPressed: () {
+                    context.read<AuthCubit>().sendCode(phoneController.text);
+                  },
+                  backgroundColor: AppColors.gray,
+                  foregroundColor: AppColors.mediumGrey,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -48,52 +48,59 @@ class _PasswordResetState extends State<PasswordReset> {
         body: SafeArea(
           child: Center(
             child: Padding(
-              padding: const EdgeInsets.only(left: 20),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    CustomTextfield(
-                      label: 'Новый пароль',
-                      hint: 'Пароль123',
-                      controller: passwordController,
-                      helperText: '',
-                    ),
+                padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                   const SizedBox(height: 30),
+                  Expanded(
+                     flex: 1,
+                    child: Column(
+                      children: [
+                        CustomTextfield(
+                          label: 'Новый пароль',
+                          hint: '********',
+                          isPassword: true,
+                          controller: passwordController,
+                          helperText: '', isError: false,
+                        ),
+                           const SizedBox(height: 16),
                     CustomTextfield(
                       label: 'Повторите пароль',
                       hint: '********',
                       isPassword: true,
-
-                      prefixIcon: Icons.lock,
-                      controller: confirmController,
+                      controller: confirmController, isError: false, helperText: '',
                     ),
-                    SizedBox(height: 200),
-
-                    CustomButton(
-                      onPressed: () async {
-                        if (passwordController.text != confirmController.text) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Пароли не совпадают'),
-                            ),
-                          );
-                          return;
-                        }
-
-                        final phone = await sl<AuthLocalDataSource>()
-                            .getPhone();
-
-                        context.read<AuthCubit>().resetPassword(
-                          phone!,
-                          passwordController.text,
+                      ],
+                    ),
+                  ),
+                
+                 const Spacer(),
+              
+                  CustomButton(
+                    onPressed: () async {
+                      if (passwordController.text != confirmController.text) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Пароли не совпадают'),
+                          ),
                         );
-                      },
-                      text: 'Сохранить новый пароль',
-                      backgroundColor: AppColors.secondary,
-                      foregroundColor: AppColors.white,
-                    ),
-                  ],
-                ),
+                        return;
+                      }
+                  
+                      final phone = await sl<AuthLocalDataSource>()
+                          .getPhone();
+                  
+                      context.read<AuthCubit>().resetPassword(
+                        phone!,
+                        passwordController.text,
+                      );
+                    },
+                    text: 'Сохранить новый пароль',
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.white,
+                  ),
+                ],
               ),
             ),
           ),

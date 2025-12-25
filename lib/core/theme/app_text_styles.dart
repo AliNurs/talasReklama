@@ -27,6 +27,12 @@ class AppTextStyles {
     color: Colors.white,
     fontWeight: FontWeight.w600,
   );
+   static final text = TextStyle(
+    fontSize: 14,
+    fontFamily: 'Inter',
+    color: Colors.black,
+    fontWeight: FontWeight.w400,
+  );
 
   static final registrationInput = TextStyle(
     fontSize: 14,
@@ -46,5 +52,11 @@ class AppTextStyles {
     color: Colors.red,
     decoration: TextDecoration.lineThrough,
     decorationColor: Colors.red,
+  );
+  static final sptext = TextStyle(
+    fontSize: 16,
+    fontFamily: 'Montserrat',
+    fontWeight: FontWeight.normal,
+    color: Colors.white,
   );
 }
