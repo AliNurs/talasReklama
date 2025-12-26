@@ -13,7 +13,7 @@ class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
 
   @override
   Future<LoginResponseModel> login(LoginModel model) async {
-    final response = await dio.post('/auth/login/', data: model.toJson());
+    final response = await dio.post('auth/login/', data: model.toJson());
 
     return LoginResponseModel.fromJson(response.data);
   }
