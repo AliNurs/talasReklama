@@ -7,22 +7,30 @@ abstract class DeviceState extends Equatable {
   List<Object?> get props => [];
 }
 
-class DeviceInitial extends DeviceState {}
+class DeviceInitial extends DeviceState {
+  const DeviceInitial();
+}
 
-class DeviceLoading extends DeviceState {}
+class DeviceLoading extends DeviceState {
+  const DeviceLoading();
+}
 
 class DeviceRegistered extends DeviceState {
   final String token;
+
   const DeviceRegistered(this.token);
 
   @override
   List<Object?> get props => [token];
 }
 
-class DeviceUnregistered extends DeviceState {}
+class DeviceUnregistered extends DeviceState {
+  const DeviceUnregistered();
+}
 
 class DeviceError extends DeviceState {
   final String message;
+
   const DeviceError(this.message);
 
   @override

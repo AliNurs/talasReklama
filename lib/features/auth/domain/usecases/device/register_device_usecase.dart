@@ -8,7 +8,7 @@ class RegisterDeviceUseCase {
 
   RegisterDeviceUseCase(this.repository);
 
-  Future<Either<Failure, Unit>> call(DeviceEntity device) {
-    return repository.registerDevice(device);
+  Future<Either<Failure, Unit>> call(DeviceEntity device) async {
+    return await repository.registerDevice(device);
   }
 }

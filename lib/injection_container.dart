@@ -1,8 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
+import 'package:talas_jarnama/core/constants/api_constants.dart';
+import 'package:talas_jarnama/core/services/push/notification_service.dart';
+import 'package:talas_jarnama/core/services/push/push_service.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/device/device_remote_datasource.dart';
-import 'package:talas_jarnama/features/auth/data/datasource/login/login_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/login/login_remote_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/login/reset_password_remote_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_remote_datasource.dart';
@@ -48,17 +52,35 @@ Future<void> init() async {
   );
 
   // ================= Dio =================
-  sl.registerLazySingleton<Dio>(
-    () => Dio(BaseOptions(baseUrl: 'https://www.talasreklama.com/'))
-      ..interceptors.add(
-        LogInterceptor(
-          requestBody: true,
-          responseBody: true,
-          requestHeader: true,
-        ),
+  sl.registerLazySingleton<Dio>(() {
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: ApiConstants.baseUrl,
+        connectTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
       ),
-  );
+    );
 
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final token = await sl<AuthLocalDataSource>().getToken();
+          if (token != null && token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+          return handler.next(options);
+        },
+      ),
+    );
+
+    if (kDebugMode) {
+      dio.interceptors.add(
+        LogInterceptor(requestBody: true, responseBody: true),
+      );
+    }
+
+    return dio;
+  });
   // ================= Auth DataSources =================
   sl.registerLazySingleton<SendCodeRemoteDatasource>(
     () => SendCodeRemoteDatasource(dio: sl<Dio>()),
@@ -71,7 +93,7 @@ Future<void> init() async {
   );
   sl.registerLazySingleton<LoginRemoteDataSource>(
     () => LoginRemoteDataSourceImpl(dio: sl<Dio>()),
-  ); // concrete
+  );
   sl.registerLazySingleton<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(),
   );
@@ -82,7 +104,7 @@ Future<void> init() async {
     () => DeviceRemoteDataSourceImpl(dio: sl()),
   );
 
-  // ================= Auth Repository =================
+  // ================= Auth Device Repository =================
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(
       sendCodeRemote: sl(),
@@ -96,7 +118,7 @@ Future<void> init() async {
   sl.registerLazySingleton<DeviceRepository>(
     () => DeviceRepositoryImpl(remoteDataSource: sl()),
   );
-  // ================= Auth Usecases =================
+  // ================= Auth Device Usecases =================
   sl.registerLazySingleton(
     () => SendCodeUsecase(repository: sl<AuthRepository>()),
   );
@@ -112,7 +134,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => ResetPasswordUsecase(repository: sl()));
   sl.registerLazySingleton(() => RegisterDeviceUseCase(sl()));
   sl.registerLazySingleton(() => UnregisterDeviceUseCase(sl()));
-  // ================= Auth Cubit =================
+  // ================= Auth Device Cubit =================
   sl.registerFactory(
     () => AuthCubit(
       sendCodeUsecase: sl(),
@@ -123,11 +145,19 @@ Future<void> init() async {
       deviceCubit: sl(),
     ),
   );
-  sl.registerFactory(
+  sl.registerFactory<DeviceCubit>(
     () => DeviceCubit(
-      registerDevice: sl(),
-      unregisterDevice: sl(),
-      messaging: FirebaseMessaging.instance,
+      registerDeviceUseCase: sl(),
+      unregisterDeviceUseCase: sl(),
+      pushService: sl(),
     ),
   );
+  // ================= Push & Notification Services  =================
+
+  sl.registerLazySingleton<PushService>(() => PushService.instance);
+  sl.registerLazySingleton<NotificationService>(
+    () => NotificationService.instance,
+  );
+
+  sl.registerLazySingleton<FirebaseMessaging>(() => FirebaseMessaging.instance);
 }

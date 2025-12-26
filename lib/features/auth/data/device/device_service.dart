@@ -19,7 +19,7 @@ class DeviceService {
 
     try {
       final response = await dio.post(
-        'https://www.talasreklama.com/phone/devices/register',
+        'https://www.talasreklama.com/phone/devices/register/',
         data: {'token': token, 'device_type': 'android'},
         options: Options(
           headers: {
