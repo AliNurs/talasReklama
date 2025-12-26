@@ -9,13 +9,13 @@ class CreateAdCubit extends Cubit<CreateAdState> {
   final ImagePicker _picker = ImagePicker();
 
   final List<CategoryEntity> _allCategories = [
-    CategoryEntity(name: 'Транспорт'),
-    CategoryEntity(name: 'Электроника'),
-    CategoryEntity(name: 'Одежда и обувь'),
-    CategoryEntity(name: 'Мебель'),
-    CategoryEntity(name: 'Недвижимость'),
-    CategoryEntity(name: 'Услуги'),
-    CategoryEntity(name: 'Работа'),
+    CategoryEntity(id: 'Транспорт', name: 'Транспорт'),
+    CategoryEntity(id: 'Недвижимость', name: 'Недвижимость'),
+    CategoryEntity(id: 'Мебель', name: 'Мебель'),
+
+    CategoryEntity(id: 'Электроника', name: 'Электроника'),
+    CategoryEntity(id: 'Одежда и обувь', name: 'Одежда и обувь'),
+    CategoryEntity(id: 'Услуги', name: 'Услуги'),
   ];
 
   CreateAdEntity? _lastAdBeforeFilter;
@@ -50,30 +50,42 @@ class CreateAdCubit extends Cubit<CreateAdState> {
     _lastAdBeforeFilter = currentAd;
 
     final categoriesWithSelection = _allCategories.map((cat) {
-      return cat.copyWith(isSelected: currentAd.category?.name == cat.name);
+      return cat.copyWith(isSelected: currentAd.category?.id == cat.id);
     }).toList();
 
-    final count = categoriesWithSelection.where((c) => c.isSelected).length;
-    emit(CreateAdCategorySelectorOpen(categoriesWithSelection, count));
+    emit(
+      CreateAdCategorySelectorOpen(
+        categoriesWithSelection,
+        categoriesWithSelection.where((c) => c.isSelected).length,
+      ),
+    );
   }
 
-  void selectCategory(String name) {
-    if (state is CreateAdCategorySelectorOpen) {
-      final current = state as CreateAdCategorySelectorOpen;
-      final updated = current.categories.map((c) {
-        return c.copyWith(isSelected: c.name == name);
-      }).toList();
-      final count = updated.where((c) => c.isSelected).length;
-      emit(CreateAdCategorySelectorOpen(updated, count));
-    }
+ void selectCategory(String id) {
+  if (state is CreateAdCategorySelectorOpen) {
+    final current = state as CreateAdCategorySelectorOpen;
+
+    final updated = current.categories.map((c) {
+      if (c.id == id) {
+        return c.copyWith(isSelected: !c.isSelected);
+      } else {
+        return c.copyWith(isSelected: false);
+      }
+    }).toList();
+
+    final selectedCount = updated.where((c) => c.isSelected).length;
+
+    emit(CreateAdCategorySelectorOpen(updated, selectedCount));
   }
+}
+
 
   void applyCategory() {
     if (state is CreateAdCategorySelectorOpen) {
       final current = state as CreateAdCategorySelectorOpen;
       final selected = current.categories.firstWhere(
         (c) => c.isSelected,
-        orElse: () => CategoryEntity(name: ''),
+        orElse: () => CategoryEntity(id: '', name: ''),
       );
 
       final prevAd = _lastAdBeforeFilter ?? CreateAdEntity();

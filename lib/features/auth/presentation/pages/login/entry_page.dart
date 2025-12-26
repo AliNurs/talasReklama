@@ -9,7 +9,6 @@ import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_text_field.dart';
 
-
 class EntryPage extends StatefulWidget {
   const EntryPage({super.key});
 
@@ -30,7 +29,7 @@ class _EntryPageState extends State<EntryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AuthCubit>(); 
+    final cubit = context.read<AuthCubit>();
     print("EntryPage found AuthCubit: ${cubit.hashCode}");
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -61,49 +60,52 @@ class _EntryPageState extends State<EntryPage> {
               },
               child: BlocBuilder<AuthCubit, AuthState>(
                 builder: (context, state) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Column(
-                        children: [
-                         Expanded(
-  child: Stack(
-    children: [
-      /// 🔹 ОРТОДОГУ FORM
-      Align(
-        alignment: Alignment.center,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CustomTextfield(
-              label: 'Номер телефона',
-              hint: '996 ',
-              controller: _phoneController,
-              isError: false,
-              helperText: '',
-            ),
-            const SizedBox(height: 16),
-            CustomTextfield(
-              label: 'Пароль',
-              hint: '**********',
-              isPassword: true,
-              controller: _passwordController,
-              isError: false,
-              helperText: '',
-            ),
-          ],
-        ),
-      ),
-       Align(
-        alignment: Alignment(0, 1), 
-        child:
-                                state is AuthLoading
+                  return Padding(
+                    padding: const EdgeInsets.only(
+                      left: 35,
+                      top: 72,
+                      right: 35,
+                      bottom: 24,
+                    ),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Stack(
+                            children: [
+                          
+                              Align(
+                                alignment: Alignment.center,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CustomTextfield(
+                                      label: 'Номер телефона',
+                                      hint: '996 ',
+                                      controller: _phoneController,
+                                      isError: false,
+                                      helperText: '',
+                                    ),
+                                    const SizedBox(height: 16),
+                                    CustomTextfield(
+                                      label: 'Пароль',
+                                      hint: '**********',
+                                      isPassword: true,
+                                      controller: _passwordController,
+                                      isError: false,
+                                      helperText: '',
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Align(
+                                alignment: Alignment(0, 1),
+                                child: state is AuthLoading
                                     ? const Center(
                                         child: CircularProgressIndicator(),
                                       )
                                     : SizedBox(
-                                       width: double.infinity,
-                                      child: CustomButton(
+                                        width: double.infinity,
+                                        child: CustomButton(
                                           onPressed: () {
                                             cubit.login(
                                               _phoneController.text.trim(),
@@ -113,57 +115,55 @@ class _EntryPageState extends State<EntryPage> {
                                           text: 'Войти',
                                           backgroundColor: AppColors.primary,
                                           foregroundColor: AppColors.white,
-                                            ),
-                                    ),
-      ),
-    ],
-  ),
-),
-                               
-                                Column(
-                                  children: [
-                                    TextButton(
-                                      onPressed: () => context.go('/forgotpassword'),
-                                      child: const Text(
-                                        'Забыли пароль?',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: AppColors.secondary,
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                RichText(
-                                  text: TextSpan(
-                                    text: 'Нет аккаунта?   ',
-                                    style: const TextStyle(color: Colors.black),
-                                    children: [
-                                      TextSpan(
-                                        text: 'Регистрация',
-                                        style: const TextStyle(
-                                          color: AppColors.secondary,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                        recognizer: TapGestureRecognizer()
-                                          ..onTap = () {
-                                            context.go('/registration');
-                                          },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        
-                      );
-          }
-                  ),
-            );
+                        ),
+
+                        Column(
+                          children: [
+                            TextButton(
+                              onPressed: () => context.go('/forgotpassword'),
+                              child: const Text(
+                                'Забыли пароль?',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        RichText(
+                          text: TextSpan(
+                            text: 'Нет аккаунта?   ',
+                            style: const TextStyle(color: Colors.black),
+                            children: [
+                              TextSpan(
+                                text: 'Регистрация',
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    context.go('/registration');
+                                  },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
                 },
               ),
-            ),
+            );
+          },
+        ),
+      ),
     );
-          }
+  }
 }

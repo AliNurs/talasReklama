@@ -7,7 +7,6 @@ import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/utils/validators.dart';
 import 'package:talas_jarnama/features/auth/data/models/register/auth_register_model.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/register/register_entity.dart';
-import 'package:talas_jarnama/features/auth/domain/repositories/auth_repository.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
@@ -29,7 +28,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
   final passwordController = TextEditingController();
   final repeatPasswordController = TextEditingController();
 
-  late final AuthRepository _authRepository;
   @override
   void initState() {
     super.initState();
@@ -92,10 +90,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
           ),
         ),
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            child: Form(
-              key: _formKey,
+          child: Form(
+            key: _formKey,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -105,13 +103,15 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     label: 'Фамилия',
                     hint: 'Введите фамилию',
                     controller: lastNameController,
-                 
+
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Фамилия обязательна';
                       }
                       return null;
-                    }, isError: false, helperText: '',
+                    },
+                    isError: false,
+                    helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -125,7 +125,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         return 'Имя обязательно';
                       }
                       return null;
-                    }, isError: false, helperText: '',
+                    },
+                    isError: false,
+                    helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -135,7 +137,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     hint: '996',
                     controller: phoneController,
                     keyboardType: TextInputType.phone,
-                    validator: Validators.validatePhone, isError: false, helperText: '',
+                    validator: Validators.validatePhone,
+                    isError: false,
+                    helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -144,7 +148,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     label: 'Пароль',
                     hint: '********',
                     isPassword: true,
-                    
+
                     controller: passwordController,
                     validator: (value) {
                       if (value == null || value.length < 8) {
@@ -157,7 +161,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                         return 'Добавьте цифру';
                       }
                       return null;
-                    }, isError: false, helperText: '',
+                    },
+                    isError: false,
+                    helperText: '',
                   ),
 
                   const SizedBox(height: 12),
@@ -166,9 +172,11 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     label: 'Повторите пароль',
                     hint: '********',
                     isPassword: true,
-                    
+
                     controller: repeatPasswordController,
-                    validator: Validators.validatePassword, isError: false, helperText: '',
+                    validator: Validators.validatePassword,
+                    isError: false,
+                    helperText: '',
                   ),
 
                   const SizedBox(height: 140),

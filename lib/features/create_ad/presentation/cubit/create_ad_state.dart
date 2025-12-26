@@ -1,19 +1,43 @@
+import 'package:equatable/equatable.dart';
 import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
-import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
+import '../../domain/entities/create_ad_entity.dart';
 
-abstract class CreateAdState {}
+abstract class CreateAdState extends Equatable {
+  const CreateAdState();
+
+  @override
+  List<Object?> get props => [];
+}
 
 class CreateAdInitial extends CreateAdState {
   final CreateAdEntity ad;
-  CreateAdInitial(this.ad);
+
+  const CreateAdInitial(this.ad);
+
+  @override
+  List<Object?> get props => [ad];
 }
-
-class CreateAdLoading extends CreateAdState {}
-
-class CreateAdSuccess extends CreateAdState {}
 
 class CreateAdCategorySelectorOpen extends CreateAdState {
   final List<CategoryEntity> categories;
   final int selectedCount;
-  CreateAdCategorySelectorOpen(this.categories, this.selectedCount);
+
+  const CreateAdCategorySelectorOpen(this.categories, this.selectedCount);
+
+  @override
+  List<Object?> get props => [categories, selectedCount];
+}
+
+class CreateAdLoading extends CreateAdState {
+  const CreateAdLoading();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class CreateAdSuccess extends CreateAdState {
+  const CreateAdSuccess();
+
+  @override
+  List<Object?> get props => [];
 }

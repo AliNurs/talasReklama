@@ -9,66 +9,68 @@ class SearchCubit extends Cubit<SearchState> {
     'Домик для собак',
     'Ёлка для дома',
   ];
+
   final List<CategoryEntity> _allCategories = [
-    CategoryEntity(name: 'Транспорт'),
-    CategoryEntity(name: 'Электроника'),
-    CategoryEntity(name: 'Одежда и обувь'),
-    CategoryEntity(name: 'Мебель'),
-    CategoryEntity(name: 'Недвижимость'),
-    CategoryEntity(name: 'Услуги'),
-    CategoryEntity(name: 'Работа'),
+    CategoryEntity(id: 'Транспорт', name: 'Транспорт'),
+    CategoryEntity(id: 'Недвижимость', name: 'Недвижимость'),
+    CategoryEntity(id: 'Мебель', name: 'Мебель'),
+    CategoryEntity(id: 'Электроника', name: 'Электроника'),
+    CategoryEntity(id: 'Одежда и обувь', name: 'Одежда и обувь'),
+    CategoryEntity(id: 'Услуги', name: 'Услуги'),
   ];
+
   List<CategoryEntity> _appliedFilters = [];
+  String _currentQuery = "";
 
   SearchCubit()
-    : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома'], ));
+    : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома']));
 
   void onSearchChanged(String query) {
-    if (query.trim().isEmpty) {
+    _currentQuery = query.trim();
+
+    if (_currentQuery.isEmpty) {
+      _appliedFilters = [];
       emit(SearchInitial(_recentSearches));
-    } else {
-      _performSearch(query.trim());
+      return;
     }
+
+    if (_currentQuery.length < 3 && _appliedFilters.isEmpty) {
+      emit(SearchEmpty(_currentQuery));
+      return;
+    }
+
+    _performSearch(_currentQuery);
   }
 
   void _performSearch(String query) async {
     emit(SearchLoading());
 
-    await Future.delayed(const Duration(milliseconds: 800));
+    await Future.delayed(const Duration(milliseconds: 600));
 
     List<SearchItemEntity> results = [];
-    if (query.toLowerCase().contains('машин')) {
-      results = List.generate(
-        6,
-        (i) => SearchItemEntity(
-          id: 'm$i',
+
+    if (query.isNotEmpty || _appliedFilters.isNotEmpty) {
+      results = List.generate(8, (i) {
+        return SearchItemEntity(
+          id: 'id_$i',
           imageUrl:
               'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
-          title: 'Автомобиль в отличном состоянии $i',
-          price: '510 c',
-          description: 'Сдаётся офисное помещение в центре...',
-        ),
-      );
-    } else {
-      results = List.generate(
-        4,
-        (i) => SearchItemEntity(
-          id: 's$i',
-          imageUrl:
-              'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
-          title: 'Офисное помещение №${i + 1}',
-          price: '510 c',
+          title: 'Сдаётся офисное помещение в центре Таласа',
+          price: '${(i + 1) * 150} c',
           description:
-              'Сдаётся офисное помещение в центре... Просторный офис с ремонтом...',
-        ),
-      );
+              'Просторный офис с ремонтом, подходит для бизнеса или стартапа. ',
+        );
+      });
     }
 
-    if (results.isEmpty) {
+    if (results.isEmpty && query.isNotEmpty) {
       emit(SearchEmpty(query));
+    } else if (results.isEmpty && query.isEmpty && _appliedFilters.isEmpty) {
+      emit(SearchInitial(_recentSearches));
     } else {
       emit(SearchLoaded(results, query));
-      if (!_recentSearches.contains(query)) {
+
+      if (query.isNotEmpty && !_recentSearches.contains(query)) {
         _recentSearches.insert(0, query);
         if (_recentSearches.length > 10) _recentSearches.removeLast();
       }
@@ -103,7 +105,11 @@ class SearchCubit extends Cubit<SearchState> {
       final current = state as SearchFilterOpen;
       _appliedFilters = current.categories.where((c) => c.isSelected).toList();
 
-      emit(SearchInitial(_recentSearches));
+      if (_appliedFilters.isNotEmpty) {
+        _currentQuery = _appliedFilters.first.name;
+      }
+
+      _performSearch(_currentQuery);
     }
   }
 

@@ -14,7 +14,7 @@ class SearchLoadedWidget extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: 16,
         crossAxisSpacing: 12,
-        childAspectRatio: 0.55,
+        childAspectRatio: 0.50,
       ),
       itemCount: items.length,
       itemBuilder: (_, i) => SearchItemCard(item: items[i]),

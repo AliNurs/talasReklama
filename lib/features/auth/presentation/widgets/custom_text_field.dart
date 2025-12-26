@@ -50,10 +50,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
       children: [
         Text(
           widget.label,
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.black
-          ),
+          style: const TextStyle(fontSize: 14, color: AppColors.black),
         ),
         const SizedBox(height: 6),
 
@@ -121,16 +118,12 @@ class _CustomTextfieldState extends State<CustomTextfield> {
                       _isPasswordHidden = !_isPasswordHidden;
                     });
                   },
-                  child: SvgPicture.asset(
+                  child: Image.asset(
                     _isPasswordHidden
-                        ? 'assets/icons/eye_closed.svg'
-                        : 'assets/icons/eye_opened.svg',
+                        ? 'assets/icons/eyeclose.png'
+                        : 'assets/icons/eye.png',
                     width: 20,
                     height: 20,
-                    colorFilter: const ColorFilter.mode(
-                      Color(0xFF9E9E9E),
-                      BlendMode.srcIn,
-                    ),
                   ),
                 ),
               ),

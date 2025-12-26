@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
@@ -19,12 +23,13 @@ class ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         leading: IconButton(
-          onPressed: () => Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => MainNavBar()),
-          ),
+          onPressed: () {
+            MainNavBar.of(context)?.onItemTapped(0);
+          },
           icon: Icon(Icons.arrow_back_ios, size: 32),
         ),
         title: Text(
@@ -144,10 +149,14 @@ class ProfilePageState extends State<ProfilePage> {
               ),
             ),
             onPressed: () {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (context) => HomePage()),
-              // );
+              context.pop();
+
+              context.read<AuthCubit>().logout();
+
+              MainNavBar.of(context)?.onItemTapped(0);
+
+              // 4. Багыттоо
+              context.go('/main_nav_bar');
             },
             child: const Text(
               "Выйти",
