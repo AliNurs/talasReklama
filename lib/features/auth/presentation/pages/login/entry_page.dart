@@ -52,7 +52,7 @@ class _EntryPageState extends State<EntryPage> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(state.message),
-                      backgroundColor: Colors.redAccent,
+                      backgroundColor: Colors.red,
                     ),
                   );
                 } else if (state is AuthLoggedIn) {
@@ -64,83 +64,106 @@ class _EntryPageState extends State<EntryPage> {
                   return Center(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CustomTextfield(
-                              label: 'Номер телефона',
-                              hint: '+996 ',
-                              controller: _phoneController,
-                            ),
-                            CustomTextfield(
-                              label: 'Пароль',
-                              hint: '**********',
-                              prefixIcon: Icons.lock,
-                              isPassword: true,
-                              controller: _passwordController,
-                            ),
-                            const SizedBox(height: 40),
-                            state is AuthLoading
-                                ? const Center(
-                                    child: CircularProgressIndicator(),
-                                  )
-                                : CustomButton(
-                                    onPressed: () {
-                                      cubit.login(
-                                        _phoneController.text.trim(),
-                                        _passwordController.text.trim(),
-                                      );
-                                    },
-                                    text: 'Войти',
-                                    backgroundColor: AppColors.secondary,
-                                    foregroundColor: AppColors.white,
-                                  ),
-                            const SizedBox(height: 20),
-                            Center(
-                              child: TextButton(
-                                onPressed: () => context.go('/forgotpassword'),
-                                child: const Text(
-                                  'Забыли пароль?',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: AppColors.secondary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Center(
-                              child: RichText(
-                                text: TextSpan(
-                                  text: 'Нет аккаунта?   ',
-                                  style: const TextStyle(color: Colors.black),
+                      child: Column(
+                        children: [
+                         Expanded(
+  child: Stack(
+    children: [
+      /// 🔹 ОРТОДОГУ FORM
+      Align(
+        alignment: Alignment.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CustomTextfield(
+              label: 'Номер телефона',
+              hint: '996 ',
+              controller: _phoneController,
+              isError: false,
+              helperText: '',
+            ),
+            const SizedBox(height: 16),
+            CustomTextfield(
+              label: 'Пароль',
+              hint: '**********',
+              isPassword: true,
+              controller: _passwordController,
+              isError: false,
+              helperText: '',
+            ),
+          ],
+        ),
+      ),
+       Align(
+        alignment: Alignment(0, 1), 
+        child:
+                                state is AuthLoading
+                                    ? const Center(
+                                        child: CircularProgressIndicator(),
+                                      )
+                                    : SizedBox(
+                                       width: double.infinity,
+                                      child: CustomButton(
+                                          onPressed: () {
+                                            cubit.login(
+                                              _phoneController.text.trim(),
+                                              _passwordController.text.trim(),
+                                            );
+                                          },
+                                          text: 'Войти',
+                                          backgroundColor: AppColors.primary,
+                                          foregroundColor: AppColors.white,
+                                            ),
+                                    ),
+      ),
+    ],
+  ),
+),
+                               
+                                Column(
                                   children: [
-                                    TextSpan(
-                                      text: 'Регистрация',
-                                      style: const TextStyle(
-                                        color: AppColors.secondary,
-                                        fontWeight: FontWeight.w600,
+                                    TextButton(
+                                      onPressed: () => context.go('/forgotpassword'),
+                                      child: const Text(
+                                        'Забыли пароль?',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: AppColors.secondary,
+                                        ),
                                       ),
-                                      recognizer: TapGestureRecognizer()
-                                        ..onTap = () {
-                                          context.go('/registration');
-                                        },
                                     ),
                                   ],
                                 ),
-                              ),
+                                RichText(
+                                  text: TextSpan(
+                                    text: 'Нет аккаунта?   ',
+                                    style: const TextStyle(color: Colors.black),
+                                    children: [
+                                      TextSpan(
+                                        text: 'Регистрация',
+                                        style: const TextStyle(
+                                          color: AppColors.secondary,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                        recognizer: TapGestureRecognizer()
+                                          ..onTap = () {
+                                            context.go('/registration');
+                                          },
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
+                          ),
+                        
+                      );
+          }
+                  ),
+            );
                 },
               ),
-            );
-          },
-        ),
-      ),
+            ),
     );
-  }
+          }
 }

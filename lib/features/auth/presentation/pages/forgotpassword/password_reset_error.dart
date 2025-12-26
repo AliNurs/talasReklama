@@ -16,25 +16,31 @@ class _PasswordresetErrorState extends State<PasswordresetError> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
+          
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/strategy.jpg'),
+            const Spacer(),
+            Center(child: Image.asset('assets/images/strategy.jpg', height: 170,width: 170,)),
             SizedBox(height: 10),
             Column(
               children: [
                 Center(child: Text('Ошибка', style: AppTextStyles.h1)),
               ],
             ),
-            SizedBox(height: 260),
-            CustomButton(
-              text: 'Повторить попытку',
-              onPressed: () {
-                context.go('/forgotpassword');
-              },
-              backgroundColor: AppColors.secondary,
-              foregroundColor: AppColors.white,
+            SizedBox(height: 360),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 20),
+              child: CustomButton(
+                text: 'Повторить попытку',
+                onPressed: () {
+                  context.go('/forgotpassword');
+                },
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
+              ),
             ),
           ],
         ),
