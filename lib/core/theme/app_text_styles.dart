@@ -27,7 +27,7 @@ class AppTextStyles {
     color: Colors.white,
     fontWeight: FontWeight.w600,
   );
-   static final text = TextStyle(
+  static final text = TextStyle(
     fontSize: 14,
     fontFamily: 'Inter',
     color: Colors.black,
@@ -42,7 +42,7 @@ class AppTextStyles {
   static final body = TextStyle(
     fontFamily: 'Montserrat',
     fontSize: 14,
-    color: Colors.black,
+    color: AppColors.mediumGrey,
   );
 
   static const TextStyle oldPrice = TextStyle(
@@ -54,9 +54,9 @@ class AppTextStyles {
     decorationColor: Colors.red,
   );
   static final sptext = TextStyle(
-    fontSize: 16,
+    fontSize: 20,
     fontFamily: 'Montserrat',
-    fontWeight: FontWeight.normal,
+    fontWeight: FontWeight.w700,
     color: Colors.white,
   );
 }

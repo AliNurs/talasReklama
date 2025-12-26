@@ -81,6 +81,7 @@ Future<void> init() async {
   sl.registerLazySingleton<DeviceRemoteDataSource>(
     () => DeviceRemoteDataSourceImpl(dio: sl()),
   );
+
   // ================= Auth Repository =================
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(

@@ -9,7 +9,6 @@ class BuildAdGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      //physics: Маалымат аз болсо да, экранды ылдый тартып жаңыртканга мүмкүнчүлүк берет
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(10),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -23,19 +22,3 @@ class BuildAdGrid extends StatelessWidget {
     );
   }
 }
-
-
- // Widget build(BuildContext context) {
-  //   return GridView.builder(
-  //     padding: const EdgeInsets.all(10),
-  //     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-  //       crossAxisCount: 2,
-  //       mainAxisSpacing: 16,
-  //       crossAxisSpacing: 12,
-  //       childAspectRatio:
-  //           0.50, // Бул маанини азайтсак, карточка ылдый карай узарат
-  //     ),
-  //     itemCount: ads.length,
-  //     itemBuilder: (context, index) => const AdCard(),
-  //   );
-  // }

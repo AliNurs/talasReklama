@@ -30,13 +30,13 @@ final GoRouter goRouter = GoRouter(
   refreshListenable: GoRouterRefreshBloc(sl<AuthCubit>()),
   redirect: (context, state) {
     final authState = context.read<AuthCubit>().state;
+    final String path = state.uri.path;
     print(
       'redirect called | current path: ${state.uri.path} | auth: $authState',
     );
 
     if (authState is AuthGuest) {
-      if (state.uri.path == '/createadpage' ||
-          state.uri.path.startsWith('/profile')) {
+      if (path == '/createadpage' || path.contains('profile')) {
         return '/auth_wrapper';
       }
       if (authState is AuthLoggedIn &&
@@ -47,7 +47,6 @@ final GoRouter goRouter = GoRouter(
       return null;
     }
 
-    // Optional: if logged in and trying to go to login/register → redirect to home
     if (authState is AuthLoggedIn &&
         (state.uri.path == '/entry' || state.uri.path == '/registration')) {
       return '/main_nav_bar';

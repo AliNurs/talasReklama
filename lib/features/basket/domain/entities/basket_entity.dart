@@ -1,6 +1,7 @@
 class BasketEntity {
   final String id;
   final String imageUrl;
+ 
   final String title;
   final String price;
   final String? oldPrice;
@@ -13,6 +14,7 @@ class BasketEntity {
     required this.price,
     this.oldPrice,
     this.discount,
+    
   });
   BasketEntity copyWith({
     String? id,
@@ -29,6 +31,7 @@ class BasketEntity {
       price: price ?? this.price,
       oldPrice: oldPrice ?? this.oldPrice,
       discount: discount ?? this.discount,
+     
     );
   }
 }

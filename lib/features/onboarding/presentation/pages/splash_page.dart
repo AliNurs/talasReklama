@@ -27,30 +27,25 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-     backgroundColor: AppColors.primary,
+      backgroundColor: AppColors.primary,
       body: Stack(
         children: [
-         
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 SvgPicture.asset(
                   'assets/icons/logotalas.svg',
-                  color:  AppColors.white,
+                  color: AppColors.white,
                   width: 375,
                   height: 375,
                   fit: BoxFit.cover,
                 ),
-                SizedBox(height: 16),
-                Text(
-                  'Издегениң табасын!',
-                  style: AppTextStyles.sptext,
-                ),
+                SizedBox(height: 200),
+                Text('Издегениң табасын!', style: AppTextStyles.sptext),
               ],
             ),
           ),
-         
         ],
       ),
     );
