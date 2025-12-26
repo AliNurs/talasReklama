@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
@@ -22,7 +23,6 @@ class ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.red,
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
@@ -64,19 +64,10 @@ class ProfilePageState extends State<ProfilePage> {
 
                     return ListTile(
                       leading: CircleAvatar(
-                        radius: 30,
+                        radius: 60,
                         backgroundColor: AppColors.white,
-                        backgroundImage:
-                            profile.avatar != null && profile.avatar!.isNotEmpty
-                            ? NetworkImage(profile.avatar!)
-                            : null,
-                        child: profile.avatar == null || profile.avatar!.isEmpty
-                            ? Icon(
-                                Icons.person,
-                                size: 32,
-                                color: AppColors.gray,
-                              )
-                            : null,
+
+                        child: SvgPicture.asset('assets/icons/person.svg'),
                       ),
 
                       title: Text(
