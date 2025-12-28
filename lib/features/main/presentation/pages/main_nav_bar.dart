@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
-import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
+import 'package:talas_jarnama/features/home/presentation/screens/home_screen.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
-import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
+
+import '../../../basket/presentation/pages/basket_page.dart';
 
 class MainNavBar extends StatefulWidget {
   const MainNavBar({super.key});
@@ -22,7 +23,6 @@ class _MainNavBarState extends State<MainNavBar> {
   void _onItemTapped(int index) {
     setState(() => _currentIndex = index);
     _pageController.jumpToPage(index);
-    
   }
 
   @override
@@ -34,8 +34,10 @@ class _MainNavBarState extends State<MainNavBar> {
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
         children: const [
-          HomePage(),
-          SearchPage(),
+          AdsPage(),
+          // HomePage(),
+          BasketPage(),
+          // SearchPage(),
           CreateAdPage(), // 👈 ортосу FAB үчүн
           ChatPage(),
           ProfilePage(),

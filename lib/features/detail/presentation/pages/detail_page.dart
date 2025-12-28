@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
+import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class DetailPage extends StatefulWidget {
@@ -15,9 +15,9 @@ class _DetailPageState extends State<DetailPage> {
   bool isInCart = false;
 
   final List<String> images = [
-    'assets/images/leptop.png',
-    'assets/images/leptop.png',
-    'assets/images/leptop.png',
+    'https://gratisography.com/wp-content/uploads/2024/11/gratisography-augmented-reality-800x525.jpg',
+    'https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg',
+    'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Convex_lens_%28magnifying_glass%29_and_upside-down_image.jpg/500px-Convex_lens_%28magnifying_glass%29_and_upside-down_image.jpg',
   ];
 
   @override
@@ -25,15 +25,16 @@ class _DetailPageState extends State<DetailPage> {
     return Scaffold(
       backgroundColor: Colors.white,
 
-      /// 🔝 APPBAR
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-           onPressed: () => Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => MainNavBar()),
-          ),
+          //  onPressed: () => Navigator.pushReplacement( //todo! почему Navigator.pushReplacement ?
+          onPressed: () => context.pop(),
+          //  Navigator.pop(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => MainNavBar()),
+          // ),
           icon: SvgPicture.asset(
             'assets/icons/back.svg',
             colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
@@ -73,7 +74,7 @@ class _DetailPageState extends State<DetailPage> {
                     });
                   },
                   itemBuilder: (context, index) {
-                    return Image.asset(images[index], fit: BoxFit.cover);
+                    return Image.network(images[index], fit: BoxFit.cover);
                   },
                 ),
               ),

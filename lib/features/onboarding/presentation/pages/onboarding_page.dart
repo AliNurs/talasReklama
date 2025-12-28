@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/widgets/onboarding_inicator.dart';
+
 import '../widgets/onboarding_item.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../сubit/onboarding_cubit.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -21,9 +22,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final pages = const [
     OnboardingItem(
       image: 'assets/images/advertising.png',
-      title: 'Все объявления — в одном\n месте',
+      title: 'Все объявления Таласа \nв одном месте',
       description:
-          'Находите товары и услуги быстро и\n удобно. Всё, что нужно — рядом.',
+          'Находите товары и услуги быстро и\n удобно.\nВсё, что нужно — рядом.',
     ),
     OnboardingItem(
       image: 'assets/images/designing-a-website.png',
@@ -31,10 +32,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
       description: 'Добавьте фото, описание и контакты.\nБез лишних шагов.',
     ),
     OnboardingItem(
-      image: 'assets/images/assets/images/facetime-meeting.png',
+      image: 'assets/images/facetime-meeting.png',
       title: 'Связывайтесь\n напрямую',
       description:
           'Звоните или пишите продавцу сразу.\nБез посредников и ожиданий.',
+    ),
+    OnboardingItem(
+      image: 'assets/images/wireframe.png',
+      title: 'Правила публикации',
+      description:
+          '''В приложении запрещено размещать нецензурные, оскорбительные и аморальные объявления. Весь публикуемый контент должен соответствовать нормам морали и принципам шариата. Нарушение правил может привести к блокировке аккаунта.''',
     ),
   ];
 
@@ -45,16 +52,27 @@ class _OnboardingPageState extends State<OnboardingPage> {
       body: Column(
         children: [
           Expanded(
-            child: PageView(
-              controller: _controller,
-              onPageChanged: (index) {
-                setState(() => _currentIndex = index);
-              },
-              children: pages,
+            child: Stack(
+              children: [
+                PageView(
+                  controller: _controller,
+                  onPageChanged: (index) {
+                    setState(() => _currentIndex = index);
+                  },
+                  children: pages,
+                ),
+                Positioned(
+                  bottom: 84,
+                  left: 0,
+                  right: 0,
+                  child: OnboardingIndicator(
+                    currentIndex: _currentIndex,
+                    count: pages.length,
+                  ),
+                ),
+              ],
             ),
           ),
-          OnboardingIndicator(currentIndex: _currentIndex, count: pages.length),
-
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -63,12 +81,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 children: [
                   TextButton(
                     onPressed: () {
-                      cubit.complete();
-                      context.go('/auth-wrapper');
+                      // cubit.complete();
+                      context.go('/main_nav_bar');
+                      // context.go('/auth-wrapper');
                     },
                     child: const Text(
                       'Пропустить',
-                      style: TextStyle(fontSize: 20, color: Colors.black54),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
 
@@ -83,7 +106,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         );
                       } else {
                         cubit.complete();
-                        context.go('/auth_wrapper');
+                        context.go('/main_nav_bar');
+                        // context.go('/auth_wrapper');
                       }
                     },
                     backgroundColor: AppColors.primary,

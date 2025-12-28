@@ -11,7 +11,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<AuthCubit>(),
-      child: MaterialApp.router(routerConfig: goRouter),
+      child: MaterialApp.router(
+        routerConfig: goRouter,
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

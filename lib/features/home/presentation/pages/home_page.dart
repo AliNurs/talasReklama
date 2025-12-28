@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/home/presentation/widgets/build_ad_grid.dart';
 
@@ -26,7 +27,9 @@ class HomePage extends StatelessWidget {
               width: 17,
               height: 21,
             ),
-            onPressed: () {},
+            onPressed: () {
+              context.go('/auth-wrapper');
+            },
           ),
         ],
       ),

@@ -13,19 +13,58 @@ class AdCard extends StatelessWidget {
         // 1. Сүрөт
         GestureDetector(
           onTap: () {
-            context.go('/detail');
+            context.push('/detail');
           },
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Image.network(
-                'https://st4.depositphotos.com/12985790/23615/i/450/depositphotos_236157110-stock-photo-cropped-view-male-photographer-writing.jpg',
-                fit: BoxFit.cover,
-                width: 167,
+          child: Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: AspectRatio(
+                  aspectRatio: 1.0,
+                  child: Image.network(
+                    height: 176,
+                    width: 163,
+                    'https://i0.wp.com/picjumbo.com/wp-content/uploads/detailed-shot-of-ripples-at-sunset-free-image.jpeg?w=600&quality=80',
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) =>
+                        progress == null
+                        ? child
+                        : const Center(child: CircularProgressIndicator()),
+                    errorBuilder: (_, __, ___) => Container(
+                      color: AppColors.primary,
+                      child: const Icon(Icons.image_not_supported, size: 50),
+                    ),
+                  ),
+                ),
               ),
-            ),
+              Positioned(
+                top: 5,
+                left: 5,
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  icon: const Icon(
+                    Icons.favorite,
+                    color: AppColors.red,
+                    size: 30,
+                  ),
+                  onPressed: () {},
+                ),
+              ),
+            ],
           ),
+
+          // ClipRRect(
+          //   borderRadius: BorderRadius.circular(12),
+          //   child: AspectRatio(
+          //     aspectRatio: 1,
+          //     child: Image.network(
+          //       'https://st4.depositphotos.com/12985790/23615/i/450/depositphotos_236157110-stock-photo-cropped-view-male-photographer-writing.jpg',
+          //       fit: BoxFit.cover,
+          //       width: 167,
+          //     ),
+          //   ),
+          // ),
         ),
         const SizedBox(height: 8),
 

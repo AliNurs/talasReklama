@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/core/core.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/basket/domain/entities/basket_entity.dart';
 
+import '../../../../core/widgets/custom_elevated_button.dart';
+
 class BasketItemCard extends StatelessWidget {
   final BasketEntity item;
   final VoidCallback onRemove;
+  // final  ad = AdEntit;
 
-  const BasketItemCard({super.key, required this.item, required this.onRemove});
+  BasketItemCard({super.key, required this.item, required this.onRemove});
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +70,10 @@ class BasketItemCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 12),
+        // Padding(
+        //   padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+        //   child: SizedBox(height: 80, child: AdActionsRow()),
+        // ),
         SizedBox(
           width: double.infinity,
           child: CustomElevatedButton(

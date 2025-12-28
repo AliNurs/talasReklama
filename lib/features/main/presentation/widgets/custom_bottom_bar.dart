@@ -25,7 +25,6 @@ class CustomBottomBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               NavIcon(
-                
                 icon: 'assets/icons/home.svg',
                 index: 0,
                 currentIndex: currentIndex,
@@ -33,7 +32,7 @@ class CustomBottomBar extends StatelessWidget {
               ),
 
               NavIcon(
-                icon: 'assets/icons/search.svg',
+                icon: 'assets/icons/unfav.svg',
                 index: 1,
                 currentIndex: currentIndex,
                 onTap: onTap,

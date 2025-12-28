@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:talas_jarnama/features/auth/data/datasource/auth_local_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/auth_remote_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/send_code_remote_datasource.dart';
@@ -44,6 +46,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     await authRemote.register(model);
+    log('AuthRepoImpl saved: $model');
   }
 
   @override

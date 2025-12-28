@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/features/home/presentation/widgets/ad_card.dart';
+
+import 'ad_card.dart';
 
 class BuildAdGrid extends StatelessWidget {
   const BuildAdGrid({super.key, required this.ads});

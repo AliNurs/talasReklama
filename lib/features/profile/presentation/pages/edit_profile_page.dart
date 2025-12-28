@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class EditProfilePage extends StatefulWidget {
@@ -70,9 +71,32 @@ class EditProfilePageState extends State<EditProfilePage> {
       body: Padding(
         padding: const EdgeInsets.only(left: 24, top: 39, right: 24, bottom: 5),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Center(child: Image.asset('assets/icons/avatar.jpg')),
+            Center(
+              child: Stack(
+                children: [
+                  CircleAvatar(
+                    radius: 50,
+                    backgroundImage: AssetImage(
+                      'assets/images/avatar_profile.png',
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 10,
+                    child: SvgPicture.asset(
+                      'assets/icons/change_profile.svg',
+                      width: 24,
+                      height: 24,
+                    ),
+                  ),
+                ],
+              ),
+            ),
             SizedBox(height: 138),
+            Text('data'),
+            SizedBox(height: 24),
             TextField(
               controller: lastNameController,
               decoration: InputDecoration(

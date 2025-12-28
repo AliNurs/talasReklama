@@ -1,3 +1,5 @@
+// part 'home_state.freezed.dart';
+
 // lib/features/home/presentation/cubit/home_state.dart
 abstract class HomeState {}
 

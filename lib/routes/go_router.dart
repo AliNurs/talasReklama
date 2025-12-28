@@ -3,15 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/auth_wrapper_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/entry_page.dart';
-
 import 'package:talas_jarnama/features/auth/presentation/pages/login_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/register_phone.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/registration_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/sms_page.dart';
-
+import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
 import 'package:talas_jarnama/features/detail/presentation/pages/detail_page.dart';
-import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
@@ -48,25 +46,23 @@ final GoRouter goRouter = GoRouter(
 
     GoRoute(path: '/entry', builder: (context, state) => const EntryPage()),
     GoRoute(
-  path: '/sms',
-  builder: (context, state) => BlocProvider.value(
-    value: context.read<AuthCubit>(),
-    child: SmsPage(),
-  ),
-),
-
+      path: '/sms',
+      builder: (context, state) => BlocProvider.value(
+        value: context.read<AuthCubit>(),
+        child: SmsPage(),
+      ),
+    ),
 
     GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
     GoRoute(path: '/detail', builder: (context, state) => const DetailPage()),
 
-   GoRoute(
-  path: '/registration',
-  builder: (context, state) => BlocProvider(
-    create: (_) => sl<AuthCubit>(),
-    child: RegistrationPage(),
-  ),
-),
-
+    GoRoute(
+      path: '/registration',
+      builder: (context, state) => BlocProvider(
+        create: (_) => sl<AuthCubit>(),
+        child: RegistrationPage(),
+      ),
+    ),
 
     GoRoute(path: '/forgot', builder: (context, state) => const EntryPage()),
 

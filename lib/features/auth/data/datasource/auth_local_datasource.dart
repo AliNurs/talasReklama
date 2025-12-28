@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:developer';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/register_entity.dart';
 
@@ -20,11 +22,13 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   Future<void> savePhone(String phone) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_phoneKey, phone);
+    log('Phone saved: $phone');
   }
 
   @override
   Future<String?> getPhone() async {
     final prefs = await SharedPreferences.getInstance();
+
     return prefs.getString(_phoneKey);
   }
 
@@ -32,6 +36,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
   Future<void> saveRegister(RegisterEntity entity) async {
     final prefs = await SharedPreferences.getInstance();
+    log('RegisterEntity saved: $entity');
 
     final json = jsonEncode({
       'phone': entity.phone,
