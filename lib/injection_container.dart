@@ -26,6 +26,9 @@ import 'package:talas_jarnama/features/auth/domain/usecases/register/send_code_u
 import 'package:talas_jarnama/features/auth/domain/usecases/register/verify_code_usecase.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
+import 'package:talas_jarnama/features/home/data/repositories/home_repository.dart';
+import 'package:talas_jarnama/features/home/data/repositories/home_repository_impl.dart';
+import 'package:talas_jarnama/features/home/presentation/cubit/home_cubit.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource_impl.dart';
 import 'package:talas_jarnama/features/onboarding/data/repositories/onboarding_repository_impl.dart';
@@ -160,4 +163,14 @@ Future<void> init() async {
   );
 
   sl.registerLazySingleton<FirebaseMessaging>(() => FirebaseMessaging.instance);
+
+  // ================= Home Feature =================
+
+  sl.registerFactory(() => HomeCubit(sl<HomeRepository>()));
+
+  sl.registerLazySingleton<HomeRepository>(
+    () => HomeRepositoryImpl(
+      sl(),
+    ), // sl() бул жерде Dio-ну автоматтык түрдө таап берет
+  );
 }

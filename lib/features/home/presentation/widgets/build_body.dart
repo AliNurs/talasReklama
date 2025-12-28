@@ -1,22 +1,14 @@
-// lib/features/home/presentation/pages/home_page.dart
-
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:talas_jarnama/features/home/presentation/cubit/home_cubit.dart';
 import 'package:talas_jarnama/features/home/presentation/cubit/home_state.dart';
 import 'package:talas_jarnama/features/home/presentation/widgets/build_ad_grid.dart';
 
 class BuildBody extends StatelessWidget {
-  const BuildBody({
-    super.key,
-    required this.state, // Контекстти бул жерден алып салдык
-  });
+  const BuildBody({super.key, required this.state});
 
   final HomeState state;
 
   @override
   Widget build(BuildContext context) {
-    // Контекст бул жерден өзү келет
     if (state is HomeLoading) {
       return const Center(
         child: CircularProgressIndicator(color: Colors.orange),
@@ -25,12 +17,23 @@ class BuildBody extends StatelessWidget {
 
     if (state is HomeLoaded) {
       final loadedState = state as HomeLoaded;
-      return RefreshIndicator(
-        onRefresh: () => context.read<HomeCubit>().fetchAds(),
-        child: BuildAdGrid(ads: loadedState.ads),
+      final double width = MediaQuery.of(context).size.width;
+
+      return BuildAdGrid(
+        ads: loadedState.ads,
+        crossAxisCount: width > 600 ? 3 : 2,
       );
     }
-    // ... калган абалдар (HomeEmpty, HomeError)
+
+    if (state is HomeError) {
+      final errorState = state as HomeError;
+      return Center(child: Text(errorState.message));
+    }
+
+    if (state is HomeEmpty) {
+      return const Center(child: Text("Жарыялар жок"));
+    }
+
     return const SizedBox();
   }
 }

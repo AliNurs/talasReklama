@@ -34,6 +34,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
   );
 
+  static final price = TextStyle(
+    fontSize: 18,
+    fontFamily: 'Inter',
+    color: Colors.black,
+    fontWeight: FontWeight.w700,
+  );
   static final registrationInput = TextStyle(
     fontSize: 14,
     fontFamily: 'Montserrat',
