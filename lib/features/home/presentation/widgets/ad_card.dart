@@ -132,7 +132,7 @@ class _AdCardState extends State<AdCard> {
                 height: 19,
               ),
             ),
-            const SizedBox(width: 15),
+            const SizedBox(width: 16),
             InkWell(
               onTap: _openWhatsApp,
               child: SvgPicture.asset(
@@ -141,7 +141,7 @@ class _AdCardState extends State<AdCard> {
                 height: 24,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             InkWell(
               onTap: _openTelegram,
               child: SvgPicture.asset(

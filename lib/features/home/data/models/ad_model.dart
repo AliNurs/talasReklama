@@ -7,7 +7,6 @@ class AdModel {
   final String categoryName;
   final String? location;
   final String createdAt;
-  // 1. БУЛ ЖЕР СӨЗСҮЗ List<dynamic>? БОЛУШУ КЕРЕК
   final List<dynamic>? images;
   final int imageCount;
 
@@ -20,7 +19,6 @@ class AdModel {
     required this.categoryName,
     this.location,
     required this.createdAt,
-    // 2. КОНСТРУКТОРДО ДА ТИПИ ТУУРА КЕЛҮҮСҮ ШАРТ
     this.images,
     required this.imageCount,
   });
@@ -37,7 +35,6 @@ class AdModel {
       categoryName: json['category_name'] ?? '',
       location: json['location'],
       createdAt: json['created_at'] ?? '',
-      // 3. JSON'дон тизме катары кабыл алабыз
       images: json['images'] as List<dynamic>?,
       imageCount: json['image_count'] ?? 0,
     );
