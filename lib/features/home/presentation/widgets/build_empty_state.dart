@@ -5,21 +5,17 @@ class BuildEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // LayoutBuilder экрандын бийиктигин так өлчөп берет
     return LayoutBuilder(
       builder: (context, constraints) {
         return ListView(
-          // Бул жер маанилүү! RefreshIndicator иштеши үчүн AlwaysScrollableScrollPhysics керек
           physics: const AlwaysScrollableScrollPhysics(),
           children: [
             Container(
-              // Контейнердин бийиктиги экрандын бийиктигине барабар болушу керек
               height: constraints.maxHeight,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center, // Ортого коет
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Сүрөттүн форматын текшерип ал (jpg же png)
                   Image.asset(
                     'assets/images/faq.jpg',
                     height: 250,
@@ -42,7 +38,6 @@ class BuildEmptyState extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 15, color: Colors.grey),
                   ),
-                  // Текст ылдыйга жабышып калбашы үчүн кичинекей боштук
                   const SizedBox(height: 100),
                 ],
               ),

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
+import 'package:talas_jarnama/features/home/data/models/ad_model.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 
 class AdCard extends StatefulWidget {
-  const AdCard({super.key});
+  final AdModel ad;
+  const AdCard({super.key, required this.ad});
 
   @override
   State<AdCard> createState() => _AdCardState();
@@ -14,16 +16,42 @@ class AdCard extends StatefulWidget {
 
 class _AdCardState extends State<AdCard> {
   bool isFavorite = false;
+
+  final String phoneNumber = "+996700475078";
+  final String telegramUsername = "talas_admin";
+
+  Future<void> _makeCall() async {
+    final Uri uri = Uri(scheme: 'tel', path: phoneNumber);
+    if (await canLaunchUrl(uri)) await launchUrl(uri);
+  }
+
+  Future<void> _openWhatsApp() async {
+    final String url = "https://wa.me/${phoneNumber.replaceAll('+', '')}";
+    final Uri uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Future<void> _openTelegram() async {
+    final String url = "https://t.me/$telegramUsername";
+    final Uri uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final bool isSmallScreen = screenWidth < 350;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 1. Сүрөт
         GestureDetector(
-          onTap: () {
-            MainNavBar.of(context)?.opendetail();
-          },
+          onTap: () => MainNavBar.of(context)?.opendetail(),
           child: Stack(
             children: [
               ClipRRect(
@@ -31,9 +59,12 @@ class _AdCardState extends State<AdCard> {
                 child: AspectRatio(
                   aspectRatio: 1,
                   child: Image.network(
-                    'https://st4.depositphotos.com/12985790/23615/i/450/depositphotos_236157110-stock-photo-cropped-view-male-photographer-writing.jpg',
+                    (widget.ad.images != null && widget.ad.images!.isNotEmpty)
+                        ? widget.ad.images![0].toString()
+                        : 'https://via.placeholder.com/150',
                     fit: BoxFit.cover,
-                    width: 167,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const Icon(Icons.broken_image),
                   ),
                 ),
               ),
@@ -47,18 +78,14 @@ class _AdCardState extends State<AdCard> {
                       ? const Icon(
                           Icons.favorite,
                           color: AppColors.red,
-                          size: 30,
+                          size: 28,
                         )
                       : SvgPicture.asset(
                           'assets/icons/heartoutline.svg',
-                          width: 30,
-                          height: 30,
+                          width: 28,
+                          height: 28,
                         ),
-                  onPressed: () {
-                    setState(() {
-                      isFavorite = !isFavorite;
-                    });
-                  },
+                  onPressed: () => setState(() => isFavorite = !isFavorite),
                 ),
               ),
             ],
@@ -66,21 +93,16 @@ class _AdCardState extends State<AdCard> {
         ),
         const SizedBox(height: 8),
 
-        // 2. Баасы
-        const Text(
-          "510 с",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-            color: Colors.black,
+        Text(
+          "${widget.ad.price} с",
+          style: AppTextStyles.price.copyWith(
+            fontSize: isSmallScreen ? 14 : 16,
           ),
         ),
+        const SizedBox(height: 12),
 
-        const SizedBox(height: 16),
-
-        // 3. Сүрөттөмөсү
         Text(
-          "Сдаётся офисное помещение в цен...",
+          widget.ad.title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.h3,
@@ -88,33 +110,45 @@ class _AdCardState extends State<AdCard> {
         const SizedBox(height: 8),
 
         Text(
-          "Просторный офис с ремонтом, подходит д...",
+          widget.ad.description,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.body,
         ),
+        const SizedBox(height: 16),
 
-        // Бул жерге кичинекей боштук кошуп, баскычты ылдый түртөбүз
-        const SizedBox(height: 8),
         Row(
           children: [
-            CircleAvatar(
+            const CircleAvatar(
               radius: 18,
               backgroundImage: NetworkImage('https://i.pravatar.cc/150'),
             ),
-            const SizedBox(width: 20),
-            SvgPicture.asset('assets/icons/call.svg', width: 24, height: 24),
-            const SizedBox(width: 20),
-            SvgPicture.asset(
-              'assets/icons/whatsappgreen.svg',
-              width: 24,
-              height: 24,
+            SizedBox(width: 27),
+            InkWell(
+              onTap: _makeCall,
+              child: SvgPicture.asset(
+                'assets/icons/call.svg',
+                width: 19,
+                height: 19,
+              ),
             ),
-            const SizedBox(width: 20),
-            SvgPicture.asset(
-              'assets/icons/telegramblue.svg',
-              width: 24,
-              height: 24,
+            const SizedBox(width: 15),
+            InkWell(
+              onTap: _openWhatsApp,
+              child: SvgPicture.asset(
+                'assets/icons/whatsappgreen.svg',
+                width: 24,
+                height: 24,
+              ),
+            ),
+            const SizedBox(width: 12),
+            InkWell(
+              onTap: _openTelegram,
+              child: SvgPicture.asset(
+                'assets/icons/telegramblue.svg',
+                width: 24,
+                height: 24,
+              ),
             ),
           ],
         ),

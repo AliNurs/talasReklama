@@ -1,24 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/features/home/presentation/widgets/ad_card.dart';
+import 'package:talas_jarnama/features/home/data/models/ad_model.dart';
+import 'ad_card.dart';
 
 class BuildAdGrid extends StatelessWidget {
-  const BuildAdGrid({super.key, required this.ads});
+  final List<AdModel> ads;
+  final int crossAxisCount;
 
-  final List<String> ads;
+  const BuildAdGrid({
+    super.key,
+    required this.ads,
+    required this.crossAxisCount,
+  });
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(10),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 15,
-        crossAxisSpacing: 10,
-        childAspectRatio: 0.50,
-      ),
+      padding: const EdgeInsets.all(8),
       itemCount: ads.length,
-      itemBuilder: (context, index) => const AdCard(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        childAspectRatio: 0.52,
+      ),
+      itemBuilder: (context, index) {
+        return AdCard(ad: ads[index]);
+      },
     );
   }
 }

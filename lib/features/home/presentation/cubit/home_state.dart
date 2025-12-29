@@ -1,4 +1,5 @@
-// lib/features/home/presentation/cubit/home_state.dart
+import 'package:talas_jarnama/features/home/data/models/ad_model.dart';
+
 abstract class HomeState {}
 
 class HomeInitial extends HomeState {}
@@ -6,13 +7,13 @@ class HomeInitial extends HomeState {}
 class HomeLoading extends HomeState {}
 
 class HomeLoaded extends HomeState {
-  final List<String> ads; // Кийин бул жерге String эмес, AdEntity келет
+  final List<AdModel> ads;
   HomeLoaded(this.ads);
 }
+
+class HomeEmpty extends HomeState {}
 
 class HomeError extends HomeState {
   final String message;
   HomeError(this.message);
 }
-
-class HomeEmpty extends HomeState {}
