@@ -25,7 +25,6 @@ class AdActionsRow extends StatelessWidget {
                   : "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Convex_lens_%28magnifying_glass%29_and_upside-down_image.jpg/500px-Convex_lens_%28magnifying_glass%29_and_upside-down_image.jpg", // : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQvvCQVac9Uyve1D3PAdnSNMhZHb6wY0LYmw&s',
               // : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQvvCQVac9Uyve1D3PAdnSNMhZHb6wY0LYmw&s',
             ),
-            // backgroundImage: NetworkImage(ad.authorAvatarUrl),
           ),
         ),
         const Spacer(),

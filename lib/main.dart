@@ -9,6 +9,7 @@ import 'injection_container.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await init();
+
+  await init(); // Dependency Injection GetIt
   runApp(AppScope(child: const MyApp()));
 }

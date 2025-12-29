@@ -7,6 +7,7 @@ import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 
+import '../../../../core/services/notification_service.dart';
 import '../../../basket/presentation/pages/basket_page.dart';
 
 class MainNavBar extends StatefulWidget {
@@ -23,6 +24,15 @@ class _MainNavBarState extends State<MainNavBar> {
   void _onItemTapped(int index) {
     setState(() => _currentIndex = index);
     _pageController.jumpToPage(index);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationService().init(); // ✅ ПОСЛЕ запуска UI
+    });
   }
 
   @override

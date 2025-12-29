@@ -12,9 +12,9 @@ import '../../data/datasource/ads_remote_datasource_impl.dart';
 import '../../data/repositories/ads_repo_impl.dart';
 import '../../domain/usecases/get_ads.dart';
 import '../../domain/usecases/toggle_favorite.dart';
-import '../cubit/ads_event.dart';
-import '../cubit/ads_state.dart';
-import '../cubit/home_bloc.dart';
+import '../bloc/ads_event.dart';
+import '../bloc/ads_state.dart';
+import '../bloc/home_bloc.dart';
 import 'home_card.dart';
 
 class AdsPage extends StatelessWidget {
@@ -106,9 +106,6 @@ class AdsPage extends StatelessWidget {
                               ),
                             ),
                             onTap: () {
-                              // context.read<AdsBloc>().toggleFavorite(
-                              //   ad.id.toString(),
-                              // );
                               context.push('/detail', extra: ad);
                             },
                           );
