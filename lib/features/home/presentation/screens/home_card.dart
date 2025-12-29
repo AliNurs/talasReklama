@@ -5,17 +5,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../domain/entities/ad_entity.dart';
 import 'action_row.dart';
-// import '../../../ads/domain/entities/ad_entity.dart';
-// import '../bloc/ads_bloc.dart';
-// import 'ad_actions_row.dart';
 
 class AdCard extends StatelessWidget {
   final AdEntity ad;
-  const AdCard({super.key, required this.ad});
+  final Widget widget;
+  const AdCard({super.key, required this.ad, required this.widget});
 
   @override
   Widget build(BuildContext context) {
-    final bool isFavorite = false;
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(16),
@@ -41,31 +38,7 @@ class AdCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned(
-                  top: 10,
-                  left: 10,
-                  child: Bounceable(
-                    onTap: () {
-                      // context.read<AdsCubit>().onFavoriteTap(ad.id);
-                      isFavorite != isFavorite;
-                      // context.read<AdsBloc>().add(AdsFavoriteToggled(ad.id));
-                    },
-                    // child: SvgPicture.asset(
-                    //   ad.isFavorite
-                    //       ? 'assets/icons/heart_fill.svg'
-                    //       : 'assets/icons/heart.svg',
-                    //   width: 24,
-                    //   height: 24,
-                    // ),
-                    child: SvgPicture.asset(
-                      isFavorite
-                          ? 'assets/icons/fav.svg'
-                          : 'assets/icons/unfav.svg',
-                      width: 24,
-                      height: 24,
-                    ),
-                  ),
-                ),
+                Positioned(top: 10, left: 10, child: widget),
               ],
             ),
           ),

@@ -14,16 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AdEntity {
 
-// required String id,
-// required String title,
-// required String description,
-// required int price,
-// required String imageUrl,
-// required String authorName,
-// required String authorAvatarUrl,
-// required String phone,
-// required bool isFavorite,
- int get id; String get title; String get description; String get price; int get category; String? get categoryName; String? get location; String? get status; DateTime? get createdAt; int? get imageCount; bool? get isFavorite; List<dynamic?> get images;
+ int get id; String get title; String get description; String get price; int get category; String? get categoryName; String? get location; String? get status; DateTime? get createdAt; int? get imageCount; List<dynamic?> get images; bool get isFavorite;
 /// Create a copy of AdEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,16 +25,16 @@ $AdEntityCopyWith<AdEntity> get copyWith => _$AdEntityCopyWithImpl<AdEntity>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.location, location) || other.location == location)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.imageCount, imageCount) || other.imageCount == imageCount)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&const DeepCollectionEquality().equals(other.images, images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.location, location) || other.location == location)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.imageCount, imageCount) || other.imageCount == imageCount)&&const DeepCollectionEquality().equals(other.images, images)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,price,category,categoryName,location,status,createdAt,imageCount,isFavorite,const DeepCollectionEquality().hash(images));
+int get hashCode => Object.hash(runtimeType,id,title,description,price,category,categoryName,location,status,createdAt,imageCount,const DeepCollectionEquality().hash(images),isFavorite);
 
 @override
 String toString() {
-  return 'AdEntity(id: $id, title: $title, description: $description, price: $price, category: $category, categoryName: $categoryName, location: $location, status: $status, createdAt: $createdAt, imageCount: $imageCount, isFavorite: $isFavorite, images: $images)';
+  return 'AdEntity(id: $id, title: $title, description: $description, price: $price, category: $category, categoryName: $categoryName, location: $location, status: $status, createdAt: $createdAt, imageCount: $imageCount, images: $images, isFavorite: $isFavorite)';
 }
 
 
@@ -54,7 +45,7 @@ abstract mixin class $AdEntityCopyWith<$Res>  {
   factory $AdEntityCopyWith(AdEntity value, $Res Function(AdEntity) _then) = _$AdEntityCopyWithImpl;
 @useResult
 $Res call({
- int id, String title, String description, String price, int category, String? categoryName, String? location, String? status, DateTime? createdAt, int? imageCount, bool? isFavorite, List<dynamic?> images
+ int id, String title, String description, String price, int category, String? categoryName, String? location, String? status, DateTime? createdAt, int? imageCount, List<dynamic?> images, bool isFavorite
 });
 
 
@@ -71,7 +62,7 @@ class _$AdEntityCopyWithImpl<$Res>
 
 /// Create a copy of AdEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? price = null,Object? category = null,Object? categoryName = freezed,Object? location = freezed,Object? status = freezed,Object? createdAt = freezed,Object? imageCount = freezed,Object? isFavorite = freezed,Object? images = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? price = null,Object? category = null,Object? categoryName = freezed,Object? location = freezed,Object? status = freezed,Object? createdAt = freezed,Object? imageCount = freezed,Object? images = null,Object? isFavorite = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -83,9 +74,9 @@ as String?,location: freezed == location ? _self.location : location // ignore: 
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,imageCount: freezed == imageCount ? _self.imageCount : imageCount // ignore: cast_nullable_to_non_nullable
-as int?,isFavorite: freezed == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
-as bool?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as List<dynamic?>,
+as int?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<dynamic?>,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -170,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String description,  String price,  int category,  String? categoryName,  String? location,  String? status,  DateTime? createdAt,  int? imageCount,  bool? isFavorite,  List<dynamic?> images)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String description,  String price,  int category,  String? categoryName,  String? location,  String? status,  DateTime? createdAt,  int? imageCount,  List<dynamic?> images,  bool isFavorite)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AdEntity() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.price,_that.category,_that.categoryName,_that.location,_that.status,_that.createdAt,_that.imageCount,_that.isFavorite,_that.images);case _:
+return $default(_that.id,_that.title,_that.description,_that.price,_that.category,_that.categoryName,_that.location,_that.status,_that.createdAt,_that.imageCount,_that.images,_that.isFavorite);case _:
   return orElse();
 
 }
@@ -191,10 +182,10 @@ return $default(_that.id,_that.title,_that.description,_that.price,_that.categor
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String description,  String price,  int category,  String? categoryName,  String? location,  String? status,  DateTime? createdAt,  int? imageCount,  bool? isFavorite,  List<dynamic?> images)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String description,  String price,  int category,  String? categoryName,  String? location,  String? status,  DateTime? createdAt,  int? imageCount,  List<dynamic?> images,  bool isFavorite)  $default,) {final _that = this;
 switch (_that) {
 case _AdEntity():
-return $default(_that.id,_that.title,_that.description,_that.price,_that.category,_that.categoryName,_that.location,_that.status,_that.createdAt,_that.imageCount,_that.isFavorite,_that.images);case _:
+return $default(_that.id,_that.title,_that.description,_that.price,_that.category,_that.categoryName,_that.location,_that.status,_that.createdAt,_that.imageCount,_that.images,_that.isFavorite);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +202,10 @@ return $default(_that.id,_that.title,_that.description,_that.price,_that.categor
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String description,  String price,  int category,  String? categoryName,  String? location,  String? status,  DateTime? createdAt,  int? imageCount,  bool? isFavorite,  List<dynamic?> images)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String description,  String price,  int category,  String? categoryName,  String? location,  String? status,  DateTime? createdAt,  int? imageCount,  List<dynamic?> images,  bool isFavorite)?  $default,) {final _that = this;
 switch (_that) {
 case _AdEntity() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.price,_that.category,_that.categoryName,_that.location,_that.status,_that.createdAt,_that.imageCount,_that.isFavorite,_that.images);case _:
+return $default(_that.id,_that.title,_that.description,_that.price,_that.category,_that.categoryName,_that.location,_that.status,_that.createdAt,_that.imageCount,_that.images,_that.isFavorite);case _:
   return null;
 
 }
@@ -226,18 +217,9 @@ return $default(_that.id,_that.title,_that.description,_that.price,_that.categor
 
 
 class _AdEntity implements AdEntity {
-  const _AdEntity({required this.id, required this.title, required this.description, required this.price, required this.category, required this.categoryName, required this.location, required this.status, required this.createdAt, required this.imageCount, required this.isFavorite, required final  List<dynamic?> images}): _images = images;
+  const _AdEntity({required this.id, required this.title, required this.description, required this.price, required this.category, required this.categoryName, required this.location, required this.status, required this.createdAt, required this.imageCount, required final  List<dynamic?> images, required this.isFavorite}): _images = images;
   
 
-// required String id,
-// required String title,
-// required String description,
-// required int price,
-// required String imageUrl,
-// required String authorName,
-// required String authorAvatarUrl,
-// required String phone,
-// required bool isFavorite,
 @override final  int id;
 @override final  String title;
 @override final  String description;
@@ -248,7 +230,6 @@ class _AdEntity implements AdEntity {
 @override final  String? status;
 @override final  DateTime? createdAt;
 @override final  int? imageCount;
-@override final  bool? isFavorite;
  final  List<dynamic?> _images;
 @override List<dynamic?> get images {
   if (_images is EqualUnmodifiableListView) return _images;
@@ -256,6 +237,7 @@ class _AdEntity implements AdEntity {
   return EqualUnmodifiableListView(_images);
 }
 
+@override final  bool isFavorite;
 
 /// Create a copy of AdEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -267,16 +249,16 @@ _$AdEntityCopyWith<_AdEntity> get copyWith => __$AdEntityCopyWithImpl<_AdEntity>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.location, location) || other.location == location)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.imageCount, imageCount) || other.imageCount == imageCount)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&const DeepCollectionEquality().equals(other._images, _images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.location, location) || other.location == location)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.imageCount, imageCount) || other.imageCount == imageCount)&&const DeepCollectionEquality().equals(other._images, _images)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,price,category,categoryName,location,status,createdAt,imageCount,isFavorite,const DeepCollectionEquality().hash(_images));
+int get hashCode => Object.hash(runtimeType,id,title,description,price,category,categoryName,location,status,createdAt,imageCount,const DeepCollectionEquality().hash(_images),isFavorite);
 
 @override
 String toString() {
-  return 'AdEntity(id: $id, title: $title, description: $description, price: $price, category: $category, categoryName: $categoryName, location: $location, status: $status, createdAt: $createdAt, imageCount: $imageCount, isFavorite: $isFavorite, images: $images)';
+  return 'AdEntity(id: $id, title: $title, description: $description, price: $price, category: $category, categoryName: $categoryName, location: $location, status: $status, createdAt: $createdAt, imageCount: $imageCount, images: $images, isFavorite: $isFavorite)';
 }
 
 
@@ -287,7 +269,7 @@ abstract mixin class _$AdEntityCopyWith<$Res> implements $AdEntityCopyWith<$Res>
   factory _$AdEntityCopyWith(_AdEntity value, $Res Function(_AdEntity) _then) = __$AdEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String title, String description, String price, int category, String? categoryName, String? location, String? status, DateTime? createdAt, int? imageCount, bool? isFavorite, List<dynamic?> images
+ int id, String title, String description, String price, int category, String? categoryName, String? location, String? status, DateTime? createdAt, int? imageCount, List<dynamic?> images, bool isFavorite
 });
 
 
@@ -304,7 +286,7 @@ class __$AdEntityCopyWithImpl<$Res>
 
 /// Create a copy of AdEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? price = null,Object? category = null,Object? categoryName = freezed,Object? location = freezed,Object? status = freezed,Object? createdAt = freezed,Object? imageCount = freezed,Object? isFavorite = freezed,Object? images = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? price = null,Object? category = null,Object? categoryName = freezed,Object? location = freezed,Object? status = freezed,Object? createdAt = freezed,Object? imageCount = freezed,Object? images = null,Object? isFavorite = null,}) {
   return _then(_AdEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -316,9 +298,9 @@ as String?,location: freezed == location ? _self.location : location // ignore: 
 as String?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,imageCount: freezed == imageCount ? _self.imageCount : imageCount // ignore: cast_nullable_to_non_nullable
-as int?,isFavorite: freezed == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
-as bool?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as List<dynamic?>,
+as int?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<dynamic?>,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

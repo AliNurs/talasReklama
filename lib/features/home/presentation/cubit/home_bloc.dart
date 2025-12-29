@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../domain/entities/ad_entity.dart';
 import '../../domain/usecases/get_ads.dart';
 import '../../domain/usecases/toggle_favorite.dart';
 import 'ads_event.dart';
@@ -25,45 +26,30 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
           emit(const AdsState.error('Ошибка загрузки'));
         }
       },
+
       favoriteToggled: (adId) async {
-        final updated = await toggleFavorite(adId);
-        emit(AdsState.ready(updated));
+        final currentAds = state.whenOrNull(ready: (ads) => ads);
+        if (currentAds == null) return;
+
+        final index = currentAds.indexWhere((ad) => ad.id == adId);
+        if (index == -1) return;
+
+        final oldAd = currentAds[index];
+        final newIsFavorite = !oldAd.isFavorite;
+
+        final optimistic = List<AdEntity>.from(currentAds);
+        optimistic[index] = oldAd.copyWith(isFavorite: newIsFavorite);
+
+        emit(AdsState.ready(optimistic));
+
+        try {
+          //  Отправляем запрос на сервер
+          await toggleFavorite(adId, newIsFavorite!);
+        } catch (_) {
+          emit(AdsState.ready(currentAds));
+          // Тут можно добавить показ SnackBar об ошибке
+        }
       },
     );
   }
 }
-
-// class AdsState {
-//   final List<AdEntity> ads;
-//   final bool loading;
-
-//   AdsState({
-//     required this.ads,
-//     required this.loading,
-//   });
-
-//   factory AdsState.initial() => AdsState(
-//         ads: [],
-//         loading: true,
-//       );
-// }
-
-// class AdsCubit extends Cubit<AdsState> {
-//   final GetAdsUseCase getAds;
-//   final ToggleFavoriteUseCase toggleFavorite;
-
-//   AdsCubit({
-//     required this.getAds,
-//     required this.toggleFavorite,
-//   }) : super(AdsState.initial());
-
-//   Future<void> loadAds() async {
-//     final ads = await getAds();
-//     emit(AdsState(ads: ads, loading: false));
-//   }
-
-//   Future<void> onFavoriteTap(String adId) async {
-//     final ads = await toggleFavorite(adId);
-//     emit(AdsState(ads: ads, loading: false));
-//   }
-// }

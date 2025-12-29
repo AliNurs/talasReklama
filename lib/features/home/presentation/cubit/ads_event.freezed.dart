@@ -122,7 +122,7 @@ return favoriteToggled(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( String adId)?  favoriteToggled,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( int adId)?  favoriteToggled,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _FavoriteToggled() when favoriteToggled != null:
@@ -144,7 +144,7 @@ return favoriteToggled(_that.adId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( String adId)  favoriteToggled,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( int adId)  favoriteToggled,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _FavoriteToggled():
@@ -165,7 +165,7 @@ return favoriteToggled(_that.adId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( String adId)?  favoriteToggled,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( int adId)?  favoriteToggled,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _FavoriteToggled() when favoriteToggled != null:
@@ -216,7 +216,7 @@ class _FavoriteToggled implements AdsEvent {
   const _FavoriteToggled(this.adId);
   
 
- final  String adId;
+ final  int adId;
 
 /// Create a copy of AdsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -248,7 +248,7 @@ abstract mixin class _$FavoriteToggledCopyWith<$Res> implements $AdsEventCopyWit
   factory _$FavoriteToggledCopyWith(_FavoriteToggled value, $Res Function(_FavoriteToggled) _then) = __$FavoriteToggledCopyWithImpl;
 @useResult
 $Res call({
- String adId
+ int adId
 });
 
 
@@ -268,7 +268,7 @@ class __$FavoriteToggledCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? adId = null,}) {
   return _then(_FavoriteToggled(
 null == adId ? _self.adId : adId // ignore: cast_nullable_to_non_nullable
-as String,
+as int,
   ));
 }
 

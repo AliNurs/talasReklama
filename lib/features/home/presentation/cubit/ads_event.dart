@@ -5,5 +5,5 @@ part 'ads_event.freezed.dart';
 @freezed
 class AdsEvent with _$AdsEvent {
   const factory AdsEvent.started() = _Started;
-  const factory AdsEvent.favoriteToggled(String adId) = _FavoriteToggled;
+  const factory AdsEvent.favoriteToggled(int adId) = _FavoriteToggled;
 }

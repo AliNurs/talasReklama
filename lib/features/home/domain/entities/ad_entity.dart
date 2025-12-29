@@ -5,15 +5,6 @@ part 'ad_entity.freezed.dart';
 @freezed
 abstract class AdEntity with _$AdEntity {
   const factory AdEntity({
-    // required String id,
-    // required String title,
-    // required String description,
-    // required int price,
-    // required String imageUrl,
-    // required String authorName,
-    // required String authorAvatarUrl,
-    // required String phone,
-    // required bool isFavorite,
     required int id,
     required String title,
     required String description,
@@ -24,7 +15,7 @@ abstract class AdEntity with _$AdEntity {
     required String? status,
     required DateTime? createdAt,
     required int? imageCount,
-    required bool? isFavorite,
     required List<dynamic?> images,
+    required bool isFavorite,
   }) = _AdEntity;
 }

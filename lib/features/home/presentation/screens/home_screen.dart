@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -84,15 +86,30 @@ class AdsPage extends StatelessWidget {
                         itemBuilder: (_, i) {
                           final ad = ads[i];
                           return Bounceable(
-                            child: AdCard(ad: ad),
+                            child: AdCard(
+                              ad: ad,
+                              widget: Bounceable(
+                                onTap: () {
+                                  log("SCREEN adId: ${ad.id} ${ad.isFavorite}");
+                                  context.read<AdsBloc>().add(
+                                    AdsEvent.favoriteToggled(ad.id),
+                                  );
+                                },
+
+                                child: SvgPicture.asset(
+                                  ad.isFavorite ?? false
+                                      ? 'assets/icons/fav.svg'
+                                      : 'assets/icons/unfav.svg',
+                                  width: 24,
+                                  height: 24,
+                                ),
+                              ),
+                            ),
                             onTap: () {
-                              context.read<AdsBloc>().add(
-                                AdsEvent.favoriteToggled(ad.id.toString()),
-                              );
                               // context.read<AdsBloc>().toggleFavorite(
                               //   ad.id.toString(),
                               // );
-                              // context.push('/detail', extra: ad);
+                              context.push('/detail', extra: ad);
                             },
                           );
                         },

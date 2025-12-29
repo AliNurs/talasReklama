@@ -1,55 +1,4 @@
 // import '../../domain/entities/ad_entity.dart';
-
-// class AdDto {
-//   final int id;
-//   final String title;
-//   final String description;
-//   final int price;
-//   final String image;
-//   final String authorName;
-//   final String authorAvatar;
-//   final String phone;
-
-//   AdDto({
-//     required this.id,
-//     required this.title,
-//     required this.description,
-//     required this.price,
-//     required this.image,
-//     required this.authorName,
-//     required this.authorAvatar,
-//     required this.phone,
-//   });
-
-//   factory AdDto.fromJson(Map<String, dynamic> json) {
-//     return AdDto(
-//       id: json['id'],
-//       title: json['title'] ?? '',
-//       description: json['description'] ?? '',
-//       price: json['price'] ?? 0,
-//       image: json['image'] ?? '',
-//       authorName: json['author_name'] ?? '',
-//       authorAvatar: json['author_avatar'] ?? '',
-//       phone: json['phone'] ?? '',
-//     );
-//   }
-
-//   /// Маппинг DTO → Entity (Clean Architecture)
-//   AdEntity toEntity() {
-//     return AdEntity(
-//       id: id.toString(),
-//       title: title,
-//       description: description,
-//       price: price,
-//       imageUrl: image,
-//       authorName: authorName,
-//       authorAvatarUrl: authorAvatar,
-//       phone: phone,
-//       isFavorite: false, // сервер пока не знает о локальных избранных
-//     );
-//   }
-// }
-
 import '../../domain/entities/ad_entity.dart';
 
 class AdDto {
@@ -108,7 +57,59 @@ class AdDto {
       images: images,
       createdAt: createdAt,
       imageCount: imageCount,
-      isFavorite: false,
+      isFavorite: true,
     );
   }
 }
+
+// Mok dannye
+
+// class AdDto {
+//   final int id;
+//   final String title;
+//   final String description;
+//   final int price;
+//   final String image;
+//   final String authorName;
+//   final String authorAvatar;
+//   final String phone;
+
+//   AdDto({
+//     required this.id,
+//     required this.title,
+//     required this.description,
+//     required this.price,
+//     required this.image,
+//     required this.authorName,
+//     required this.authorAvatar,
+//     required this.phone,
+//   });
+
+//   factory AdDto.fromJson(Map<String, dynamic> json) {
+//     return AdDto(
+//       id: json['id'],
+//       title: json['title'] ?? '',
+//       description: json['description'] ?? '',
+//       price: json['price'] ?? 0,
+//       image: json['image'] ?? '',
+//       authorName: json['author_name'] ?? '',
+//       authorAvatar: json['author_avatar'] ?? '',
+//       phone: json['phone'] ?? '',
+//     );
+//   }
+
+//   /// Маппинг DTO → Entity 
+//   AdEntity toEntity() {
+//     return AdEntity(
+//       id: id.toString(),
+//       title: title,
+//       description: description,
+//       price: price,
+//       imageUrl: image,
+//       authorName: authorName,
+//       authorAvatarUrl: authorAvatar,
+//       phone: phone,
+//       isFavorite: false, 
+//     );
+//   }
+// }
