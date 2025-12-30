@@ -31,7 +31,7 @@ class _MainNavBarState extends State<MainNavBar> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      NotificationService().init(); // ✅ ПОСЛЕ запуска UI
+      NotificationService().init();
     });
   }
 
@@ -48,7 +48,7 @@ class _MainNavBarState extends State<MainNavBar> {
           // HomePage(),
           BasketPage(),
           // SearchPage(),
-          CreateAdPage(), // 👈 ортосу FAB үчүн
+          CreateAdPage(),
           ChatPage(),
           ProfilePage(),
         ],
