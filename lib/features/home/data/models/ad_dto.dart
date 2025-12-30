@@ -11,8 +11,9 @@ class AdDto {
   final String location;
   final DateTime createdAt;
   final String status;
-  final List<dynamic> images;
+  final List<String> images;
   final int imageCount;
+  final UserDto user;
 
   AdDto({
     required this.id,
@@ -22,10 +23,11 @@ class AdDto {
     required this.category,
     required this.categoryName,
     required this.location,
+    required this.createdAt,
     required this.status,
     required this.images,
-    required this.createdAt,
     required this.imageCount,
+    required this.user,
   });
 
   factory AdDto.fromJson(Map<String, dynamic> json) {
@@ -33,14 +35,15 @@ class AdDto {
       id: json['id'],
       title: json['title'] ?? '',
       description: json['description'] ?? '',
-      price: (json['price'] ?? ''),
+      price: json['price'] ?? '',
       category: json['category'] ?? 0,
       categoryName: json['category_name'] ?? '',
       location: json['location'] ?? '',
       status: json['status'] ?? '',
-      images: json['images'] ?? [],
+      images: List<String>.from(json['images'] ?? []),
       createdAt: DateTime.parse(json['created_at']),
       imageCount: json['image_count'] ?? 0,
+      user: UserDto.fromJson(json['user']),
     );
   }
 
@@ -53,63 +56,44 @@ class AdDto {
       category: category,
       categoryName: categoryName,
       location: location,
+      createdAt: createdAt,
       status: status,
       images: images,
-      createdAt: createdAt,
       imageCount: imageCount,
+      user: user.toEntity(),
       isFavorite: true,
     );
   }
 }
 
-// Mok dannye
+class UserDto {
+  final int id;
+  final String phone;
+  final String? avatar;
+  final String? tgUsername;
 
-// class AdDto {
-//   final int id;
-//   final String title;
-//   final String description;
-//   final int price;
-//   final String image;
-//   final String authorName;
-//   final String authorAvatar;
-//   final String phone;
+  UserDto({
+    required this.id,
+    required this.phone,
+    this.avatar,
+    this.tgUsername,
+  });
 
-//   AdDto({
-//     required this.id,
-//     required this.title,
-//     required this.description,
-//     required this.price,
-//     required this.image,
-//     required this.authorName,
-//     required this.authorAvatar,
-//     required this.phone,
-//   });
+  factory UserDto.fromJson(Map<String, dynamic> json) {
+    return UserDto(
+      id: json['id'],
+      phone: json['phone'] ?? '',
+      avatar: json['avatar'],
+      tgUsername: json['tg_username'],
+    );
+  }
 
-//   factory AdDto.fromJson(Map<String, dynamic> json) {
-//     return AdDto(
-//       id: json['id'],
-//       title: json['title'] ?? '',
-//       description: json['description'] ?? '',
-//       price: json['price'] ?? 0,
-//       image: json['image'] ?? '',
-//       authorName: json['author_name'] ?? '',
-//       authorAvatar: json['author_avatar'] ?? '',
-//       phone: json['phone'] ?? '',
-//     );
-//   }
-
-//   /// Маппинг DTO → Entity 
-//   AdEntity toEntity() {
-//     return AdEntity(
-//       id: id.toString(),
-//       title: title,
-//       description: description,
-//       price: price,
-//       imageUrl: image,
-//       authorName: authorName,
-//       authorAvatarUrl: authorAvatar,
-//       phone: phone,
-//       isFavorite: false, 
-//     );
-//   }
-// }
+  UserEntity toEntity() {
+    return UserEntity(
+      id: id,
+      phone: phone,
+      avatar: avatar,
+      tgUsername: tgUsername,
+    );
+  }
+}

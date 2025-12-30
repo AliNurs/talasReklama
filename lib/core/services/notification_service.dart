@@ -4,8 +4,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // If you're going to use other Firebase services in the background, such as Firestore,
-  // make sure you call `Firebase.initializeApp` before using other Firebase services.
   debugPrint("Handling a background message: ${message.messageId}");
 }
 
@@ -15,20 +13,14 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
 
   Future<void> init() async {
-    // 1. Request Permission
     await requestPermission();
 
-    // 2. Initialize Local Notifications
     await _initLocalNotifications();
-
-    // 3. Get FCM Token
 
     await getToken();
 
-    // 4. Handle Background Messages
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-    // 5. Handle Foreground Messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       debugPrint('Got a message whilst in the foreground!');
       debugPrint('Message data: ${message.data}');
@@ -41,7 +33,6 @@ class NotificationService {
       }
     });
 
-    // 6. Handle Interacted Messages (Tap on notification)
     _setupInteractedMessage();
   }
 
@@ -146,8 +137,6 @@ class NotificationService {
   }
 
   Future<void> _setupInteractedMessage() async {
-    // Get any messages which caused the application to open from
-    // a terminated state.
     RemoteMessage? initialMessage = await _firebaseMessaging
         .getInitialMessage();
 
@@ -155,14 +144,10 @@ class NotificationService {
       _handleMessage(initialMessage);
     }
 
-    // Also handle any interaction when the app is in the background via a
-    // Stream listener
     FirebaseMessaging.onMessageOpenedApp.listen(_handleMessage);
   }
 
   void _handleMessage(RemoteMessage message) {
     debugPrint('User tapped on notification: ${message.data}');
-    // Create navigation login here
-    // Example: Navigator.pushNamed(context, '/message', arguments: message);
   }
 }

@@ -43,11 +43,9 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
         emit(AdsState.ready(optimistic));
 
         try {
-          //  Отправляем запрос на сервер
           await toggleFavorite(adId, newIsFavorite!);
         } catch (_) {
           emit(AdsState.ready(currentAds));
-          // Тут можно добавить показ SnackBar об ошибке
         }
       },
     );
