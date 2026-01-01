@@ -9,10 +9,8 @@ import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/pa
 import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/password_reset_error.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/forgotpassword/password_reset_successful.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/login/entry_page.dart';
-
 import 'package:talas_jarnama/features/auth/presentation/pages/register/registration_page.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/register/register_send_code.dart';
-
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
 import 'package:talas_jarnama/features/detail/presentation/pages/detail_page.dart';
 import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';

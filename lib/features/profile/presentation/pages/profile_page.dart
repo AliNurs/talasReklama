@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_state.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
@@ -28,6 +33,13 @@ class ProfilePageState extends State<ProfilePage> {
         backgroundColor: Colors.white,
         leading: IconButton(
           onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/home');
+            }
+          },
+          icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
             MainNavBar.of(context)?.onItemTapped(0);
           },
           icon: Icon(Icons.arrow_back_ios, size: 32),
@@ -38,42 +50,56 @@ class ProfilePageState extends State<ProfilePage> {
             fontSize: 16,
             color: AppColors.black,
             fontFamily: 'Montserrat',
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.only(
-            left: 24,
-            top: 20,
-            right: 24,
-            bottom: 70,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 25),
           child: Column(
             children: [
-              ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: AppColors.white,
-                  child: Image.asset(
-                    'assets/icons/person.png',
-                    width: 60,
-                    height: 60,
-                  ),
-                ),
-                title: Text(
-                  "Аман Аманов",
-                  style: TextStyle(
-                    color: AppColors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                subtitle: Text(
-                  "+996 700 123 456",
-                  style: TextStyle(color: AppColors.black, fontSize: 11),
-                ),
+              BlocBuilder<ProfileCubit, ProfileState>(
+                builder: (context, state) {
+                  if (state.status == ProfileStatus.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (state.status == ProfileStatus.error) {
+                    return Center(child: Text(state.error ?? 'Error'));
+                  }
+
+                  if (state.status == ProfileStatus.success) {
+                    final profile = state.profile!;
+
+                    return ListTile(
+                      leading: CircleAvatar(
+                        radius: 60,
+                        backgroundColor: AppColors.white,
+
+                        child: Image.asset('assets/icons/person.png'),
+                      ),
+
+                      title: Text(
+                        profile.username,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        profile.phone,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    );
+                  }
+                  return const SizedBox();
+                },
               ),
+
               SizedBox(height: 24),
               ButtonWidget(
                 onPressed: () {
@@ -101,7 +127,8 @@ class ProfilePageState extends State<ProfilePage> {
                   };
                 },
 
-                iconPath: 'assets/icons/notification.png',
+                iconPath: 'assets/icons/notification.svg',
+
                 text: "Уведомления",
                 textColor: AppColors.black,
                 iconColor: AppColors.black,
@@ -173,7 +200,7 @@ class ProfilePageState extends State<ProfilePage> {
               elevation: 0,
             ),
             onPressed: () {
-              Navigator.pop(context);
+              context.canPop();
             },
             child: const Text(
               "Отмена",

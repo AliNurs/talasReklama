@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:talas_jarnama/injection_container.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 
 class DeviceService {
   final Dio dio;

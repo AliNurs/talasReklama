@@ -18,7 +18,6 @@ import 'package:talas_jarnama/features/auth/domain/repositories/auth_repository.
 import 'package:talas_jarnama/features/auth/domain/repositories/device/device_repository.dart';
 import 'package:talas_jarnama/features/auth/domain/usecases/device/register_device_usecase.dart';
 import 'package:talas_jarnama/features/auth/domain/usecases/device/unregister_device_usecase.dart';
-
 import 'package:talas_jarnama/features/auth/domain/usecases/login/login_usecase.dart';
 import 'package:talas_jarnama/features/auth/domain/usecases/login/reset_password_usecase.dart';
 import 'package:talas_jarnama/features/auth/domain/usecases/register/register_usecase.dart';
@@ -36,6 +35,11 @@ import 'package:talas_jarnama/features/onboarding/domain/repositories/onboarding
 import 'package:talas_jarnama/features/onboarding/domain/usecases/get_onboarding_status.dart';
 import 'package:talas_jarnama/features/onboarding/domain/usecases/set_onboarding_complete.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
+import 'package:talas_jarnama/features/profile/data/datasource/profile_remote_datasource.dart';
+import 'package:talas_jarnama/features/profile/data/repository_impl/profile_repositpry_impl.dart';
+import 'package:talas_jarnama/features/profile/domain/repository/profile_repository.dart';
+import 'package:talas_jarnama/features/profile/domain/usecases/get_profile_usecase.dart';
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -155,6 +159,19 @@ Future<void> init() async {
       pushService: sl(),
     ),
   );
+
+  // =========Profile===============
+  sl.registerLazySingleton<ProfileRemoteDatasource>(
+    () => ProfileRemoteDatasourceImpl(),
+  );
+
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl<ProfileRemoteDatasource>()),
+  );
+
+  sl.registerLazySingleton(() => GetProfileUseCase(sl<ProfileRepository>()));
+
+  sl.registerFactory(() => ProfileCubit(sl<GetProfileUseCase>()));
   // ================= Push & Notification Services  =================
 
   sl.registerLazySingleton<PushService>(() => PushService.instance);
