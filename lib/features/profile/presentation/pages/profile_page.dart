@@ -67,7 +67,7 @@ class ProfilePageState extends State<ProfilePage> {
                         radius: 60,
                         backgroundColor: AppColors.white,
 
-                        child: SvgPicture.asset('assets/icons/person.svg'),
+                        child: Image.asset('assets/icons/person.png'),
                       ),
 
                       title: Text(
@@ -98,7 +98,7 @@ class ProfilePageState extends State<ProfilePage> {
                     MaterialPageRoute(builder: (context) => EditProfilePage()),
                   );
                 },
-                iconPath: 'assets/icons/pencil.svg',
+                iconPath: 'assets/icons/pencil.png',
                 text: "Редактировать профиль",
                 textColor: AppColors.black,
                 iconColor: AppColors.black,

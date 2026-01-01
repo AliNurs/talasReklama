@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class ButtonWidget extends StatelessWidget {
   final String iconPath;

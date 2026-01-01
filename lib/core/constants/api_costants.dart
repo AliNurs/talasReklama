@@ -4,4 +4,5 @@ class ApiConstant {
   static get register => '/auth/register/';
   static get logout => '/auth/logout/';
   static get profile => '/auth/me/';
+  static get updateProfile => '/auth/me/update/';
 }
