@@ -45,7 +45,7 @@ class SearchPage extends StatelessWidget {
                               insetPadding: const EdgeInsets.all(20),
                               child: BlocProvider.value(
                                 value: appBarContext.read<SearchCubit>(),
-                                child: FilterDiolog(),
+                                child: SearchCategoryDialog(),
                               ),
                             );
                           },

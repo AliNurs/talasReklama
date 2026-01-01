@@ -5,6 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_state.dart';
+import 'package:go_router/go_router.dart';
+import 'package:talas_jarnama/core/theme/app_colors.dart';
+import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
+import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
 import 'package:talas_jarnama/features/profile/widgets/announcement_widget.dart';
@@ -23,7 +28,9 @@ class ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         leading: IconButton(
           onPressed: () {
             if (context.canPop()) {
@@ -33,6 +40,9 @@ class ProfilePageState extends State<ProfilePage> {
             }
           },
           icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
+            MainNavBar.of(context)?.onItemTapped(0);
+          },
+          icon: Icon(Icons.arrow_back_ios, size: 32),
         ),
         title: Text(
           "Мой Профиль",
@@ -166,11 +176,14 @@ class ProfilePageState extends State<ProfilePage> {
               ),
             ),
             onPressed: () {
-              if (context.canPop()) {
-                context.pop();
-              } else {
-                context.go('/main_nav_bar');
-              }
+              context.pop();
+
+              context.read<AuthCubit>().logout();
+
+              MainNavBar.of(context)?.onItemTapped(0);
+
+              // 4. Багыттоо
+              context.go('/main_nav_bar');
             },
             child: const Text(
               "Выйти",

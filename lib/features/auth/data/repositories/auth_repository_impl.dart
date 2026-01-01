@@ -1,4 +1,4 @@
-import 'package:talas_jarnama/features/auth/data/datasource/login/login_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/datasource/login/login_remote_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/login/reset_password_remote_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_remote_datasource.dart';
@@ -29,7 +29,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required this.verifyCodeRemote,
     required this.authRemote,
     required this.local,
-    required this.remote, required this.resetPasswordRemote,
+    required this.remote,
+    required this.resetPasswordRemote,
   });
 
   @override
@@ -60,8 +61,6 @@ class AuthRepositoryImpl implements AuthRepository {
     await local.clear();
   }
 
-  
-
   @override
   Future<void> resetPassword(ResetPasswordEntity entity) async {
     final model = ResetPasswordModel(
@@ -71,19 +70,15 @@ class AuthRepositoryImpl implements AuthRepository {
 
     await resetPasswordRemote.resetPassword(model);
   }
- @override
-Future<LoginResponseEntity> login(LoginEntity entity) async {
-  final model = LoginModel(
-    phone: entity.phone,
-    password: entity.password,
-  );
 
-  final response = await remote.login(model);
+  @override
+  Future<LoginResponseEntity> login(LoginEntity entity) async {
+    final model = LoginModel(phone: entity.phone, password: entity.password);
 
-  await local.saveToken(response.access);
+    final response = await remote.login(model);
 
-  return response;
-}
+    await local.saveToken(response.access);
 
-
+    return response;
+  }
 }

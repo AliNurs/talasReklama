@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:talas_jarnama/core/error/exceptions.dart';
 import 'package:talas_jarnama/core/error/failures.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/device/device_remote_datasource.dart';
+import 'package:talas_jarnama/features/auth/data/models/device/device_model.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/device/device_entity.dart';
 import 'package:talas_jarnama/features/auth/domain/repositories/device/device_repository.dart';
 
@@ -11,9 +12,10 @@ class DeviceRepositoryImpl implements DeviceRepository {
   DeviceRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<Either<Failure, Unit>> registerDevice(DeviceEntity device) async {
+  Future<Either<Failure, Unit>> registerDevice(DeviceEntity entity) async {
     try {
-      await remoteDataSource.registerDevice(device);
+      final model = DeviceModel.fromEntity(entity);
+      await remoteDataSource.registerDevice(model);
       return const Right(unit);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));

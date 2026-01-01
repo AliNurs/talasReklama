@@ -70,6 +70,23 @@ class EditProfilePageState extends State<EditProfilePage> {
               fontFamily: 'Montserrat',
               fontWeight: FontWeight.bold,
             ),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back_ios, size: 30, color: AppColors.black),
+        ),
+        title: Text(
+          "Редактирование профиля",
+          style: TextStyle(
+            fontSize: 16,
+            color: AppColors.black,
+            fontFamily: 'Montserrat',
+            fontWeight: FontWeight.bold,
           ),
         ),
         body: Padding(

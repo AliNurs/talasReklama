@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/core/core.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/basket/domain/entities/basket_entity.dart';
@@ -60,28 +60,41 @@ class BasketItemCard extends StatelessWidget {
             ],
           ],
         ),
+        Text(
+          item.title,
+          style: AppTextStyles.h3,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         const SizedBox(height: 4),
         Text(
           item.title,
-          style: AppTextStyles.body,
+          style: AppTextStyles.registrationInput,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: CustomElevatedButton(
-            text: 'В корзине',
-
-            iconPath: 'assets/icons/basket.svg',
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Добавлено в корзину!')),
-              );
-            },
-          ),
+        Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundImage: NetworkImage('https://i.pravatar.cc/150'),
+            ),
+            const SizedBox(width: 20),
+            SvgPicture.asset('assets/icons/call.svg', width: 24, height: 24),
+            const SizedBox(width: 20),
+            SvgPicture.asset(
+              'assets/icons/whatsappgreen.svg',
+              width: 24,
+              height: 24,
+            ),
+            const SizedBox(width: 20),
+            SvgPicture.asset(
+              'assets/icons/telegramblue.svg',
+              width: 24,
+              height: 24,
+            ),
+          ],
         ),
       ],
     );

@@ -39,6 +39,7 @@ class AuthCubit extends Cubit<AuthState> {
       final token = await sl<AuthLocalDataSource>().getToken();
       if (token != null && token.isNotEmpty) {
         emit(AuthLoggedIn());
+        await deviceCubit.initDeviceRegistration();
       } else {
         emit(AuthGuest());
       }
@@ -183,6 +184,8 @@ class AuthCubit extends Cubit<AuthState> {
       await sl<AuthLocalDataSource>().saveToken(result.access);
 
       emit(AuthLoggedIn());
+
+      await deviceCubit.initDeviceRegistration();
     } on DioException catch (e) {
       String errorMessage;
 
@@ -198,7 +201,6 @@ class AuthCubit extends Cubit<AuthState> {
     } catch (e) {
       emit(AuthError('Күтүлбөгөн ката: ${e.toString()}'));
     }
-    deviceCubit.initDeviceRegistration();
   }
 
   void loginSuccess() {
@@ -206,6 +208,8 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> logout() async {
+    await deviceCubit.disableNotifications();
+
     await sl<AuthLocalDataSource>().clear();
     emit(AuthGuest());
   }
