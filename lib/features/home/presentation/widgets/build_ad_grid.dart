@@ -1,31 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:talas_jarnama/features/home/data/models/ad_model.dart';
+
 import 'ad_card.dart';
 
 class BuildAdGrid extends StatelessWidget {
-  final List<AdModel> ads;
-  final int crossAxisCount;
+  const BuildAdGrid({super.key, required this.ads});
 
-  const BuildAdGrid({
-    super.key,
-    required this.ads,
-    required this.crossAxisCount,
-  });
+  final List<String> ads;
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      padding: const EdgeInsets.all(8),
-      itemCount: ads.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
+      //physics: Маалымат аз болсо да, экранды ылдый тартып жаңыртканга мүмкүнчүлүк берет
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(10),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 15,
         crossAxisSpacing: 10,
-        mainAxisSpacing: 10,
-        childAspectRatio: 0.52,
+        childAspectRatio: 0.50,
       ),
-      itemBuilder: (context, index) {
-        return AdCard(ad: ads[index]);
-      },
+      itemCount: ads.length,
+      itemBuilder: (context, index) => const AdCard(),
     );
   }
 }

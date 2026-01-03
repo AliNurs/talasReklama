@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/profile/data/model/update_profile_request.dart';
-import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/update_profile_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/update_profile_state.dart';
 
@@ -70,23 +69,6 @@ class EditProfilePageState extends State<EditProfilePage> {
               fontFamily: 'Montserrat',
               fontWeight: FontWeight.bold,
             ),
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios, size: 30, color: AppColors.black),
-        ),
-        title: Text(
-          "Редактирование профиля",
-          style: TextStyle(
-            fontSize: 16,
-            color: AppColors.black,
-            fontFamily: 'Montserrat',
-            fontWeight: FontWeight.bold,
           ),
         ),
         body: Padding(

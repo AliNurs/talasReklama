@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_state.dart';
-import 'package:go_router/go_router.dart';
-import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/notification_page.dart';
@@ -38,11 +34,10 @@ class ProfilePageState extends State<ProfilePage> {
             } else {
               context.go('/home');
             }
-          },
-          icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
+
             MainNavBar.of(context)?.onItemTapped(0);
           },
-          icon: Icon(Icons.arrow_back_ios, size: 32),
+          icon: Icon(Icons.arrow_back_ios, size: 32, color: AppColors.black),
         ),
         title: Text(
           "Мой Профиль",
@@ -116,15 +111,10 @@ class ProfilePageState extends State<ProfilePage> {
               SizedBox(height: 8),
               ButtonWidget(
                 onPressed: () {
-                  onPressed:
-                  () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => NotificationPage(),
-                      ),
-                    );
-                  };
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => NotificationPage()),
+                  );
                 },
 
                 iconPath: 'assets/icons/notification.svg',
