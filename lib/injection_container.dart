@@ -183,7 +183,7 @@ Future<void> init() async {
 
   // ================= Home Feature =================
 
-  sl.registerFactory(() => HomeCubit(sl<HomeRepository>()));
+  //sl.registerFactory(() => HomeCubit(sl<HomeRepository>()));
 
   sl.registerLazySingleton<HomeRepository>(
     () => HomeRepositoryImpl(

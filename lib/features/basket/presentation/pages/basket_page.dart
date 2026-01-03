@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/basket/presentation/cubit/basket_cubit.dart';
 import 'package:talas_jarnama/features/basket/presentation/cubit/basket_state.dart';
