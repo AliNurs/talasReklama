@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
+
 import '../../domain/entities/create_ad_entity.dart';
 
 abstract class CreateAdState extends Equatable {

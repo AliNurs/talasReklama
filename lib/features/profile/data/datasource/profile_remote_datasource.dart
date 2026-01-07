@@ -12,7 +12,7 @@ abstract class ProfileRemoteDatasource {
 class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   final Dio dio;
 
-  ProfileRemoteDatasourceImpl({Dio? dio}) : dio = dio ?? DioClient.dio;
+  ProfileRemoteDatasourceImpl({Dio? dio}) : dio = dio ?? DioClient.create();
 
   @override
   Future<ProfileModel> getProfile() async {

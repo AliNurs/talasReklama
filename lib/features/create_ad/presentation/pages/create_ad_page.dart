@@ -5,7 +5,6 @@ import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
-
 import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_cubit.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_state.dart';
@@ -180,7 +179,6 @@ class CreateAdPage extends StatelessWidget {
                         children: [
                           Text(
                             ad.category?.name ?? 'Выбрать',
-
                             style: ad.category != null
                                 ? AppTextStyles.body
                                 : AppTextStyles.registrationInput,

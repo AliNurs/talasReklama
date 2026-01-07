@@ -27,16 +27,17 @@ dependencies:
   get_it: ^7.6.7
   shared_preferences: ^2.5.4
   image_picker: ^1.2.1
+  freezed_annotation: ^3.1.0
 
   pin_code_fields: ^8.0.1
   dio: ^5.9.0
-
   dotted_border: ^3.1.0
-
   firebase_messaging: ^16.1.0
   dartz: ^0.10.1
   flutter_local_notifications: ^19.5.0
   url_launcher: ^6.3.2
+  flutter_bounceable: ^1.2.0
+  flutter_launcher_icons: ^0.14.4
 
 
 
@@ -45,16 +46,25 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  
+  build_runner: ^2.10.4
+  freezed: ^3.2.3
   flutter_lints: ^5.0.0
+
+
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  min_sdk_android: 24
+  image_path: assets/images/logo.png
+  remove_alpha_ios: true
 
 
 flutter:
 
-  
   uses-material-design: true
+  generate: true
 
- 
   assets:
     - assets/icons/
     - assets/images/

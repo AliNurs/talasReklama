@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
-
-import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
-
 import 'package:talas_jarnama/features/basket/presentation/cubit/basket_cubit.dart';
 import 'package:talas_jarnama/features/home/presentation/cubit/home_cubit.dart';
-
+import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:talas_jarnama/injection_container.dart' as di;
 import 'package:talas_jarnama/routes/go_router.dart';
 

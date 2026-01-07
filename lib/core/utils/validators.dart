@@ -22,17 +22,17 @@ class Validators {
       return 'Паролду киргизиңиз';
     }
 
-    if (value.length < 8) {
+    if (value.length < 7) {
       return 'Пароль кеминде 8 символдон турушу керек';
     }
 
-    if (!value.contains(RegExp(r'[0-9]'))) {
-      return 'Паролдо кеминде бир цифра болушу керек';
-    }
+    // if (!value.contains(RegExp(r'[0-9]'))) {
+    //   return 'Паролдо кеминде бир цифра болушу керек';
+    // }
 
-    if (!value.contains(RegExp(r'[A-Z]'))) {
-      return 'Паролдо кеминде бир баш тамга болушу керек';
-    }
+    // if (!value.contains(RegExp(r'[A-Z]'))) {
+    //   return 'Паролдо кеминде бир баш тамга болушу керек';
+    // }
 
     return null;
   }

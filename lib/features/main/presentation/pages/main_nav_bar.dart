@@ -10,12 +10,11 @@ import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/auth_wrapper_page.dart';
 import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
-import 'package:talas_jarnama/features/detail/presentation/pages/detail_page.dart';
-import 'package:talas_jarnama/features/home/presentation/pages/home_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
-import 'package:talas_jarnama/features/search/presentation/pages/search_page.dart';
+
+import '../../../home/presentation/screens/home_screen.dart';
 
 class MainNavBar extends StatefulWidget {
   const MainNavBar({super.key});
@@ -80,10 +79,8 @@ class _MainNavBarState extends State<MainNavBar> {
         }
         if (state is AuthGuest) {
           setState(() {
-            _currentIndex = 0; 
-            _pageController.jumpToPage(
-              0,
-            ); 
+            _currentIndex = 0;
+            _pageController.jumpToPage(0);
           });
         }
       },
@@ -95,13 +92,14 @@ class _MainNavBarState extends State<MainNavBar> {
           controller: _pageController,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            HomePage(),
+            // HomePage(),
+            AdsPage(),
             BasketPage(),
             CreateAdPage(),
             ChatPage(),
             ProfilePage(),
-            SearchPage(),
-            DetailPage(),
+            // SearchPage(),
+            // DetailPage(),
           ],
         ),
 
