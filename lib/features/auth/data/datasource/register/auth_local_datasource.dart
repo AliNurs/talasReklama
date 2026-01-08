@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:developer';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/register/register_entity.dart';
 
@@ -66,6 +68,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
   Future<void> saveToken(String token) async {
     final prefs = await SharedPreferences.getInstance();
+    log("Saving token: $token");
     await prefs.setString(_tokenKey, token);
   }
 

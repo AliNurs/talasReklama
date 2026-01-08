@@ -1,26 +1,28 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
-import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
 
+import '../../../search/domain/entities/filter_entity.dart';
+import '../../domain/usecases/create_ad_usecase.dart';
 import 'create_ad_state.dart';
 
 class CreateAdCubit extends Cubit<CreateAdState> {
+  final CreateAdUseCase createAdUseCase;
   final ImagePicker _picker = ImagePicker();
 
   final List<CategoryEntity> _allCategories = [
-    CategoryEntity(id: 'Транспорт', name: 'Транспорт'),
-    CategoryEntity(id: 'Недвижимость', name: 'Недвижимость'),
-    CategoryEntity(id: 'Мебель', name: 'Мебель'),
-
-    CategoryEntity(id: 'Электроника', name: 'Электроника'),
-    CategoryEntity(id: 'Одежда и обувь', name: 'Одежда и обувь'),
-    CategoryEntity(id: 'Услуги', name: 'Услуги'),
+    CategoryEntity(id: 1, name: 'Транспорт'),
+    CategoryEntity(id: 2, name: 'Недвижимость'),
+    CategoryEntity(id: 3, name: 'Мебель'),
+    CategoryEntity(id: 4, name: 'Электроника'),
+    CategoryEntity(id: 5, name: 'Одежда и обувь'),
+    CategoryEntity(id: 6, name: 'Услуги'),
   ];
 
   CreateAdEntity? _lastAdBeforeFilter;
 
-  CreateAdCubit() : super(CreateAdInitial(CreateAdEntity()));
+  CreateAdCubit({required this.createAdUseCase})
+    : super(const CreateAdInitial(CreateAdEntity()));
 
   void updateTitle(String title) {
     if (state is CreateAdInitial) {
@@ -61,7 +63,7 @@ class CreateAdCubit extends Cubit<CreateAdState> {
     );
   }
 
-  void selectCategory(String id) {
+  void selectCategory(int id) {
     if (state is CreateAdCategorySelectorOpen) {
       final current = state as CreateAdCategorySelectorOpen;
 
@@ -84,10 +86,10 @@ class CreateAdCubit extends Cubit<CreateAdState> {
       final current = state as CreateAdCategorySelectorOpen;
       final selected = current.categories.firstWhere(
         (c) => c.isSelected,
-        orElse: () => CategoryEntity(id: '', name: ''),
+        orElse: () => CategoryEntity(id: 0, name: ''),
       );
 
-      final prevAd = _lastAdBeforeFilter ?? CreateAdEntity();
+      final prevAd = _lastAdBeforeFilter ?? const CreateAdEntity();
 
       emit(
         CreateAdInitial(
@@ -177,10 +179,15 @@ class CreateAdCubit extends Cubit<CreateAdState> {
       return;
     }
 
-    emit(CreateAdLoading());
+    emit(const CreateAdLoading());
 
-    await Future.delayed(const Duration(seconds: 2));
-
-    emit(CreateAdSuccess());
+    try {
+      await createAdUseCase(ad);
+      emit(const CreateAdSuccess());
+    } catch (e) {
+      emit(CreateAdError(e.toString()));
+      // Restore state or stay in error to show dialog?
+      // For now, allow retry by emitting Initial? No, Error state usually handled by listener.
+    }
   }
 }

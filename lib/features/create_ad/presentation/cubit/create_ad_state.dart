@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
 
+import '../../../search/domain/entities/filter_entity.dart';
 import '../../domain/entities/create_ad_entity.dart';
 
 abstract class CreateAdState extends Equatable {
@@ -41,4 +41,13 @@ class CreateAdSuccess extends CreateAdState {
 
   @override
   List<Object?> get props => [];
+}
+
+class CreateAdError extends CreateAdState {
+  final String message;
+
+  const CreateAdError(this.message);
+
+  @override
+  List<Object?> get props => [message];
 }

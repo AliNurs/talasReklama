@@ -1,6 +1,6 @@
 class CategoryEntity {
-  final String id;
-  final String name; 
+  final int id;
+  final String name;
   final bool isSelected;
 
   CategoryEntity({

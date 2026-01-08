@@ -15,7 +15,7 @@ class AdsRemoteDataSourceImpl implements AdsRemoteDataSource {
     final response = await dio.get('api/ads/');
 
     final List<dynamic> list = response.data as List<dynamic>;
-    log("List from server: $list");
+    // log("List from server: $list");
 
     final List<AdDto> data = list
         .map((e) => AdDto.fromJson(e as Map<String, dynamic>))

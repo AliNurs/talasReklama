@@ -1,37 +1,54 @@
-import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
+import 'package:equatable/equatable.dart';
 
-class CreateAdEntity {
+import '../../../search/domain/entities/filter_entity.dart';
+
+class CreateAdEntity extends Equatable {
   final String title;
   final String description;
   final String price;
-  final bool isNegotiable;
   final CategoryEntity? category;
+  final String location;
   final List<String> imagePaths;
+  final bool isNegotiable;
 
-  CreateAdEntity({
+  const CreateAdEntity({
     this.title = '',
     this.description = '',
     this.price = '',
-    this.isNegotiable = false,
     this.category,
+    this.location = '',
     this.imagePaths = const [],
+    this.isNegotiable = false,
   });
 
   CreateAdEntity copyWith({
     String? title,
     String? description,
     String? price,
-    bool? isNegotiable,
     CategoryEntity? category,
+    String? location,
     List<String>? imagePaths,
+    bool? isNegotiable,
   }) {
     return CreateAdEntity(
       title: title ?? this.title,
       description: description ?? this.description,
       price: price ?? this.price,
-      isNegotiable: isNegotiable ?? this.isNegotiable,
       category: category ?? this.category,
+      location: location ?? this.location,
       imagePaths: imagePaths ?? this.imagePaths,
+      isNegotiable: isNegotiable ?? this.isNegotiable,
     );
   }
+
+  @override
+  List<Object?> get props => [
+    title,
+    description,
+    price,
+    category,
+    location,
+    imagePaths,
+    isNegotiable,
+  ];
 }

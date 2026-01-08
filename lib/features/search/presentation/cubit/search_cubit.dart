@@ -11,12 +11,12 @@ class SearchCubit extends Cubit<SearchState> {
   ];
 
   final List<CategoryEntity> _allCategories = [
-    CategoryEntity(id: 'Транспорт', name: 'Транспорт'),
-    CategoryEntity(id: 'Недвижимость', name: 'Недвижимость'),
-    CategoryEntity(id: 'Мебель', name: 'Мебель'),
-    CategoryEntity(id: 'Электроника', name: 'Электроника'),
-    CategoryEntity(id: 'Одежда и обувь', name: 'Одежда и обувь'),
-    CategoryEntity(id: 'Услуги', name: 'Услуги'),
+    CategoryEntity(id: 1, name: 'Транспорт'),
+    CategoryEntity(id: 2, name: 'Недвижимость'),
+    CategoryEntity(id: 3, name: 'Мебель'),
+    CategoryEntity(id: 4, name: 'Электроника'),
+    CategoryEntity(id: 5, name: 'Одежда и обувь'),
+    CategoryEntity(id: 6, name: 'Услуги'),
   ];
 
   List<CategoryEntity> _appliedFilters = [];

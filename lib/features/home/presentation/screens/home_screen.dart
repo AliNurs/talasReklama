@@ -6,12 +6,6 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../app/scope/app_scope.dart';
-import '../../data/datasource/ads_local_datasource.dart';
-import '../../data/datasource/ads_remote_datasource_impl.dart';
-import '../../data/repositories/ads_repo_impl.dart';
-import '../../domain/usecases/get_ads.dart';
-import '../../domain/usecases/toggle_favorite.dart';
 import '../bloc/ads_event.dart';
 import '../bloc/ads_state.dart';
 import '../bloc/home_bloc.dart';
@@ -22,38 +16,37 @@ class AdsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appScope = AppScope.of(context);
-
-    return BlocProvider(
-      create: (_) {
-        final remote = AdsRemoteDataSourceImpl(dio: appScope.dio);
-
-        final local = AdsLocalDataSourceImpl();
-
-        final repo = AdsRepositoryImpl(remote: remote, local: local);
-
-        return AdsBloc(
-          getAds: GetAds(repo),
-          toggleFavorite: ToggleFavorite(repo),
-        )..add(const AdsEvent.started());
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'Талас реклама',
-            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 24),
-          ),
-          actionsPadding: EdgeInsets.fromLTRB(0, 0, 8, 0),
-          actions: [
-            IconButton(
-              onPressed: () {
-                context.push('/search');
-              },
-              icon: SvgPicture.asset('assets/icons/Group.svg', width: 24),
-            ),
-          ],
+    // Note: AdsBloc must be provided by the parent (MainNavBar)
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Талас реклама',
+          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 24),
         ),
-        body: BlocBuilder<AdsBloc, AdsState>(
+        actionsPadding: const EdgeInsets.fromLTRB(0, 0, 8, 0),
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.push('/search');
+            },
+            icon: SvgPicture.asset('assets/icons/Group.svg', width: 24),
+          ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          final bloc = context.read<AdsBloc>();
+          bloc.add(const AdsEvent.started());
+          // Wait for state to be ready or error
+          await bloc.stream.firstWhere(
+            (state) => state.maybeWhen(
+              ready: (_) => true,
+              error: (_) => true,
+              orElse: () => false,
+            ),
+          );
+        },
+        child: BlocBuilder<AdsBloc, AdsState>(
           builder: (context, state) {
             return state.when(
               loading: () => const Center(child: CircularProgressIndicator()),
@@ -75,6 +68,7 @@ class AdsPage extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: GridView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.only(top: 12, bottom: 24),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: crossAxisCount,
@@ -95,7 +89,6 @@ class AdsPage extends StatelessWidget {
                                     AdsEvent.favoriteToggled(ad.id),
                                   );
                                 },
-
                                 child: SvgPicture.asset(
                                   ad.isFavorite ?? false
                                       ? 'assets/icons/fav.svg'

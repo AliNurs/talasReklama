@@ -3,6 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:talas_jarnama/core/constants/api_constants.dart';
+import 'package:talas_jarnama/core/services/image_compres_service.dart';
 import 'package:talas_jarnama/core/services/push/notification_service.dart';
 import 'package:talas_jarnama/core/services/push/push_service.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/device/device_remote_datasource.dart';
@@ -27,7 +28,6 @@ import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
 import 'package:talas_jarnama/features/home/data/repositories/home_repository.dart';
 import 'package:talas_jarnama/features/home/data/repositories/home_repository_impl.dart';
-import 'package:talas_jarnama/features/home/presentation/cubit/home_cubit.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource_impl.dart';
 import 'package:talas_jarnama/features/onboarding/data/repositories/onboarding_repository_impl.dart';
@@ -180,6 +180,8 @@ Future<void> init() async {
   );
 
   sl.registerLazySingleton<FirebaseMessaging>(() => FirebaseMessaging.instance);
+
+  sl.registerLazySingleton<ImageCompressService>(() => ImageCompressService());
 
   // ================= Home Feature =================
 

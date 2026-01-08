@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:talas_jarnama/core/services/push/notification_service.dart';
+import 'package:talas_jarnama/core/services/push/push_service.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
 import 'package:talas_jarnama/features/basket/presentation/cubit/basket_cubit.dart';
@@ -8,8 +10,26 @@ import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.d
 import 'package:talas_jarnama/injection_container.dart' as di;
 import 'package:talas_jarnama/routes/go_router.dart';
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    _initServices();
+  }
+
+  Future<void> _initServices() async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await di.sl<PushService>().init();
+      await di.sl<NotificationService>().init();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
