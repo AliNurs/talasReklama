@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 
 class PriceAndHeart extends StatelessWidget {
-  const PriceAndHeart({super.key});
+  final String price;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteTap;
+
+  const PriceAndHeart({
+    super.key,
+    required this.price,
+    this.isFavorite = false,
+    this.onFavoriteTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -9,8 +18,8 @@ class PriceAndHeart extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          "510 с",
-          style: TextStyle(
+          "$price с",
+          style: const TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 24,
             color: Colors.black,
@@ -20,12 +29,12 @@ class PriceAndHeart extends StatelessWidget {
         IconButton(
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(),
-          icon: const Icon(
-            Icons.favorite_border_outlined,
-            color: Color(0xFF1A1A1A),
+          icon: Icon(
+            isFavorite ? Icons.favorite : Icons.favorite_border_outlined,
+            color: isFavorite ? Colors.red : const Color(0xFF1A1A1A),
             size: 32,
           ),
-          onPressed: () {},
+          onPressed: onFavoriteTap,
         ),
       ],
     );

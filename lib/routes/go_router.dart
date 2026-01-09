@@ -12,6 +12,7 @@ import 'package:talas_jarnama/features/auth/presentation/pages/login/entry_page.
 import 'package:talas_jarnama/features/auth/presentation/pages/register/register_send_code.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/register/registration_page.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
+import 'package:talas_jarnama/features/home/domain/entities/ad_entity.dart';
 import 'package:talas_jarnama/features/home/presentation/screens/home_screen.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/onboarding/presentation/%D1%81ubit/onboarding_cubit.dart';
@@ -103,7 +104,13 @@ final GoRouter goRouter = GoRouter(
       path: '/passwordreseterror',
       builder: (context, state) => const PasswordresetError(),
     ),
-    GoRoute(path: '/detail', builder: (context, state) => const DetailsPage()),
+    GoRoute(
+      path: '/detail',
+      builder: (context, state) {
+        final ad = state.extra as AdEntity;
+        return DetailsPage(adId: ad.id);
+      },
+    ),
 
     // GoRoute(path: '/home', builder: (context, state) => const HomePage()),
     GoRoute(path: '/home', builder: (context, state) => const AdsPage()),

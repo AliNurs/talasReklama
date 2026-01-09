@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:talas_jarnama/features/home/data/repositories/home_repository.dart';
+
 import '../models/ad_model.dart';
 
 class HomeRepositoryImpl implements HomeRepository {
@@ -13,7 +14,7 @@ class HomeRepositoryImpl implements HomeRepository {
       final cleanDio = Dio(
         BaseOptions(
           baseUrl: 'https://www.talasreklama.com/',
-          connectTimeout: const Duration(seconds: 10),
+          connectTimeout: const Duration(seconds: 20),
           receiveTimeout: const Duration(seconds: 10),
         ),
       );

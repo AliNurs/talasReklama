@@ -2,7 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class DescriptionWidget extends StatelessWidget {
-  const DescriptionWidget({super.key});
+  final String title;
+  final String categoryName;
+  final String description;
+  final String createdAt;
+  final String location;
+
+  const DescriptionWidget({
+    super.key,
+    required this.title,
+    required this.categoryName,
+    required this.description,
+    required this.createdAt,
+    required this.location,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -11,26 +24,26 @@ class DescriptionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Сдаётся офисное помещение в\n центре Таласа",
-          style: TextStyle(
+          title,
+          style: const TextStyle(
             fontFamily: 'Montserrat',
             fontWeight: FontWeight.w600,
             fontSize: 16,
             color: AppColors.black,
           ),
         ),
-        SizedBox(height: 16),
+        const SizedBox(height: 16),
         Text(
-          "Категория: Офис, аренда квартир",
-          style: TextStyle(
+          "Категория: $categoryName",
+          style: const TextStyle(
             fontFamily: 'Inter',
             fontWeight: FontWeight.w400,
             fontSize: 12,
             color: AppColors.black,
           ),
         ),
-        SizedBox(height: 16),
-        Text(
+        const SizedBox(height: 16),
+        const Text(
           "Описание:",
           style: TextStyle(
             fontFamily: 'Inter',
@@ -39,20 +52,20 @@ class DescriptionWidget extends StatelessWidget {
             color: AppColors.black,
           ),
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Text(
-          "Просторный офис с ремонтом, подходит для бизнеса или стартапа.  Есть интернет, конд . Светлая и тёплая квартира, полностью меблирована.  Рядом школы, магазины и остановки.  Подходит для семьи или студентов.",
-          style: TextStyle(
+          description,
+          style: const TextStyle(
             fontFamily: 'Inter',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.black,
           ),
         ),
-        SizedBox(height: 19),
+        const SizedBox(height: 19),
         Row(
           children: [
-            Text(
+            const Text(
               "Создано:",
               style: TextStyle(
                 fontFamily: 'Inter',
@@ -61,10 +74,11 @@ class DescriptionWidget extends StatelessWidget {
                 color: AppColors.black,
               ),
             ),
-            SizedBox(width: 16),
+            const SizedBox(width: 16),
             Text(
-              "05.11.25 5:30",
-              style: TextStyle(
+              // Assuming createdAt is formatted or raw string, user can handle formatting in mapper if needed
+              createdAt,
+              style: const TextStyle(
                 fontFamily: 'Inter',
                 fontWeight: FontWeight.w400,
                 fontSize: 14,
@@ -73,10 +87,10 @@ class DescriptionWidget extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Row(
           children: [
-            Text(
+            const Text(
               "Местоположение:",
               style: TextStyle(
                 fontFamily: 'Inter',
@@ -86,10 +100,10 @@ class DescriptionWidget extends StatelessWidget {
                 letterSpacing: 0,
               ),
             ),
-            SizedBox(width: 16),
+            const SizedBox(width: 16),
             Text(
-              "Город Бишкек",
-              style: TextStyle(
+              location,
+              style: const TextStyle(
                 fontFamily: 'Inter',
                 fontWeight: FontWeight.w400,
                 fontSize: 14,

@@ -16,7 +16,7 @@ class DioClient {
     final dio = Dio(
       BaseOptions(
         baseUrl: 'https://talasreklama.com/',
-        connectTimeout: const Duration(seconds: 20),
+        connectTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 20),
         headers: {'Accept': 'application/json'},
       ),

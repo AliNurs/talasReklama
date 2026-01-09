@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
 class UserWidget extends StatelessWidget {
-  const UserWidget({super.key});
+  final String? userName;
+  const UserWidget({super.key, required this.userName});
 
   @override
   Widget build(BuildContext context) {
@@ -13,9 +14,9 @@ class UserWidget extends StatelessWidget {
           backgroundImage: AssetImage('assets/icons/ava.png'),
         ),
         const SizedBox(width: 9),
-        const Text(
-          'Аман Аманов',
-          style: TextStyle(
+        Text(
+          userName ?? 'Пользователь',
+          style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w400,
             color: AppColors.black,
