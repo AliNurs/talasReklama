@@ -5,6 +5,8 @@ import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/profile/domain/entity/my_ad_entity.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/my_ads_cubit.dart';
 
+import '../../../core/widgets/build_images.dart';
+
 class AnnoucementWidget extends StatelessWidget {
   final MyAdEntity ad;
   const AnnoucementWidget({super.key, required this.ad});
@@ -18,26 +20,10 @@ class AnnoucementWidget extends StatelessWidget {
         if (ad.images.isNotEmpty)
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.network(
-              ad.images[0],
-              width: double.infinity,
-              height: 200,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Image.asset(
-                'assets/images/announcement.png',
-                width: double.infinity,
-                height: 200,
-                fit: BoxFit.cover,
-              ),
-            ),
+            child: buildImage(ad.images[0]),
           )
         else
-          Image.asset(
-            'assets/images/announcement.png',
-            width: double.infinity,
-            height: 200,
-            fit: BoxFit.cover,
-          ),
+          buildImage(null),
         const SizedBox(height: 8),
         Row(
           children: [

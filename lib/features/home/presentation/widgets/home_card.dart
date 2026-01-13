@@ -3,6 +3,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/widgets/build_images.dart';
 import '../../domain/entities/ad_entity.dart';
 import 'action_row.dart';
 
@@ -30,12 +31,8 @@ class AdCard extends StatelessWidget {
                     onTap: () {
                       context.push('/detail', extra: ad);
                     },
-                    child: Image.network(
-                      ad.images.isNotEmpty
-                          ? ad.images.first
-                          : 'https://i0.wp.com/picjumbo.com/wp-content/uploads/tiger-eyes-looking-from-the-bushes-free-image.jpeg?resize=350%2C200&ssl=1',
-                      fit: BoxFit.cover,
-                      width: double.infinity,
+                    child: buildImage(
+                      ad.images.isNotEmpty ? ad.images.first : null,
                     ),
                   ),
                 ),

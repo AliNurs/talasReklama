@@ -4,6 +4,8 @@ import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/features/basket/domain/entities/basket_entity.dart';
 
+import '../../../../core/widgets/build_images.dart';
+
 class BasketItemCard extends StatelessWidget {
   final BasketEntity item;
   final VoidCallback onRemove;
@@ -21,19 +23,7 @@ class BasketItemCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: AspectRatio(
                 aspectRatio: 1.0,
-                child: Image.network(
-                  item.imageUrl.isNotEmpty
-                      ? item.imageUrl
-                      : "https://media.istockphoto.com/id/2164022210/vector/three-no-comics-style-text-vintage-attention-message-retro-dangerous-poster.jpg?s=612x612&w=0&k=20&c=5FdZMwGrWBsAimwmkV8c5jp-wz0831yF1w7Fty93mk8=",
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, progress) => progress == null
-                      ? child
-                      : const Center(child: CircularProgressIndicator()),
-                  errorBuilder: (_, __, ___) => Container(
-                    color: AppColors.primary,
-                    child: const Icon(Icons.image_not_supported, size: 50),
-                  ),
-                ),
+                child: buildImage(item.imageUrl),
               ),
             ),
             Positioned(

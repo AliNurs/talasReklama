@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +16,8 @@ import 'package:talas_jarnama/features/profile/widgets/announcement_widget.dart'
 import 'package:talas_jarnama/features/profile/widgets/button_widget.dart';
 import 'package:talas_jarnama/features/profile/widgets/no_announcement_widget.dart';
 import 'package:talas_jarnama/injection_container.dart';
+
+import '../../../../core/widgets/build_images.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -120,15 +121,7 @@ class ProfilePageState extends State<ProfilePage> {
                             CircleAvatar(
                               radius: 30,
                               child: profile.avatar.isNotEmpty
-                                  ? CachedNetworkImage(
-                                      imageUrl: profile.avatar.isNotEmpty
-                                          ? profile.avatar
-                                          : 'https://i0.wp.com/picjumbo.com/wp-content/uploads/tiger-eyes-looking-from-the-bushes-free-image.jpeg?resize=350%2C200&ssl=1',
-                                      placeholder: (context, url) =>
-                                          const CircularProgressIndicator(),
-                                      errorWidget: (context, url, error) =>
-                                          const Icon(Icons.error),
-                                    )
+                                  ? buildImage(profile.avatar)
                                   : Image.asset('assets/icons/person.png'),
                             ),
                             Column(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 
+import '../../../../core/widgets/build_images.dart';
+
 class ImageCarousel extends StatefulWidget {
   final List<String> images;
   const ImageCarousel({super.key, required this.images});
@@ -52,12 +54,9 @@ class _ImageCarouselState extends State<ImageCarousel> {
                 setState(() => _currentIndex = index);
               },
               itemBuilder: (context, index) {
-                return Image.network(
-                  widget.images[index],
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Center(child: Icon(Icons.broken_image)),
-                );
+                return widget.images[index].isNotEmpty
+                    ? buildImage(widget.images[index])
+                    : buildImage(null);
               },
             ),
           ),

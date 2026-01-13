@@ -22,8 +22,8 @@ import 'package:talas_jarnama/features/search/presentation/pages/search_page.dar
 import 'package:talas_jarnama/injection_container.dart';
 import 'package:talas_jarnama/routes/go_router_refresh.dart';
 
+import '../features/basket/presentation/pages/basket_page.dart';
 import '../features/details/presentation/pages/details_page.dart';
-import '../features/favorites/presentation/pages/favorite_page.dart';
 
 final GoRouter goRouter = GoRouter(
   initialLocation: '/splash',
@@ -114,7 +114,8 @@ final GoRouter goRouter = GoRouter(
 
     GoRoute(path: '/home', builder: (context, state) => const AdsPage()),
     GoRoute(path: '/search', builder: (context, state) => const SearchPage()),
-    GoRoute(path: '/basket', builder: (context, state) => const FavoritePage()),
+    GoRoute(path: '/basket', builder: (context, state) => const BasketPage()),
+    // GoRoute(path: '/favorite', builder: (context, state) => const FavoritePage()),
     GoRoute(
       path: '/createadpage',
       builder: (context, state) => const CreateAdPage(),
