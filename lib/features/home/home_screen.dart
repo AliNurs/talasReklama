@@ -6,10 +6,10 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../bloc/ads_event.dart';
-import '../bloc/ads_state.dart';
-import '../bloc/home_bloc.dart';
-import 'home_card.dart';
+import 'presentation/bloc/ads_bloc.dart';
+import 'presentation/bloc/ads_event.dart';
+import 'presentation/bloc/ads_state.dart';
+import 'presentation/widgets/home_card.dart';
 
 class AdsPage extends StatelessWidget {
   const AdsPage({super.key});

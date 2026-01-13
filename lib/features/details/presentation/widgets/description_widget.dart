@@ -76,7 +76,6 @@ class DescriptionWidget extends StatelessWidget {
             ),
             const SizedBox(width: 16),
             Text(
-              // Assuming createdAt is formatted or raw string, user can handle formatting in mapper if needed
               createdAt,
               style: const TextStyle(
                 fontFamily: 'Inter',

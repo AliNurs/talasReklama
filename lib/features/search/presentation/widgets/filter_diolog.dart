@@ -43,7 +43,6 @@ class SearchCategoryDialog extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Заголовок
                   Row(
                     children: [
                       Text('Выбрать категорию', style: AppTextStyles.h3),
@@ -56,7 +55,6 @@ class SearchCategoryDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
 
-                  // Grid категорий
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),

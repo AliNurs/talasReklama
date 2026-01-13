@@ -23,7 +23,6 @@ class ProfileModel {
     };
   }
 
-  /// Create model from JSON map
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
     return ProfileModel(
       username: json['tg_username'] ?? '',

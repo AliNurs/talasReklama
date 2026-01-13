@@ -14,7 +14,6 @@ class AdsRemoteDataSourceImpl implements AdsRemoteDataSource {
 
   @override
   Future<List<AdDto>> getAds() async {
-    // Проверяем наличие токена для выбора endpoint
     final token = await localDataSource.getToken();
     final endpoint = (token != null && token.isNotEmpty)
         ? '/api/ads/logined/'

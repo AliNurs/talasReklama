@@ -52,7 +52,7 @@ import 'package:talas_jarnama/features/home/data/repositories/ads_repo_impl.dart
 import 'package:talas_jarnama/features/home/domain/repositories/ads_repository.dart';
 import 'package:talas_jarnama/features/home/domain/usecases/get_ads.dart';
 import 'package:talas_jarnama/features/home/domain/usecases/toggle_favorite.dart';
-import 'package:talas_jarnama/features/home/presentation/bloc/home_bloc.dart';
+import 'package:talas_jarnama/features/home/presentation/bloc/ads_bloc.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:talas_jarnama/features/onboarding/data/datasources/onboarding_local_datasource_impl.dart';
 import 'package:talas_jarnama/features/onboarding/data/repositories/onboarding_repository_impl.dart';

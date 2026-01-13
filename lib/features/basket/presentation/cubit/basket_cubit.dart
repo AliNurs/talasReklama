@@ -20,7 +20,6 @@ class BasketCubit extends Cubit<BasketState> {
         emit(BasketLoaded(items));
       }
     } catch (e) {
-      // In case of error we can show empty or error state
       emit(BasketEmpty());
     }
   }
@@ -30,13 +29,12 @@ class BasketCubit extends Cubit<BasketState> {
       final currentItems = (state as BasketLoaded).items;
       emit(BasketLoading());
       try {
-        // Deleting all items one by one as per API limitation
         await Future.wait(
           currentItems.map((e) => repository.removeFromBasket(e.id)),
         );
         emit(BasketEmpty());
       } catch (e) {
-        emit(BasketLoaded(currentItems)); // Revert if failed
+        emit(BasketLoaded(currentItems));
       }
     }
   }
@@ -44,7 +42,6 @@ class BasketCubit extends Cubit<BasketState> {
   Future<void> removeItem(int adId) async {
     if (state is BasketLoaded) {
       final current = state as BasketLoaded;
-      // Optimistically update UI
       final updated = current.items.where((item) => item.id != adId).toList();
       if (updated.isEmpty) {
         emit(BasketEmpty());
@@ -55,7 +52,6 @@ class BasketCubit extends Cubit<BasketState> {
       try {
         await repository.removeFromBasket(adId);
       } catch (e) {
-        // Revert on failure
         emit(current);
       }
     }

@@ -35,7 +35,7 @@ class SearchCubit extends Cubit<SearchState> {
     try {
       _allCategories = await getCategoriesUseCase();
     } catch (e) {
-      // Handle error
+     
     }
   }
 
@@ -49,9 +49,7 @@ class SearchCubit extends Cubit<SearchState> {
     }
 
     if (_currentQuery.length < 3 && _appliedFilters.isEmpty) {
-      // User said: "поиск не шел сразу при вводе символ а после 3-4 секунд"
-      // But typically we don't search if query is too short.
-      // However, I will follow the debounce instruction.
+    
     }
 
     _searchDebounce?.cancel();
@@ -60,11 +58,10 @@ class SearchCubit extends Cubit<SearchState> {
     });
   }
 
-  // void _performSearch(String query) async {
-  //   emit(SearchLoading());
+
 
   void _performSearch(String query) async {
-    _searchDebounce?.cancel(); // дополнительная защита
+    _searchDebounce?.cancel(); 
 
     emit(SearchLoading());
 
@@ -74,17 +71,9 @@ class SearchCubit extends Cubit<SearchState> {
 
     log(
       'REQUEST PARAMS: q=$query, category=$categoryId',
-    ); // 👈 ты это спрашивал
-
-    // final results = await searchAdsUseCase(
-    //   query: query,
-    //   categoryId: categoryId,
-    // );
+    ); 
 
     try {
-      // final categoryId = _appliedFilters.isNotEmpty
-      //     ? _appliedFilters.first.id
-      //     : null;
       final results = await searchAdsUseCase(
         query: query,
         categoryId: categoryId,
@@ -132,25 +121,15 @@ class SearchCubit extends Cubit<SearchState> {
     }
   }
 
-  // void applyFilter() {
-  //   if (state is SearchFilterOpen) {
-  //     final current = state as SearchFilterOpen;
-  //     _appliedFilters = current.categories.where((c) => c.isSelected).toList();
 
-  //     if (_appliedFilters.isNotEmpty) {
-  //       // _currentQuery = _appliedFilters.first.name;
-  //     }
-  //     _performSearch(_currentQuery);
-  //   }
-  // }
   void applyFilter() {
     if (state is SearchFilterOpen) {
-      _searchDebounce?.cancel(); // ✅ КРИТИЧНО
+      _searchDebounce?.cancel(); 
 
       final current = state as SearchFilterOpen;
       _appliedFilters = current.categories.where((c) => c.isSelected).toList();
 
-      _performSearch(_currentQuery); // ❗ НЕ трогаем query
+      _performSearch(_currentQuery); 
     }
   }
 

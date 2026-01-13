@@ -19,7 +19,6 @@ class AddCards extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 1. Сүрөт
         GestureDetector(
           onTap: () {
             context.push('/detail');
@@ -64,8 +63,7 @@ class AddCards extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        // 2. Баасы
-        const Text(
+        Text(
           "510 с",
           style: TextStyle(
             fontWeight: FontWeight.w700,
@@ -74,8 +72,7 @@ class AddCards extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        // 3. Сүрөттөмөсү
-        const Text(
+        Text(
           "Сдаётся офисное помещение в цен...",
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -94,7 +91,6 @@ class AddCards extends StatelessWidget {
           style: TextStyle(fontSize: 14, color: Colors.grey, height: 1.2),
         ),
         const SizedBox(height: 16),
-        // 4. Кнопкалар
         Row(
           children: [
             CircleAvatar(

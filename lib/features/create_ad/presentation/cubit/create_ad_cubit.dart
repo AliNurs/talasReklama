@@ -186,8 +186,6 @@ class CreateAdCubit extends Cubit<CreateAdState> {
       emit(const CreateAdSuccess());
     } catch (e) {
       emit(CreateAdError(e.toString()));
-      // Restore state or stay in error to show dialog?
-      // For now, allow retry by emitting Initial? No, Error state usually handled by listener.
     }
   }
 }

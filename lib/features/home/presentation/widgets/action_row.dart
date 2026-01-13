@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/utils/launchers.dart';
 import '../../domain/entities/ad_entity.dart';
-import '../utils/launchers.dart';
 
 class AdActionsRow extends StatelessWidget {
   final AdEntity ad;

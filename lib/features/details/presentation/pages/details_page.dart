@@ -50,15 +50,14 @@ class _DetailsPageState extends State<DetailsPage> {
                   padding: const EdgeInsets.all(25),
                   child: Column(
                     children: [
-                      // сурот
                       ImageCarousel(
                         images: ad.images?.map((e) => e.url).toList() ?? [],
                       ),
                       const SizedBox(height: 28),
-                      // баасы жана журок
+
                       PriceAndHeart(price: ad.price),
                       const SizedBox(height: 16),
-                      // аватар жана контакттар
+
                       UserContactsCard(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -69,7 +68,7 @@ class _DetailsPageState extends State<DetailsPage> {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      // описание
+
                       DescriptionWidget(
                         title: ad.title,
                         categoryName: ad.categoryName ?? '',

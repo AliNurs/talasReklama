@@ -1,4 +1,3 @@
-// import '../../domain/entities/ad_entity.dart';
 import '../../domain/entities/ad_entity.dart';
 
 class AdDto {

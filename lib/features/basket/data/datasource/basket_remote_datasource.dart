@@ -29,8 +29,6 @@ class BasketRemoteDataSourceImpl implements BasketRemoteDataSource {
 
   @override
   Future<void> removeFromBasket(int adId) async {
-    // User requested: /api/basket/{announcement_id}/remove/ with body { "announcement_id": 23 }
-    // Note: The URL parameter is {announcement_id}, not {basket_id}.
     await dio.delete(
       '/api/basket/$adId/remove/',
       data: {'announcement_id': adId},

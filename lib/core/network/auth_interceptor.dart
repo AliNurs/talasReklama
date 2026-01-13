@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
 
-/// Interceptor для автоматической отправки токена и обновления через refresh token
 class AuthInterceptor extends Interceptor {
   final AuthLocalDataSource localDataSource;
   final String baseUrl;
@@ -34,14 +33,12 @@ class AuthInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    // Если получили 401 (Unauthorized), пробуем обновить токен
     if (err.response?.statusCode == 401) {
       log('🔄 Token expired (401), attempting refresh...');
 
       try {
         final refreshToken = await localDataSource.getRefreshToken();
         if (refreshToken != null && refreshToken.isNotEmpty) {
-          // Создаем отдельный Dio для refresh запроса (без interceptor'ов)
           final refreshDio = Dio(BaseOptions(baseUrl: baseUrl));
 
           final response = await refreshDio.post(
@@ -57,7 +54,6 @@ class AuthInterceptor extends Interceptor {
             final opts = err.requestOptions;
             opts.headers['Authorization'] = 'Bearer $newAccessToken';
 
-            // Создаем новый Dio для повторного запроса
             final retryDio = Dio(BaseOptions(baseUrl: baseUrl));
             final cloneReq = await retryDio.fetch(opts);
             return handler.resolve(cloneReq);
@@ -67,7 +63,6 @@ class AuthInterceptor extends Interceptor {
         }
       } catch (e) {
         log('❌ Token refresh failed: $e');
-        // Если обновление не удалось, очищаем токены
         await localDataSource.clearToken();
       }
     }

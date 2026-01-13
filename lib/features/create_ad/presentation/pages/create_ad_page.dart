@@ -342,8 +342,8 @@ class CreateAdPage extends StatelessWidget {
                   borderRadius: 50,
                   backgroundColor: AppColors.primary,
                   onPressed: () {
-                    Navigator.pop(context); // Close dialog
-                    Navigator.pop(context, true); // Close page
+                    Navigator.pop(context);
+                    Navigator.pop(context, true);
                   },
                 ),
               ),

@@ -5,76 +5,67 @@ class OnboardingItem extends StatelessWidget {
   final String image;
   final String title;
   final String description;
-  final String subDescription;
-  final String? highlightWord;
-  final Color highlightColor;
 
   const OnboardingItem({
     super.key,
     required this.image,
     required this.title,
     required this.description,
-    this.subDescription = '', this.highlightWord,  this.highlightColor=AppColors.primary,
   });
+
+  List<TextSpan> _buildTitleSpans() {
+    const highlightWord = 'Таласа';
+
+    if (!title.contains(highlightWord)) {
+      return [TextSpan(text: title)];
+    }
+
+    final parts = title.split(highlightWord);
+
+    return [
+      TextSpan(text: parts[0]),
+      const TextSpan(
+        text: highlightWord,
+        style: TextStyle(color: AppColors.primary),
+      ),
+      TextSpan(text: parts[1]),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(
-            image,
-            height: 260,
-          ),
-          const SizedBox(height: 40),
-          _buildTitle(),
-
-          const SizedBox(height: 16),
-
-          Text(
-            description,
+          Image.asset(image, height: 260),
+          const SizedBox(height: 14),
+          RichText(
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
+            text: TextSpan(
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
+              children: _buildTitleSpans(),
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTitle() {
-    if (highlightWord == null || !title.contains(highlightWord!)) {
-      return Text(
-        title,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
-        ),
-      );
-    }
-
-    final parts = title.split(highlightWord!);
-
-    return RichText(
-      textAlign: TextAlign.center,
-      text: TextSpan(
-        style: const TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-        ),
-        children: [
-          TextSpan(text: parts[0]),
-          TextSpan(
-            text: highlightWord,
-            style: TextStyle(color: highlightColor),
+          const SizedBox(height: 7),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(
+              description,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: Colors.grey,
+                height: 1.4,
+              ),
+            ),
           ),
-          TextSpan(text: parts[1]),
         ],
       ),
     );

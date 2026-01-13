@@ -7,9 +7,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../home/domain/entities/ad_entity.dart';
+import '../../../home/presentation/bloc/ads_bloc.dart';
 import '../../../home/presentation/bloc/ads_event.dart';
-import '../../../home/presentation/bloc/home_bloc.dart';
-import '../../../home/presentation/screens/home_card.dart';
+import '../../../home/presentation/widgets/home_card.dart';
 
 class SearchLoadedWidget extends StatelessWidget {
   final List<AdEntity> items;
@@ -62,8 +62,6 @@ class SearchLoadedWidget extends StatelessWidget {
           },
         );
       },
-
-      // SearchItemCard(item: items[i]),
     );
   }
 }

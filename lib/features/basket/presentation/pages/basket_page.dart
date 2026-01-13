@@ -58,7 +58,6 @@ class BasketPage extends StatelessWidget {
             }
 
             if (state is BasketEmpty || state is BasketInitial) {
-              // Для pull-to-refresh нужен scrollable widget даже когда пусто
               return const CustomScrollView(
                 slivers: [
                   SliverFillRemaining(

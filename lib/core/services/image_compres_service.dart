@@ -13,16 +13,14 @@ class ImageCompressService {
       }
 
       final tempDir = await getTemporaryDirectory();
-      // Generate a unique filename with .jpg extension to match the compression format
       final fileName =
           '${DateTime.now().millisecondsSinceEpoch}_compressed.jpg';
       final targetPath = p.join(tempDir.path, fileName);
 
-      // Compress to JPEG with reduced quality and resolution
       final result = await FlutterImageCompress.compressAndGetFile(
         filePath,
         targetPath,
-        quality: 60, // Adjusted quality
+        quality: 60,
         minWidth: 1080,
         minHeight: 1080,
         format: CompressFormat.jpeg,
@@ -33,7 +31,6 @@ class ImageCompressService {
       }
       return file;
     } catch (e) {
-      // Fallback to original
       return File(filePath);
     }
   }

@@ -10,15 +10,15 @@ import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/pages/auth_wrapper_page.dart';
 import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/pages/create_ad_page.dart';
+import 'package:talas_jarnama/features/home/presentation/bloc/ads_bloc.dart';
 import 'package:talas_jarnama/features/home/presentation/bloc/ads_event.dart';
-import 'package:talas_jarnama/features/home/presentation/bloc/home_bloc.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/chat_page.dart';
 import 'package:talas_jarnama/features/main/presentation/widgets/custom_bottom_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/pages/profile_page.dart';
 import 'package:talas_jarnama/injection_container.dart' as di;
 
 import '../../../basket/presentation/cubit/basket_cubit.dart';
-import '../../../home/presentation/screens/home_screen.dart';
+import '../../../home/home_screen.dart';
 
 class MainNavBar extends StatefulWidget {
   const MainNavBar({super.key});

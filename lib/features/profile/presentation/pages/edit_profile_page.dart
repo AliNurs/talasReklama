@@ -46,7 +46,6 @@ class EditProfilePageState extends State<EditProfilePage> {
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(const SnackBar(content: Text('Профиль обновлен!')));
-            // Обновляем основной кубит профиля
             context.read<ProfileCubit>().loadProfile();
             context.pop();
           } else if (state.status == UpdateProfileStatus.error) {

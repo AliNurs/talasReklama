@@ -16,7 +16,6 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_bgHandler);
 
-  // Инициализируем DI - единственный источник зависимостей
   await di.init();
 
   runApp(const MyApp());

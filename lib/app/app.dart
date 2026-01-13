@@ -5,7 +5,6 @@ import 'package:talas_jarnama/core/services/push/push_service.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
 import 'package:talas_jarnama/features/basket/presentation/cubit/basket_cubit.dart';
-import 'package:talas_jarnama/features/home/presentation/cubit/home_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:talas_jarnama/injection_container.dart' as di;
 import 'package:talas_jarnama/routes/go_router.dart';
@@ -35,8 +34,6 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<HomeCubit>(create: (_) => di.sl<HomeCubit>()..fetchAds()),
-
         BlocProvider<AuthCubit>(
           create: (_) => di.sl<AuthCubit>()..checkAuthStatus(),
         ),

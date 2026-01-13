@@ -49,9 +49,7 @@ void showClearDialog(BuildContext context) {
     barrierDismissible: true,
     builder: (BuildContext context) {
       return AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12), // ← радиус тут
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
 
         title: const Text(
           'Вы действительно хотите\n  очистить корзину?',
