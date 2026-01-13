@@ -7,6 +7,7 @@ import 'package:talas_jarnama/features/search/presentation/widgets/search_empty.
 import 'package:talas_jarnama/features/search/presentation/widgets/search_initial.dart';
 import 'package:talas_jarnama/features/search/presentation/widgets/search_loaded.dart';
 import 'package:talas_jarnama/features/search/presentation/widgets/widgets.dart';
+import 'package:talas_jarnama/injection_container.dart';
 
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
@@ -16,7 +17,7 @@ class SearchPage extends StatelessWidget {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: BlocProvider(
-        create: (_) => SearchCubit(),
+        create: (_) => sl<SearchCubit>(),
         child: SafeArea(
           child: Scaffold(
             backgroundColor: Colors.white,

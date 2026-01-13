@@ -47,7 +47,7 @@ class _MyAppState extends State<MyApp> {
         ),
 
         BlocProvider<ProfileCubit>(create: (_) => di.sl<ProfileCubit>()),
-        BlocProvider(create: (_) => BasketCubit()..loadBasket()),
+        BlocProvider(create: (_) => di.sl<BasketCubit>()..loadBasket()),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

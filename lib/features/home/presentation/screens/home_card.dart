@@ -21,6 +21,7 @@ class AdCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
+
             child: Stack(
               children: [
                 AspectRatio(
@@ -50,12 +51,19 @@ class AdCard extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  '${ad.price} ',
+                  double.tryParse(ad.price) != null
+                      ? (double.parse(ad.price) % 1 == 0
+                            ? double.parse(ad.price).toStringAsFixed(0)
+                            : double.parse(ad.price).toStringAsFixed(2))
+                      : ad.price,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
+
+                const SizedBox(width: 4),
+
                 SvgPicture.asset(
                   alignment: Alignment.bottomCenter,
                   'assets/icons/som.svg',

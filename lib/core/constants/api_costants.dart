@@ -5,4 +5,6 @@ class ApiConstant {
   static get logout => '/auth/logout/';
   static get profile => '/auth/me/';
   static get updateProfile => '/auth/me/update/';
+  static get myAds => '/api/my-ads/';
+  static String removeAd(int id) => '/api/ads/$id/delete/';
 }

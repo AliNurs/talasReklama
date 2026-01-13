@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ButtonWidget extends StatelessWidget {
   final String iconPath;
@@ -30,7 +31,7 @@ class ButtonWidget extends StatelessWidget {
           side: BorderSide.none,
         ),
       ),
-      icon: Image.asset(iconPath, width: 24, height: 24, color: iconColor),
+      icon: SvgPicture.asset(iconPath, width: 24, height: 24, color: iconColor),
       label: Text(
         text,
         style: TextStyle(fontSize: 16, fontFamily: 'Nunito', color: textColor),

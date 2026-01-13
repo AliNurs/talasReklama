@@ -1,5 +1,6 @@
 import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
-import 'package:talas_jarnama/features/search/domain/entities/search_entity.dart';
+
+import '../../../home/domain/entities/ad_entity.dart';
 
 abstract class SearchState {}
 
@@ -11,7 +12,7 @@ class SearchInitial extends SearchState {
 class SearchLoading extends SearchState {}
 
 class SearchLoaded extends SearchState {
-  final List<SearchItemEntity> items;
+  final List<AdEntity> items;
   final String query;
   SearchLoaded(this.items, this.query);
 }

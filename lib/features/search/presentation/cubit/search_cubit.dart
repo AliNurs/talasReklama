@@ -1,29 +1,43 @@
+import 'dart:async';
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:talas_jarnama/features/search/domain/entities/filter_entity.dart';
-import 'package:talas_jarnama/features/search/domain/entities/search_entity.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_state.dart';
 
+import '../../domain/usecases/get_categories_usecase.dart';
+import '../../domain/usecases/search_ads_usecase.dart';
+
 class SearchCubit extends Cubit<SearchState> {
+  final SearchAdsUseCase searchAdsUseCase;
+  final GetCategoriesUseCase getCategoriesUseCase;
+
   final List<String> _recentSearches = [
     'Машины',
     'Домик для собак',
     'Ёлка для дома',
   ];
 
-  final List<CategoryEntity> _allCategories = [
-    CategoryEntity(id: 1, name: 'Транспорт'),
-    CategoryEntity(id: 2, name: 'Недвижимость'),
-    CategoryEntity(id: 3, name: 'Мебель'),
-    CategoryEntity(id: 4, name: 'Электроника'),
-    CategoryEntity(id: 5, name: 'Одежда и обувь'),
-    CategoryEntity(id: 6, name: 'Услуги'),
-  ];
+  List<CategoryEntity> _allCategories = [];
 
   List<CategoryEntity> _appliedFilters = [];
   String _currentQuery = "";
+  Timer? _searchDebounce;
 
-  SearchCubit()
-    : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома']));
+  SearchCubit({
+    required this.searchAdsUseCase,
+    required this.getCategoriesUseCase,
+  }) : super(SearchInitial(['Машины', 'Домик для собак', 'Ёлка для дома'])) {
+    _loadCategories();
+  }
+
+  Future<void> _loadCategories() async {
+    try {
+      _allCategories = await getCategoriesUseCase();
+    } catch (e) {
+      // Handle error
+    }
+  }
 
   void onSearchChanged(String query) {
     _currentQuery = query.trim();
@@ -35,52 +49,68 @@ class SearchCubit extends Cubit<SearchState> {
     }
 
     if (_currentQuery.length < 3 && _appliedFilters.isEmpty) {
-      emit(SearchEmpty(_currentQuery));
-      return;
+      // User said: "поиск не шел сразу при вводе символ а после 3-4 секунд"
+      // But typically we don't search if query is too short.
+      // However, I will follow the debounce instruction.
     }
 
-    _performSearch(_currentQuery);
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(seconds: 3), () {
+      _performSearch(_currentQuery);
+    });
   }
 
+  // void _performSearch(String query) async {
+  //   emit(SearchLoading());
+
   void _performSearch(String query) async {
+    _searchDebounce?.cancel(); // дополнительная защита
+
     emit(SearchLoading());
 
-    await Future.delayed(const Duration(milliseconds: 600));
+    final categoryId = _appliedFilters.isNotEmpty
+        ? _appliedFilters.first.id
+        : null;
 
-    List<SearchItemEntity> results = [];
+    log(
+      'REQUEST PARAMS: q=$query, category=$categoryId',
+    ); // 👈 ты это спрашивал
 
-    if (query.isNotEmpty || _appliedFilters.isNotEmpty) {
-      results = List.generate(8, (i) {
-        return SearchItemEntity(
-          id: 'id_$i',
-          imageUrl:
-              'https://andpro.ru/upload/iblock/428/HP_ProBook_G8_ZBook_G7_600_340.png',
-          title: 'Сдаётся офисное помещение в центре Таласа',
-          price: '${(i + 1) * 150} c',
-          description:
-              'Просторный офис с ремонтом, подходит для бизнеса или стартапа. ',
-        );
-      });
-    }
+    // final results = await searchAdsUseCase(
+    //   query: query,
+    //   categoryId: categoryId,
+    // );
 
-    if (results.isEmpty && query.isNotEmpty) {
-      emit(SearchEmpty(query));
-    } else if (results.isEmpty && query.isEmpty && _appliedFilters.isEmpty) {
-      emit(SearchInitial(_recentSearches));
-    } else {
-      emit(SearchLoaded(results, query));
+    try {
+      // final categoryId = _appliedFilters.isNotEmpty
+      //     ? _appliedFilters.first.id
+      //     : null;
+      final results = await searchAdsUseCase(
+        query: query,
+        categoryId: categoryId,
+      );
 
-      if (query.isNotEmpty && !_recentSearches.contains(query)) {
-        _recentSearches.insert(0, query);
-        if (_recentSearches.length > 10) _recentSearches.removeLast();
+      if (results.isEmpty && query.isNotEmpty) {
+        emit(SearchEmpty(query));
+      } else if (results.isEmpty && query.isEmpty && _appliedFilters.isEmpty) {
+        emit(SearchInitial(_recentSearches));
+      } else {
+        emit(SearchLoaded(results, query));
+
+        if (query.isNotEmpty && !_recentSearches.contains(query)) {
+          _recentSearches.insert(0, query);
+          if (_recentSearches.length > 10) _recentSearches.removeLast();
+        }
       }
+    } catch (e) {
+      emit(SearchEmpty(query));
     }
   }
 
   void openFilter() {
     final categoriesWithSelection = _allCategories.map((category) {
       final wasSelected = _appliedFilters.any(
-        (filter) => filter.name == category.name,
+        (filter) => filter.id == category.id,
       );
       return category.copyWith(isSelected: wasSelected);
     }).toList();
@@ -89,27 +119,38 @@ class SearchCubit extends Cubit<SearchState> {
     emit(SearchFilterOpen(categoriesWithSelection, count));
   }
 
-  void toggleCategory(String name) {
+  void toggleCategory(int id) {
     if (state is SearchFilterOpen) {
       final current = state as SearchFilterOpen;
       final updated = current.categories.map((c) {
-        return c.name == name ? c.copyWith(isSelected: !c.isSelected) : c;
+        return c.id == id
+            ? c.copyWith(isSelected: !c.isSelected)
+            : c.copyWith(isSelected: false);
       }).toList();
       final count = updated.where((c) => c.isSelected).length;
       emit(SearchFilterOpen(updated, count));
     }
   }
 
+  // void applyFilter() {
+  //   if (state is SearchFilterOpen) {
+  //     final current = state as SearchFilterOpen;
+  //     _appliedFilters = current.categories.where((c) => c.isSelected).toList();
+
+  //     if (_appliedFilters.isNotEmpty) {
+  //       // _currentQuery = _appliedFilters.first.name;
+  //     }
+  //     _performSearch(_currentQuery);
+  //   }
+  // }
   void applyFilter() {
     if (state is SearchFilterOpen) {
+      _searchDebounce?.cancel(); // ✅ КРИТИЧНО
+
       final current = state as SearchFilterOpen;
       _appliedFilters = current.categories.where((c) => c.isSelected).toList();
 
-      if (_appliedFilters.isNotEmpty) {
-        _currentQuery = _appliedFilters.first.name;
-      }
-
-      _performSearch(_currentQuery);
+      _performSearch(_currentQuery); // ❗ НЕ трогаем query
     }
   }
 
@@ -121,5 +162,11 @@ class SearchCubit extends Cubit<SearchState> {
   void clearAllRecent() {
     _recentSearches.clear();
     emit(SearchInitial([]));
+  }
+
+  @override
+  Future<void> close() {
+    _searchDebounce?.cancel();
+    return super.close();
   }
 }

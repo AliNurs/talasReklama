@@ -33,15 +33,11 @@ class CreateAdRemoteDataSourceImpl implements CreateAdRemoteDataSource {
       });
 
       for (final path in imagePaths) {
-        // Compress the image. It will return a .jpg file.
         final compressedFile = await imageCompressService.compressImage(path);
+        // Use compressed file if available, otherwise original path (though likely fails if too big)
         final fileToUpload = compressedFile ?? File(path);
 
-        // Use the filename from the actual file we are uploading.
-        // If it's compressed, it ends in .jpg.
-        // This ensures mismatch between Extension and MimeType is avoided.
         final fileName = fileToUpload.path.split('/').last;
-
         formData.files.add(
           MapEntry(
             'images',

@@ -16,9 +16,10 @@ class AdsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Note: AdsBloc must be provided by the parent (MainNavBar)
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: const Text(
           'Талас реклама',
           style: TextStyle(fontWeight: FontWeight.w700, fontSize: 24),
@@ -80,21 +81,35 @@ class AdsPage extends StatelessWidget {
                         itemBuilder: (_, i) {
                           final ad = ads[i];
                           return Bounceable(
-                            child: AdCard(
-                              ad: ad,
-                              widget: Bounceable(
-                                onTap: () {
-                                  log("SCREEN adId: ${ad.id} ${ad.isFavorite}");
-                                  context.read<AdsBloc>().add(
-                                    AdsEvent.favoriteToggled(ad.id),
-                                  );
-                                },
-                                child: SvgPicture.asset(
-                                  ad.isFavorite ?? false
-                                      ? 'assets/icons/fav.svg'
-                                      : 'assets/icons/unfav.svg',
-                                  width: 24,
-                                  height: 24,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.03),
+                                    spreadRadius: 1,
+                                    blurRadius: 4,
+                                    offset: Offset(0, 1),
+                                  ),
+                                ],
+                              ),
+                              child: AdCard(
+                                ad: ad,
+                                widget: Bounceable(
+                                  onTap: () {
+                                    log(
+                                      "SCREEN adId: ${ad.id} ${ad.isFavorite}",
+                                    );
+                                    context.read<AdsBloc>().add(
+                                      AdsEvent.favoriteToggled(ad.id),
+                                    );
+                                  },
+                                  child: SvgPicture.asset(
+                                    ad.isFavorite ?? false
+                                        ? 'assets/icons/fav.svg'
+                                        : 'assets/icons/unfav.svg',
+                                    width: 24,
+                                    height: 24,
+                                  ),
                                 ),
                               ),
                             ),

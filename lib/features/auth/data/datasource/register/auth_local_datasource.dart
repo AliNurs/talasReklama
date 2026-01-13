@@ -14,6 +14,10 @@ abstract class AuthLocalDataSource {
   Future<void> saveToken(String token);
   Future<String?> getToken();
 
+  Future<void> saveRefreshToken(String refreshToken);
+  Future<String?> getRefreshToken();
+
+  Future<void> clearToken();
   Future<void> clear();
 }
 
@@ -21,6 +25,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   static const _phoneKey = 'phone';
   static const _registerKey = 'register_data';
   static const _tokenKey = 'auth_token';
+  static const _refreshTokenKey = 'refresh_token';
 
   @override
   Future<void> savePhone(String phone) async {
@@ -79,10 +84,31 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   }
 
   @override
+  Future<void> saveRefreshToken(String refreshToken) async {
+    final prefs = await SharedPreferences.getInstance();
+    log("Saving refresh token: $refreshToken");
+    await prefs.setString(_refreshTokenKey, refreshToken);
+  }
+
+  @override
+  Future<String?> getRefreshToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_refreshTokenKey);
+  }
+
+  @override
+  Future<void> clearToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_tokenKey);
+    await prefs.remove(_refreshTokenKey);
+  }
+
+  @override
   Future<void> clear() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_phoneKey);
     await prefs.remove(_registerKey);
     await prefs.remove(_tokenKey);
+    await prefs.remove(_refreshTokenKey);
   }
 }

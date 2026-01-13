@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:talas_jarnama/app/scope/app_scope.dart';
-import 'package:talas_jarnama/features/details/data/datasource/details_remote_datasource_impl.dart';
-import 'package:talas_jarnama/features/details/data/repositories/details_repository_impl.dart';
-import 'package:talas_jarnama/features/details/domain/usecases/get_ad_details.dart';
 import 'package:talas_jarnama/features/details/presentation/bloc/details_bloc.dart';
 import 'package:talas_jarnama/features/details/presentation/bloc/details_event.dart';
 import 'package:talas_jarnama/features/details/presentation/bloc/details_state.dart';
@@ -14,6 +10,7 @@ import 'package:talas_jarnama/features/details/presentation/widgets/price_and_he
 import 'package:talas_jarnama/features/details/presentation/widgets/user_contacts_card.dart';
 import 'package:talas_jarnama/features/details/presentation/widgets/user_widget.dart';
 import 'package:talas_jarnama/features/favorites/presentation/widgets/contact_button.dart';
+import 'package:talas_jarnama/injection_container.dart' as di;
 import 'package:url_launcher/url_launcher.dart';
 
 class DetailsPage extends StatefulWidget {
@@ -35,16 +32,8 @@ class _DetailsPageState extends State<DetailsPage> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) {
-        final appScope =
-            context.getElementForInheritedWidgetOfExactType<AppScope>()!.widget
-                as AppScope;
-        final remote = DetailsRemoteDataSourceImpl(dio: appScope.dio);
-        final repo = DetailsRepositoryImpl(remoteDataSource: remote);
-        final useCase = GetAdDetails(repo);
-        return DetailsBloc(getAdDetails: useCase)
-          ..add(DetailsStarted(widget.adId));
-      },
+      create: (context) =>
+          di.sl<DetailsBloc>()..add(DetailsStarted(widget.adId)),
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: CustomAppBar(onShare: () {}),

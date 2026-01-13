@@ -1,22 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:talas_jarnama/app/scope/app_scope.dart';
-import 'package:talas_jarnama/core/services/image_compres_service.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 import 'package:talas_jarnama/core/widgets/custom_elevated_button.dart';
-import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:talas_jarnama/features/create_ad/data/datasource/create_ad_remote_datasource_impl.dart';
-import 'package:talas_jarnama/features/create_ad/data/repositories/create_ad_repository_impl.dart';
 import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
-import 'package:talas_jarnama/features/create_ad/domain/usecases/create_ad_usecase.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_cubit.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/cubit/create_ad_state.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/widgets/category_selector_dialog.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/widgets/photo_picker_section.dart';
 import 'package:talas_jarnama/features/create_ad/presentation/widgets/price_section.dart';
+import 'package:talas_jarnama/injection_container.dart' as di;
 
 class CreateAdPage extends StatelessWidget {
   const CreateAdPage({super.key});
@@ -24,19 +19,7 @@ class CreateAdPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) {
-        final appScope =
-            context.getElementForInheritedWidgetOfExactType<AppScope>()!.widget
-                as AppScope;
-        final remote = CreateAdRemoteDataSourceImpl(
-          dio: appScope.dio,
-          localDataSource: AuthLocalDataSourceImpl(),
-          imageCompressService: ImageCompressService(),
-        );
-        final repo = CreateAdRepositoryImpl(remoteDataSource: remote);
-        final useCase = CreateAdUseCase(repo);
-        return CreateAdCubit(createAdUseCase: useCase);
-      },
+      create: (context) => di.sl<CreateAdCubit>(),
       child: Scaffold(
         backgroundColor: Colors.white,
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class PriceAndHeart extends StatelessWidget {
   final String price;
@@ -17,14 +18,30 @@ class PriceAndHeart extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          "$price с",
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 24,
-            color: Colors.black,
-            letterSpacing: 0,
-          ),
+        Row(
+          children: [
+            Text(
+              double.tryParse(price) != null
+                  ? (double.parse(price) % 1 == 0
+                        ? double.parse(price).toStringAsFixed(0)
+                        : double.parse(price).toStringAsFixed(2))
+                  : price,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 24,
+                color: Colors.black,
+                letterSpacing: 0,
+              ),
+            ),
+            const SizedBox(width: 4),
+
+            SvgPicture.asset(
+              alignment: Alignment.bottomCenter,
+              'assets/icons/som.svg',
+              width: 12,
+              color: Colors.black,
+            ),
+          ],
         ),
         IconButton(
           padding: EdgeInsets.zero,

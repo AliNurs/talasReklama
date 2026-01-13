@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:talas_jarnama/core/utils/validators.dart';
 import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_datasource.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/login/login_entity.dart';
 import 'package:talas_jarnama/features/auth/domain/entities/login/reset_password_entity.dart';
@@ -14,7 +15,6 @@ import 'package:talas_jarnama/features/auth/domain/usecases/register/verify_code
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/device_cubit.dart';
 import 'package:talas_jarnama/injection_container.dart';
-import 'package:talas_jarnama/core/utils/validators.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final SendCodeUsecase sendCodeUsecase;
@@ -182,6 +182,7 @@ class AuthCubit extends Cubit<AuthState> {
       );
 
       await sl<AuthLocalDataSource>().saveToken(result.access);
+      await sl<AuthLocalDataSource>().saveRefreshToken(result.refresh);
 
       emit(AuthLoggedIn());
 

@@ -22,7 +22,10 @@ class BasketItemCard extends StatelessWidget {
               child: AspectRatio(
                 aspectRatio: 1.0,
                 child: Image.network(
-                  item.imageUrl,
+                  //! todo
+                  item.imageUrl.isNotEmpty
+                      ? item.imageUrl
+                      : "https://media.istockphoto.com/id/2164022210/vector/three-no-comics-style-text-vintage-attention-message-retro-dangerous-poster.jpg?s=612x612&w=0&k=20&c=5FdZMwGrWBsAimwmkV8c5jp-wz0831yF1w7Fty93mk8=",
                   fit: BoxFit.cover,
                   loadingBuilder: (context, child, progress) => progress == null
                       ? child
@@ -51,15 +54,7 @@ class BasketItemCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            Text(item.price, style: AppTextStyles.h3),
-            if (item.oldPrice != null) ...[
-              const SizedBox(width: 8),
-              Text('${item.oldPrice} ₋', style: AppTextStyles.oldPrice),
-            ],
-          ],
-        ),
+        Row(children: [Text('${item.price} c', style: AppTextStyles.h3)]),
         Text(
           item.title,
           style: AppTextStyles.h3,
@@ -68,32 +63,24 @@ class BasketItemCard extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          item.title,
-          style: AppTextStyles.registrationInput,
+          item.description, // Added description or remove if not needed, user JSON has description.
+          style: AppTextStyles.registrationInput, // Reusing style
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 12),
         Row(
           children: [
-            CircleAvatar(
-              radius: 18,
-              backgroundImage: NetworkImage('https://i.pravatar.cc/150'),
-            ),
-            const SizedBox(width: 20),
-            SvgPicture.asset('assets/icons/call.svg', width: 24, height: 24),
-            const SizedBox(width: 20),
-            SvgPicture.asset(
-              'assets/icons/whatsappgreen.svg',
-              width: 24,
-              height: 24,
-            ),
-            const SizedBox(width: 20),
-            SvgPicture.asset(
-              'assets/icons/telegramblue.svg',
-              width: 24,
-              height: 24,
-            ),
+            if (item.userPhone != null) ...[
+              CircleAvatar(
+                radius: 18,
+                backgroundImage: const AssetImage(
+                  'assets/icons/ava.png',
+                ), // Placeholder or user avatar if avail
+              ),
+              const SizedBox(width: 20),
+              SvgPicture.asset('assets/icons/call.svg', width: 24, height: 24),
+            ],
           ],
         ),
       ],

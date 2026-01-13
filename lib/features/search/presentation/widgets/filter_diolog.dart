@@ -74,9 +74,8 @@ class SearchCategoryDialog extends StatelessWidget {
                         name: cat.name,
                         iconPath: _getCategoryIcon(cat.name),
                         isSelected: cat.isSelected,
-                        onTap: () => context.read<SearchCubit>().toggleCategory(
-                          cat.name,
-                        ),
+                        onTap: () =>
+                            context.read<SearchCubit>().toggleCategory(cat.id),
                       );
                     },
                   ),

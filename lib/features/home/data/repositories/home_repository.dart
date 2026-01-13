@@ -10,7 +10,7 @@ class HomeRepository {
       // Глобалдык dio'ну эмес, убактылуу таза Dio түзөбүз
       final cleanDio = Dio(
         BaseOptions(
-          baseUrl: 'https://www.talasreklama.com/', // Сенин Swagger дарегиң
+          baseUrl: 'https://talasreklama.com/', // Сенин Swagger дарегиң
           connectTimeout: const Duration(seconds: 20),
           receiveTimeout: const Duration(seconds: 10),
         ),

@@ -1,37 +1,18 @@
-class BasketEntity {
-  final String id;
-  final String imageUrl;
- 
-  final String title;
-  final String price;
-  final String? oldPrice;
-  final String? discount;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const BasketEntity({
-    required this.id,
-    required this.imageUrl,
-    required this.title,
-    required this.price,
-    this.oldPrice,
-    this.discount,
-    
-  });
-  BasketEntity copyWith({
-    String? id,
-    String? imageUrl,
-    String? title,
-    String? price,
-    String? oldPrice,
-    String? discount,
-  }) {
-    return BasketEntity(
-      id: id ?? this.id,
-      imageUrl: imageUrl ?? this.imageUrl,
-      title: title ?? this.title,
-      price: price ?? this.price,
-      oldPrice: oldPrice ?? this.oldPrice,
-      discount: discount ?? this.discount,
-     
-    );
-  }
+part 'basket_entity.freezed.dart';
+
+@freezed
+abstract class BasketEntity with _$BasketEntity {
+  const factory BasketEntity({
+    required int id, // Announcement ID (used for navigation/removal)
+    required int basketId, // The ID of the basket entry
+    required String title,
+    required String description,
+    required String price,
+    required String imageUrl,
+    required String location,
+    required String createdAt,
+    String? userPhone,
+  }) = _BasketEntity;
 }

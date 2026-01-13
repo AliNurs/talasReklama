@@ -94,136 +94,138 @@ class _RegistrationPageState extends State<RegistrationPage> {
             key: _formKey,
             child: Padding(
               padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 20),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 20),
 
-                  CustomTextfield(
-                    label: 'Фамилия',
-                    hint: 'Введите фамилию',
-                    controller: lastNameController,
+                    CustomTextfield(
+                      label: 'Фамилия',
+                      hint: 'Введите фамилию',
+                      controller: lastNameController,
 
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Фамилия обязательна';
-                      }
-                      return null;
-                    },
-                    isError: false,
-                    helperText: '',
-                  ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Фамилия обязательна';
+                        }
+                        return null;
+                      },
+                      isError: false,
+                      helperText: '',
+                    ),
 
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-                  CustomTextfield(
-                    label: 'Имя',
-                    hint: 'Введите имя',
-                    controller: firstNameController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Имя обязательно';
-                      }
-                      return null;
-                    },
-                    isError: false,
-                    helperText: '',
-                  ),
+                    CustomTextfield(
+                      label: 'Имя',
+                      hint: 'Введите имя',
+                      controller: firstNameController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Имя обязательно';
+                        }
+                        return null;
+                      },
+                      isError: false,
+                      helperText: '',
+                    ),
 
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-                  CustomTextfield(
-                    label: 'Номер телефона',
-                    hint: '996',
-                    controller: phoneController,
-                    keyboardType: TextInputType.phone,
-                    validator: Validators.validatePhone,
-                    isError: false,
-                    helperText: '',
-                  ),
+                    CustomTextfield(
+                      label: 'Номер телефона',
+                      hint: '996',
+                      controller: phoneController,
+                      keyboardType: TextInputType.phone,
+                      validator: Validators.validatePhone,
+                      isError: false,
+                      helperText: '',
+                    ),
 
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-                  CustomTextfield(
-                    label: 'Пароль',
-                    hint: '********',
-                    isPassword: true,
+                    CustomTextfield(
+                      label: 'Пароль',
+                      hint: '********',
+                      isPassword: true,
 
-                    controller: passwordController,
-                    validator: (value) {
-                      if (value == null || value.length < 8) {
-                        return 'Минимум 8 символов';
-                      }
-                      if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                        return 'Добавьте заглавную букву';
-                      }
-                      if (!RegExp(r'[0-9]').hasMatch(value)) {
-                        return 'Добавьте цифру';
-                      }
-                      return null;
-                    },
-                    isError: false,
-                    helperText: '',
-                  ),
+                      controller: passwordController,
+                      validator: (value) {
+                        if (value == null || value.length < 8) {
+                          return 'Минимум 8 символов';
+                        }
+                        if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                          return 'Добавьте заглавную букву';
+                        }
+                        if (!RegExp(r'[0-9]').hasMatch(value)) {
+                          return 'Добавьте цифру';
+                        }
+                        return null;
+                      },
+                      isError: false,
+                      helperText: '',
+                    ),
 
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-                  CustomTextfield(
-                    label: 'Повторите пароль',
-                    hint: '********',
-                    isPassword: true,
+                    CustomTextfield(
+                      label: 'Повторите пароль',
+                      hint: '********',
+                      isPassword: true,
 
-                    controller: repeatPasswordController,
-                    validator: Validators.validatePassword,
-                    isError: false,
-                    helperText: '',
-                  ),
+                      controller: repeatPasswordController,
+                      validator: Validators.validatePassword,
+                      isError: false,
+                      helperText: '',
+                    ),
 
-                  const SizedBox(height: 140),
+                    const SizedBox(height: 140),
 
-                  CustomButton(
-                    text: 'Зарегистрироваться',
+                    CustomButton(
+                      text: 'Зарегистрироваться',
 
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.white,
-                    onPressed: () {
-                      final registerEntity = RegisterEntity(
-                        phone: phoneController.text,
-                        password: passwordController.text,
-                        firstName: firstNameController.text,
-                        lastName: lastNameController.text,
-                      );
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: AppColors.white,
+                      onPressed: () {
+                        final registerEntity = RegisterEntity(
+                          phone: phoneController.text,
+                          password: passwordController.text,
+                          firstName: firstNameController.text,
+                          lastName: lastNameController.text,
+                        );
 
-                      context.read<AuthCubit>().startRegistration(
-                        registerEntity,
-                      );
-                    },
-                  ),
+                        context.read<AuthCubit>().startRegistration(
+                          registerEntity,
+                        );
+                      },
+                    ),
 
-                  const SizedBox(height: 16),
+                    const SizedBox(height: 16),
 
-                  Center(
-                    child: RichText(
-                      text: TextSpan(
-                        text: 'Уже есть аккаунт? ',
-                        style: AppTextStyles.text,
-                        children: [
-                          TextSpan(
-                            text: 'Войти ',
-                            style: const TextStyle(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w600,
+                    Center(
+                      child: RichText(
+                        text: TextSpan(
+                          text: 'Уже есть аккаунт? ',
+                          style: AppTextStyles.text,
+                          children: [
+                            TextSpan(
+                              text: 'Войти ',
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  context.go('/entry');
+                                },
                             ),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                context.go('/entry');
-                              },
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

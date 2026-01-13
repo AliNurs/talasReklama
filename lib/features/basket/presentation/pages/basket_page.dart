@@ -47,40 +47,51 @@ class BasketPage extends StatelessWidget {
           ),
         ],
       ),
-
-      body: BlocBuilder<BasketCubit, BasketState>(
-        builder: (context, state) {
-          if (state is BasketLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (state is BasketEmpty || state is BasketInitial) {
-            return const Center(child: EmptyFavoritesScreen());
-          }
-
-          if (state is BasketLoaded) {
-            return GridView.builder(
-              padding: const EdgeInsets.all(12),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 12,
-                childAspectRatio: 0.52,
-              ),
-              itemCount: state.items.length,
-              itemBuilder: (context, index) {
-                final item = state.items[index];
-                return BasketItemCard(
-                  item: item,
-                  onRemove: () =>
-                      context.read<BasketCubit>().removeItem(item.id),
-                );
-              },
-            );
-          }
-
-          return const Center(child: Text('Ошибка загрузки'));
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await context.read<BasketCubit>().loadBasket();
         },
+        child: BlocBuilder<BasketCubit, BasketState>(
+          builder: (context, state) {
+            if (state is BasketLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (state is BasketEmpty || state is BasketInitial) {
+              // Для pull-to-refresh нужен scrollable widget даже когда пусто
+              return const CustomScrollView(
+                slivers: [
+                  SliverFillRemaining(
+                    child: Center(child: EmptyFavoritesScreen()),
+                  ),
+                ],
+              );
+            }
+
+            if (state is BasketLoaded) {
+              return GridView.builder(
+                padding: const EdgeInsets.all(12),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 16,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 0.52,
+                ),
+                itemCount: state.items.length,
+                itemBuilder: (context, index) {
+                  final item = state.items[index];
+                  return BasketItemCard(
+                    item: item,
+                    onRemove: () =>
+                        context.read<BasketCubit>().removeItem(item.id),
+                  );
+                },
+              );
+            }
+
+            return const Center(child: Text('Ошибка загрузки'));
+          },
+        ),
       ),
     );
   }

@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/core/theme/app_text_styles.dart';
 
+import '../onboard_prefs.dart';
+
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -18,9 +20,17 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
 
-    Timer(Duration(seconds: 3), () {
+    Timer(Duration(seconds: 3), () async {
       if (!mounted) return;
-      context.go('/onboarding');
+
+      bool isOnboardingCompleted =
+          await OnboardingPreferences.isOnboardingCompleted();
+
+      if (isOnboardingCompleted) {
+        context.go('/main_nav_bar');
+      } else {
+        context.go('/onboarding');
+      }
     });
   }
 

@@ -78,6 +78,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final response = await remote.login(model);
 
     await local.saveToken(response.access);
+    await local.saveRefreshToken(response.refresh);
 
     return response;
   }
