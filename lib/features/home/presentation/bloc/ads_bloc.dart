@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/ad_entity.dart';
@@ -23,23 +25,24 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
           final ads = await getAds();
           emit(AdsState.ready(ads));
         } catch (_) {
-          emit(const AdsState.error('Ошибка загрузки'));
+          emit(const AdsState.error('Наверное, у вас проблема с связью'));
         }
       },
 
       favoriteToggled: (adId) async {
         final currentAds = state.whenOrNull(ready: (ads) => ads);
         if (currentAds == null) return;
-
+        log("currentAds: ${currentAds.first.isFavorite}");
         final index = currentAds.indexWhere((ad) => ad.id == adId);
         if (index == -1) return;
 
         final oldAd = currentAds[index];
+        log("oldAd: ${oldAd.isFavorite}");
         final newIsFavorite = !oldAd.isFavorite;
 
         final optimistic = List<AdEntity>.from(currentAds);
         optimistic[index] = oldAd.copyWith(isFavorite: newIsFavorite);
-
+        log("optimistic: ${optimistic.first.isFavorite}");
         emit(AdsState.ready(optimistic));
 
         try {

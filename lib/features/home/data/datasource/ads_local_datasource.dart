@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class AdsLocalDataSource {
-  Future<Set<String>> getFavoriteIds();
+  Future<Set<int>> getFavoriteIds();
   Future<void> toggleFavorite(int adId);
 }
 
@@ -9,9 +9,10 @@ class AdsLocalDataSourceImpl implements AdsLocalDataSource {
   static const _key = 'favorite_ads';
 
   @override
-  Future<Set<String>> getFavoriteIds() async {
+  Future<Set<int>> getFavoriteIds() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getStringList(_key)?.toSet() ?? {};
+    final list = prefs.getStringList(_key) ?? [];
+    return list.map(int.parse).toSet();
   }
 
   @override
@@ -19,11 +20,12 @@ class AdsLocalDataSourceImpl implements AdsLocalDataSource {
     final prefs = await SharedPreferences.getInstance();
     final favorites = prefs.getStringList(_key)?.toSet() ?? {};
 
-    if (favorites.contains(adId)) {
-      favorites.remove(adId);
+    final id = adId.toString();
+
+    if (favorites.contains(id)) {
+      favorites.remove(id);
     } else {
-      //todo favorites.add(adId);
-      favorites.add(adId.toString());
+      favorites.add(id);
     }
 
     await prefs.setStringList(_key, favorites.toList());

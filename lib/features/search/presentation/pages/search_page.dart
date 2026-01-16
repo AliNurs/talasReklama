@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_cubit.dart';
 import 'package:talas_jarnama/features/search/presentation/cubit/search_state.dart';
 import 'package:talas_jarnama/features/search/presentation/widgets/search_empty.dart';
@@ -61,7 +62,7 @@ class SearchPage extends StatelessWidget {
             body: BlocBuilder<SearchCubit, SearchState>(
               builder: (context, state) {
                 if (state is SearchLoading) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const AppLoader();
                 }
 
                 if (state is SearchInitial) {

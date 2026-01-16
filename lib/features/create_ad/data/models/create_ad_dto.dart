@@ -13,6 +13,7 @@ abstract class CreateAdDto with _$CreateAdDto {
     required String price,
     required int category,
     required String location,
+
     @JsonKey(name: 'images') required List<String> imagePaths,
   }) = _CreateAdDto;
 

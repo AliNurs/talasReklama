@@ -1,13 +1,14 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_state.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_button.dart';
 import 'package:talas_jarnama/features/auth/presentation/widgets/custom_text_field.dart';
+
+import '../../../../basket/presentation/pages/basket_page.dart';
 
 class EntryPage extends StatefulWidget {
   const EntryPage({super.key});
@@ -72,7 +73,6 @@ class _EntryPageState extends State<EntryPage> {
                         Expanded(
                           child: Stack(
                             children: [
-                          
                               Align(
                                 alignment: Alignment.center,
                                 child: Column(
@@ -100,9 +100,7 @@ class _EntryPageState extends State<EntryPage> {
                               Align(
                                 alignment: Alignment(0, 1),
                                 child: state is AuthLoading
-                                    ? const Center(
-                                        child: CircularProgressIndicator(),
-                                      )
+                                    ? const AppLoader()
                                     : SizedBox(
                                         width: double.infinity,
                                         child: CustomButton(

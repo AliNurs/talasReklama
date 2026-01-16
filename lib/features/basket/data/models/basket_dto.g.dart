@@ -6,16 +6,17 @@ part of 'basket_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_BasketDto _$BasketDtoFromJson(Map<String, dynamic> json) => _BasketDto(
-  id: (json['id'] as num).toInt(),
-  announcement: BasketAnnouncementDto.fromJson(
-    json['announcement'] as Map<String, dynamic>,
-  ),
-  createdAt: json['created_at'] as String,
-  userId: (json['user_id'] as num).toInt(),
-);
+_$BasketDtoImpl _$$BasketDtoImplFromJson(Map<String, dynamic> json) =>
+    _$BasketDtoImpl(
+      id: (json['id'] as num).toInt(),
+      announcement: BasketAnnouncementDto.fromJson(
+        json['announcement'] as Map<String, dynamic>,
+      ),
+      createdAt: json['created_at'] as String,
+      userId: (json['user_id'] as num).toInt(),
+    );
 
-Map<String, dynamic> _$BasketDtoToJson(_BasketDto instance) =>
+Map<String, dynamic> _$$BasketDtoImplToJson(_$BasketDtoImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'announcement': instance.announcement,
@@ -23,9 +24,9 @@ Map<String, dynamic> _$BasketDtoToJson(_BasketDto instance) =>
       'user_id': instance.userId,
     };
 
-_BasketAnnouncementDto _$BasketAnnouncementDtoFromJson(
+_$BasketAnnouncementDtoImpl _$$BasketAnnouncementDtoImplFromJson(
   Map<String, dynamic> json,
-) => _BasketAnnouncementDto(
+) => _$BasketAnnouncementDtoImpl(
   id: (json['id'] as num).toInt(),
   title: json['title'] as String,
   description: json['description'] as String,
@@ -39,8 +40,8 @@ _BasketAnnouncementDto _$BasketAnnouncementDtoFromJson(
   user: BasketUserDto.fromJson(json['user'] as Map<String, dynamic>),
 );
 
-Map<String, dynamic> _$BasketAnnouncementDtoToJson(
-  _BasketAnnouncementDto instance,
+Map<String, dynamic> _$$BasketAnnouncementDtoImplToJson(
+  _$BasketAnnouncementDtoImpl instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'title': instance.title,
@@ -55,15 +56,15 @@ Map<String, dynamic> _$BasketAnnouncementDtoToJson(
   'user': instance.user,
 };
 
-_BasketUserDto _$BasketUserDtoFromJson(Map<String, dynamic> json) =>
-    _BasketUserDto(
+_$BasketUserDtoImpl _$$BasketUserDtoImplFromJson(Map<String, dynamic> json) =>
+    _$BasketUserDtoImpl(
       id: (json['id'] as num).toInt(),
       phone: json['phone'] as String?,
       avatar: json['avatar'] as String?,
       tgUsername: json['tg_username'] as String?,
     );
 
-Map<String, dynamic> _$BasketUserDtoToJson(_BasketUserDto instance) =>
+Map<String, dynamic> _$$BasketUserDtoImplToJson(_$BasketUserDtoImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'phone': instance.phone,

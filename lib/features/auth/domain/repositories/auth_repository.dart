@@ -6,7 +6,7 @@ import 'package:talas_jarnama/features/auth/domain/entities/register/send_code_e
 import 'package:talas_jarnama/features/auth/domain/entities/register/verify_code_entity.dart';
 
 abstract class AuthRepository {
-  Future<void> register(RegisterEntity entity);
+  Future<LoginResponseEntity> register(RegisterEntity entity);
 
   Future<void> logout();
   Future<void> sendCode(SendCodeEntity entity);

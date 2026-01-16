@@ -3,7 +3,6 @@
 // import 'package:talas_jarnama/core/theme/app_colors.dart';
 // import 'package:talas_jarnama/features/favorites/presentation/pages/empty_favorite_page.dart';
 // import 'package:talas_jarnama/features/favorites/presentation/widgets/alert_button.dart';
-// import 'package:talas_jarnama/features/favorites/presentation/widgets/build_grid.dart';
 
 // class FavoritePage extends StatelessWidget {
 //   const FavoritePage({super.key});

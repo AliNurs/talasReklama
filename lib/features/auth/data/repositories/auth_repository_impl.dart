@@ -45,7 +45,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> register(RegisterEntity entity) async {
+  Future<LoginResponseEntity> register(RegisterEntity entity) async {
     final model = AuthRegisterModel(
       phone: entity.phone,
       password: entity.password,
@@ -53,7 +53,12 @@ class AuthRepositoryImpl implements AuthRepository {
       lastName: entity.lastName,
     );
 
-    await authRemote.register(model);
+    final response = await authRemote.register(model);
+
+    await local.saveToken(response.access);
+    await local.saveRefreshToken(response.refresh);
+
+    return response;
   }
 
   @override

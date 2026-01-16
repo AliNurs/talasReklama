@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +32,10 @@ class _RegisterSendCodeState extends State<RegisterSendCode> {
   void startTimer() {
     timer?.cancel();
     timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
       if (seconds == 0) {
         t.cancel();
       } else {
@@ -44,8 +49,12 @@ class _RegisterSendCodeState extends State<RegisterSendCode> {
   @override
   void dispose() {
     timer?.cancel();
-    pinController.dispose();
     errorController.close();
+    try {
+      pinController.dispose();
+    } catch (e) {
+      debugPrint('Error disposing pinController: $e');
+    }
     super.dispose();
   }
 
@@ -53,12 +62,13 @@ class _RegisterSendCodeState extends State<RegisterSendCode> {
   Widget build(BuildContext context) {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) async {
+        if (!mounted) return;
+
         if (state is AuthCodeVerified) {
-          final phone = await sl<AuthLocalDataSource>().getPhone();
           context.read<AuthCubit>().completeRegistration();
         }
 
-        if (state is AuthRegistered) {
+        if (state is AuthLoggedIn) {
           context.go('/main_nav_bar');
         }
 
@@ -142,11 +152,14 @@ class _RegisterSendCodeState extends State<RegisterSendCode> {
             GestureDetector(
               onTap: seconds == 0
                   ? () async {
+                      if (!mounted) return;
                       setState(() => seconds = 59);
                       startTimer();
                       pinController.clear();
                       final phone = await sl<AuthLocalDataSource>().getPhone();
-                      context.read<AuthCubit>().sendCode(phone!);
+                      if (mounted && phone != null) {
+                        context.read<AuthCubit>().sendCode(phone);
+                      }
                     }
                   : null,
 

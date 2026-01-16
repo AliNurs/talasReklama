@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/build_images.dart';
 import '../../domain/entities/ad_entity.dart';
@@ -27,13 +25,17 @@ class AdCard extends StatelessWidget {
               children: [
                 AspectRatio(
                   aspectRatio: 0.93,
-                  child: Bounceable(
-                    onTap: () {
-                      context.push('/detail', extra: ad);
-                    },
-                    child: buildImage(
-                      ad.images.isNotEmpty ? ad.images.first : null,
-                    ),
+                  // child: Bounceable(
+                  //   onTap: () {
+                  //     // context.read<AdsBloc>().add(
+                  //     //   AdsEvent.favoriteToggled(ad.id),
+                  //     // );
+                  //     log("InCard SCREEN adId: ${ad.id} ${ad.isFavorite}");
+                  //     context.push('/detail', extra: ad);
+                  //   },
+                  child: buildImage(
+                    ad.images.isNotEmpty ? ad.images.first : null,
+                    // ),
                   ),
                 ),
                 Positioned(top: 10, left: 10, child: widget),

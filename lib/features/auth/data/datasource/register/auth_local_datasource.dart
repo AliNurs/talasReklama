@@ -18,6 +18,7 @@ abstract class AuthLocalDataSource {
   Future<String?> getRefreshToken();
 
   Future<void> clearToken();
+  Future<void> clearRegisterData();
   Future<void> clear();
 }
 
@@ -101,6 +102,13 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
     await prefs.remove(_refreshTokenKey);
+  }
+
+  @override
+  Future<void> clearRegisterData() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_phoneKey);
+    await prefs.remove(_registerKey);
   }
 
   @override

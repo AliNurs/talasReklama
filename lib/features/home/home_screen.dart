@@ -6,6 +6,8 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/app_colors.dart';
+import '../basket/presentation/pages/basket_page.dart';
 import 'presentation/bloc/ads_bloc.dart';
 import 'presentation/bloc/ads_event.dart';
 import 'presentation/bloc/ads_state.dart';
@@ -35,10 +37,12 @@ class AdsPage extends StatelessWidget {
         ],
       ),
       body: RefreshIndicator(
+        backgroundColor: Colors.white,
+        color: AppColors.primary,
         onRefresh: () async {
           final bloc = context.read<AdsBloc>();
           bloc.add(const AdsEvent.started());
-          // Wait for state to be ready or error
+
           await bloc.stream.firstWhere(
             (state) => state.maybeWhen(
               ready: (_) => true,
@@ -50,13 +54,13 @@ class AdsPage extends StatelessWidget {
         child: BlocBuilder<AdsBloc, AdsState>(
           builder: (context, state) {
             return state.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (message) => Center(child: Text(message)),
+              loading: () => const AppLoader(),
+              error: (message) =>
+                  Center(child: Text("Невозможно загрузить объявления")),
               ready: (ads) {
                 if (ads.isEmpty) {
                   return const Center(child: Text('Объявлений пока нет'));
                 }
-
                 return LayoutBuilder(
                   builder: (context, c) {
                     final w = c.maxWidth;
@@ -75,11 +79,12 @@ class AdsPage extends StatelessWidget {
                           crossAxisCount: crossAxisCount,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
-                          childAspectRatio: 0.48,
+                          childAspectRatio: 0.47,
                         ),
                         itemCount: ads.length,
                         itemBuilder: (_, i) {
                           final ad = ads[i];
+                          // log("MainPage LOG ${ad}");
                           return Bounceable(
                             child: DecoratedBox(
                               decoration: BoxDecoration(
@@ -103,8 +108,9 @@ class AdsPage extends StatelessWidget {
                                       AdsEvent.favoriteToggled(ad.id),
                                     );
                                   },
+
                                   child: SvgPicture.asset(
-                                    ad.isFavorite ?? false
+                                    ad.isFavorite
                                         ? 'assets/icons/fav.svg'
                                         : 'assets/icons/unfav.svg',
                                     width: 24,
@@ -114,6 +120,7 @@ class AdsPage extends StatelessWidget {
                               ),
                             ),
                             onTap: () {
+                              log("SCREEN adId: ${ad.id} ${ad.isFavorite}");
                               context.push('/detail', extra: ad);
                             },
                           );

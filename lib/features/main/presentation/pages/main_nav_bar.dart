@@ -160,9 +160,12 @@ class _MainNavBarState extends State<MainNavBar> {
                 ),
               ),
 
-              bottomNavigationBar: CustomBottomBar(
-                currentIndex: _currentIndex,
-                onTap: onItemTapped,
+              bottomNavigationBar: SafeArea(
+                top: false,
+                child: CustomBottomBar(
+                  currentIndex: _currentIndex,
+                  onTap: onItemTapped,
+                ),
               ),
             );
           },

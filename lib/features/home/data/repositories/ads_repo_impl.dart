@@ -12,12 +12,8 @@ class AdsRepositoryImpl implements AdsRepository {
   @override
   Future<List<AdEntity>> getAds() async {
     final remoteAds = await remote.getAds();
-    final favoriteIds = await local.getFavoriteIds();
 
-    return remoteAds.map((dto) {
-      final entity = dto.toEntity();
-      return entity.copyWith(isFavorite: favoriteIds.contains(entity.id));
-    }).toList();
+    return remoteAds.map((dto) => dto.toEntity()).toList();
   }
 
   @override
@@ -27,7 +23,8 @@ class AdsRepositoryImpl implements AdsRepository {
     try {
       await remote.toggleFavoriteRemote(adId, isFavorite);
     } catch (_) {
-      // todo добавить лог / retry позже
+      await local.toggleFavorite(adId);
+      rethrow;
     }
   }
 }

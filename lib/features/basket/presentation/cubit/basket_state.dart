@@ -12,6 +12,12 @@ class BasketLoaded extends BasketState {
   BasketLoaded(this.items);
 }
 
+class BasketRefreshing extends BasketState {
+  final List<BasketEntity> items;
+
+  BasketRefreshing(this.items);
+}
+
 class BasketEmpty extends BasketState {}
 
 class BasketError extends BasketState {

@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talas_jarnama/core/theme/app_colors.dart';
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
+import 'package:talas_jarnama/features/details/presentation/pages/details_page.dart';
 import 'package:talas_jarnama/features/main/presentation/pages/main_nav_bar.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/my_ads_cubit.dart';
 import 'package:talas_jarnama/features/profile/presentation/bloc/my_ads_state.dart';
@@ -64,6 +66,8 @@ class ProfilePageState extends State<ProfilePage> {
           ),
         ),
         body: RefreshIndicator(
+          color: AppColors.primary,
+          backgroundColor: AppColors.white,
           onRefresh: () async {
             await Future.wait([
               context.read<ProfileCubit>().loadProfile(),
@@ -109,7 +113,34 @@ class ProfilePageState extends State<ProfilePage> {
                       }
 
                       if (state.status == ProfileStatus.error) {
-                        return Center(child: Text(state.error ?? 'Error'));
+                        return Align(
+                          alignment: Alignment.centerLeft,
+                          child: ListTile(
+                            leading: CircleAvatar(
+                              radius: 60,
+                              backgroundColor: AppColors.white,
+
+                              child: Image.asset('assets/icons/person.png'),
+                            ),
+
+                            title: Text(
+                              'Неизвестно',
+                              style: const TextStyle(
+                                color: AppColors.black,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'Неизвестно',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        );
+                        ;
                       }
 
                       if (state.status == ProfileStatus.success) {
@@ -127,7 +158,7 @@ class ProfilePageState extends State<ProfilePage> {
                             Column(
                               children: [
                                 Text(
-                                  profile.username.isNotEmpty
+                                  profile.firstName.isNotEmpty
                                       ? profile.firstName
                                       : 'Без имени',
                                   style: const TextStyle(
@@ -205,13 +236,11 @@ class ProfilePageState extends State<ProfilePage> {
                   BlocBuilder<MyAdsCubit, MyAdsState>(
                     builder: (context, state) {
                       if (state.status == MyAdsStatus.loading) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const AppLoader();
                       }
 
                       if (state.status == MyAdsStatus.error) {
-                        return Center(
-                          child: Text(state.errorMessage ?? 'Error'),
-                        );
+                        return NoAnnouncementWidget();
                       }
 
                       if (state.status == MyAdsStatus.empty) {
@@ -221,13 +250,18 @@ class ProfilePageState extends State<ProfilePage> {
                       if (state.status == MyAdsStatus.success) {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            const Text(
-                              "Ваши объявления",
-                              style: TextStyle(
-                                color: AppColors.black,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: const Text(
+                                "Ваши объявления",
+                                textAlign: TextAlign.left,
+                                style: TextStyle(
+                                  color: AppColors.black,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -236,7 +270,19 @@ class ProfilePageState extends State<ProfilePage> {
                               physics: const NeverScrollableScrollPhysics(),
                               itemCount: state.ads.length,
                               itemBuilder: (context, index) {
-                                return AnnoucementWidget(ad: state.ads[index]);
+                                final ad = state.ads[index];
+                                return AnnoucementWidget(
+                                  ad: ad,
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            DetailsPage(adId: ad.id),
+                                      ),
+                                    );
+                                  },
+                                );
                               },
                             ),
                           ],

@@ -144,9 +144,10 @@ class AuthCubit extends Cubit<AuthState> {
       }
 
       await registerUsecase(register);
-      await sl<AuthLocalDataSource>().clear();
+      await sl<AuthLocalDataSource>().clearRegisterData();
 
-      emit(AuthRegistered());
+      emit(AuthLoggedIn());
+      await deviceCubit.initDeviceRegistration();
     } on DioException catch (e) {
       final error = e.response?.data;
       if (error is Map && error['phone'] != null) {

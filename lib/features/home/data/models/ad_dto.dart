@@ -13,6 +13,7 @@ class AdDto {
   final List<String> images;
   final int imageCount;
   final UserDto user;
+  final bool isFavorite;
 
   AdDto({
     required this.id,
@@ -27,6 +28,7 @@ class AdDto {
     required this.images,
     required this.imageCount,
     required this.user,
+    required this.isFavorite,
   });
 
   factory AdDto.fromJson(Map<String, dynamic> json) {
@@ -43,6 +45,7 @@ class AdDto {
       createdAt: DateTime.parse(json['created_at']),
       imageCount: json['image_count'] ?? 0,
       user: UserDto.fromJson(json['user']),
+      isFavorite: json['is_favorited'] ?? false,
     );
   }
 
@@ -60,7 +63,7 @@ class AdDto {
       images: images,
       imageCount: imageCount,
       user: user.toEntity(),
-      isFavorite: true,
+      isFavorite: isFavorite,
     );
   }
 }

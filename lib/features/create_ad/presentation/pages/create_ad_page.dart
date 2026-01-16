@@ -13,6 +13,8 @@ import 'package:talas_jarnama/features/create_ad/presentation/widgets/photo_pick
 import 'package:talas_jarnama/features/create_ad/presentation/widgets/price_section.dart';
 import 'package:talas_jarnama/injection_container.dart' as di;
 
+import '../../../basket/presentation/pages/basket_page.dart';
+
 class CreateAdPage extends StatelessWidget {
   const CreateAdPage({super.key});
 
@@ -78,7 +80,7 @@ class CreateAdPage extends StatelessWidget {
           },
           builder: (context, state) {
             if (state is CreateAdLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const AppLoader();
             }
 
             final ad = (state is CreateAdInitial)

@@ -15,6 +15,7 @@ class AdsRemoteDataSourceImpl implements AdsRemoteDataSource {
   @override
   Future<List<AdDto>> getAds() async {
     final token = await localDataSource.getToken();
+    log("AdsRemoteDataSourceImpl token: $token");
     final endpoint = (token != null && token.isNotEmpty)
         ? '/api/ads/logined/'
         : '/api/ads/';
@@ -27,9 +28,10 @@ class AdsRemoteDataSourceImpl implements AdsRemoteDataSource {
 
     final List<dynamic> list = response.data as List<dynamic>;
 
-    final List<AdDto> data = list
-        .map((e) => AdDto.fromJson(e as Map<String, dynamic>))
-        .toList();
+    final List<AdDto> data = list.map((e) {
+      // log("MainPage LOG ${e}");
+      return AdDto.fromJson(e as Map<String, dynamic>);
+    }).toList();
 
     return data;
   }

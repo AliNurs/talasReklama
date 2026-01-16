@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 
 Widget buildImage(String? url) {
   if (url == null || url.isEmpty) {
@@ -9,7 +10,7 @@ Widget buildImage(String? url) {
   return CachedNetworkImage(
     imageUrl: url,
     fit: BoxFit.cover,
-    placeholder: (_, __) => const Center(child: CircularProgressIndicator()),
+    placeholder: (_, __) => const AppLoader(),
     errorWidget: (_, __, ___) => const Icon(Icons.image_not_supported),
   );
 }
