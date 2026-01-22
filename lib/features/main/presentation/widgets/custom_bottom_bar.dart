@@ -22,7 +22,7 @@ class CustomBottomBar extends StatelessWidget {
       child: CustomPaint(
         painter: MyShape(),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -41,7 +41,7 @@ class CustomBottomBar extends StatelessWidget {
                 onTap: onTap,
               ),
 
-              const SizedBox(width: 40),
+              const SizedBox(width: 50),
 
               NavIcon(
                 icon: 'assets/icons/chat.svg',

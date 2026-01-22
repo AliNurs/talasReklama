@@ -3,53 +3,56 @@ import 'package:image_picker/image_picker.dart';
 import 'package:talas_jarnama/features/create_ad/domain/entities/create_ad_entity.dart';
 
 import '../../../search/domain/entities/filter_entity.dart';
+import '../../../search/domain/usecases/get_categories_usecase.dart';
 import '../../domain/usecases/create_ad_usecase.dart';
 import 'create_ad_state.dart';
 
 class CreateAdCubit extends Cubit<CreateAdState> {
   final CreateAdUseCase createAdUseCase;
+  final GetCategoriesUseCase getCategoriesUseCase;
   final ImagePicker _picker = ImagePicker();
 
-  final List<CategoryEntity> _allCategories = [
-    CategoryEntity(id: 1, name: 'Транспорт'),
-    CategoryEntity(id: 2, name: 'Недвижимость'),
-    CategoryEntity(id: 3, name: 'Мебель'),
-    CategoryEntity(id: 4, name: 'Электроника'),
-    CategoryEntity(id: 5, name: 'Одежда и обувь'),
-    CategoryEntity(id: 6, name: 'Услуги'),
-  ];
+  List<CategoryEntity> _allCategories = [];
 
   CreateAdEntity? _lastAdBeforeFilter;
 
-  CreateAdCubit({required this.createAdUseCase})
-    : super(const CreateAdInitial(CreateAdEntity()));
+  CreateAdCubit({
+    required this.createAdUseCase,
+    required this.getCategoriesUseCase,
+  }) : super(const CreateAdInitial(CreateAdEntity())) {
+    _loadCategories();
+  }
+
+  Future<void> _loadCategories() async {
+    try {
+      _allCategories = await getCategoriesUseCase();
+    } catch (e) {
+      // Можно добавить логику обработки ошибки загрузки категорий
+    }
+  }
 
   void updateTitle(String title) {
-    if (state is CreateAdInitial) {
-      final current = (state as CreateAdInitial).ad;
-      emit(CreateAdInitial(current.copyWith(title: title)));
-    }
+    final current = state.ad;
+    emit(CreateAdInitial(current.copyWith(title: title)));
   }
 
   void updateDescription(String description) {
-    if (state is CreateAdInitial) {
-      final current = (state as CreateAdInitial).ad;
-      emit(CreateAdInitial(current.copyWith(description: description)));
-    }
+    final current = state.ad;
+    emit(CreateAdInitial(current.copyWith(description: description)));
   }
 
   void updatePrice(String price) {
-    if (state is CreateAdInitial) {
-      final current = (state as CreateAdInitial).ad;
-      emit(
-        CreateAdInitial(current.copyWith(price: price, isNegotiable: false)),
-      );
-    }
+    final current = state.ad;
+    emit(CreateAdInitial(current.copyWith(price: price, isNegotiable: false)));
   }
 
-  void openCategorySelector() {
-    final currentAd = (state as CreateAdInitial).ad;
+  Future<void> openCategorySelector() async {
+    final currentAd = state.ad;
     _lastAdBeforeFilter = currentAd;
+
+    if (_allCategories.isEmpty) {
+      await _loadCategories();
+    }
 
     final categoriesWithSelection = _allCategories.map((cat) {
       return cat.copyWith(isSelected: currentAd.category?.id == cat.id);
@@ -57,6 +60,7 @@ class CreateAdCubit extends Cubit<CreateAdState> {
 
     emit(
       CreateAdCategorySelectorOpen(
+        currentAd,
         categoriesWithSelection,
         categoriesWithSelection.where((c) => c.isSelected).length,
       ),
@@ -77,7 +81,7 @@ class CreateAdCubit extends Cubit<CreateAdState> {
 
       final selectedCount = updated.where((c) => c.isSelected).length;
 
-      emit(CreateAdCategorySelectorOpen(updated, selectedCount));
+      emit(CreateAdCategorySelectorOpen(state.ad, updated, selectedCount));
     }
   }
 
@@ -89,7 +93,7 @@ class CreateAdCubit extends Cubit<CreateAdState> {
         orElse: () => CategoryEntity(id: 0, name: ''),
       );
 
-      final prevAd = _lastAdBeforeFilter ?? const CreateAdEntity();
+      final prevAd = _lastAdBeforeFilter ?? state.ad;
 
       emit(
         CreateAdInitial(
@@ -104,8 +108,7 @@ class CreateAdCubit extends Cubit<CreateAdState> {
   void openPhotoPicker() {}
 
   Future<void> pickFromCamera() async {
-    if (state is! CreateAdInitial) return;
-    final current = (state as CreateAdInitial).ad;
+    final current = state.ad;
     if (current.imagePaths.length >= 5) return;
 
     final XFile? picked = await _picker.pickImage(
@@ -124,8 +127,7 @@ class CreateAdCubit extends Cubit<CreateAdState> {
   }
 
   Future<void> pickFromGallery() async {
-    if (state is! CreateAdInitial) return;
-    final current = (state as CreateAdInitial).ad;
+    final current = state.ad;
 
     final picked = await _picker.pickMultiImage();
     if (picked.isNotEmpty) {
@@ -153,39 +155,39 @@ class CreateAdCubit extends Cubit<CreateAdState> {
   }
 
   void updatePhotos(List<String> paths) {
-    if (state is CreateAdInitial) {
-      final current = (state as CreateAdInitial).ad;
-      emit(
-        CreateAdInitial(current.copyWith(imagePaths: paths.take(5).toList())),
-      );
-    }
+    final current = state.ad;
+    emit(CreateAdInitial(current.copyWith(imagePaths: paths.take(5).toList())));
   }
 
   void removeImage(int index) {
-    if (state is CreateAdInitial) {
-      final current = (state as CreateAdInitial).ad;
-      final updated = List<String>.from(current.imagePaths)..removeAt(index);
-      emit(CreateAdInitial(current.copyWith(imagePaths: updated)));
-    }
+    final current = state.ad;
+    final updated = List<String>.from(current.imagePaths)..removeAt(index);
+    emit(CreateAdInitial(current.copyWith(imagePaths: updated)));
   }
 
   Future<void> publish() async {
-    if (state is! CreateAdInitial) return;
-    final ad = (state as CreateAdInitial).ad;
+    final ad = state.ad;
 
-    if (ad.title.trim().isEmpty ||
-        ad.imagePaths.isEmpty ||
-        ad.category == null) {
+    if (ad.title.trim().isEmpty) {
+      emit(CreateAdError(ad, 'Введите заголовок'));
+      return;
+    }
+    if (ad.imagePaths.isEmpty) {
+      emit(CreateAdError(ad, 'Добавьте хотя бы одно фото'));
+      return;
+    }
+    if (ad.category == null) {
+      emit(CreateAdError(ad, 'Выберите категорию'));
       return;
     }
 
-    emit(const CreateAdLoading());
+    emit(CreateAdLoading(ad));
 
     try {
       await createAdUseCase(ad);
-      emit(const CreateAdSuccess());
+      emit(CreateAdSuccess(ad));
     } catch (e) {
-      emit(CreateAdError(e.toString()));
+      emit(CreateAdError(ad, e.toString()));
     }
   }
 }

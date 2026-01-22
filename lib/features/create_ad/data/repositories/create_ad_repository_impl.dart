@@ -16,6 +16,7 @@ class CreateAdRepositoryImpl implements CreateAdRepository {
       price: entity.price,
       categoryId: entity.category?.id ?? 0,
       location: entity.location,
+      isNegotiable: entity.isNegotiable,
     );
 
     await remoteDataSource.createAd(request, entity.imagePaths);

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:talas_jarnama/core/constants/api_constants.dart';
 import 'package:talas_jarnama/core/error/exceptions.dart';
+import 'package:talas_jarnama/core/network/api_constants.dart';
 import 'package:talas_jarnama/features/auth/data/models/device/device_model.dart';
 
 abstract class DeviceRemoteDataSource {
@@ -17,7 +17,7 @@ class DeviceRemoteDataSourceImpl implements DeviceRemoteDataSource {
   Future<void> registerDevice(DeviceModel device) async {
     try {
       final response = await dio.post(
-        '${ApiConstants.deviceBaseUrl}register/',
+        '${ApiConstant.deviceBaseUrl}register/',
         data: device.toJson(),
 
         options: Options(contentType: Headers.jsonContentType),
@@ -42,7 +42,7 @@ class DeviceRemoteDataSourceImpl implements DeviceRemoteDataSource {
   Future<void> unregisterDevice(String token) async {
     try {
       final response = await dio.delete(
-        '${ApiConstants.deviceBaseUrl}unregister/', // Константаны колдондук
+        '${ApiConstant.deviceBaseUrl}unregister/', // Константаны колдондук
         data: {'token': token},
 
         options: Options(contentType: Headers.jsonContentType),

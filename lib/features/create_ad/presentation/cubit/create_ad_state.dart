@@ -4,50 +4,44 @@ import '../../../search/domain/entities/filter_entity.dart';
 import '../../domain/entities/create_ad_entity.dart';
 
 abstract class CreateAdState extends Equatable {
-  const CreateAdState();
-
-  @override
-  List<Object?> get props => [];
-}
-
-class CreateAdInitial extends CreateAdState {
   final CreateAdEntity ad;
-
-  const CreateAdInitial(this.ad);
+  const CreateAdState(this.ad);
 
   @override
   List<Object?> get props => [ad];
+}
+
+class CreateAdInitial extends CreateAdState {
+  const CreateAdInitial(super.ad);
 }
 
 class CreateAdCategorySelectorOpen extends CreateAdState {
   final List<CategoryEntity> categories;
   final int selectedCount;
 
-  const CreateAdCategorySelectorOpen(this.categories, this.selectedCount);
+  const CreateAdCategorySelectorOpen(
+    super.ad,
+    this.categories,
+    this.selectedCount,
+  );
 
   @override
-  List<Object?> get props => [categories, selectedCount];
+  List<Object?> get props => [ad, categories, selectedCount];
 }
 
 class CreateAdLoading extends CreateAdState {
-  const CreateAdLoading();
-
-  @override
-  List<Object?> get props => [];
+  const CreateAdLoading(super.ad);
 }
 
 class CreateAdSuccess extends CreateAdState {
-  const CreateAdSuccess();
-
-  @override
-  List<Object?> get props => [];
+  const CreateAdSuccess(super.ad);
 }
 
 class CreateAdError extends CreateAdState {
   final String message;
 
-  const CreateAdError(this.message);
+  const CreateAdError(super.ad, this.message);
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [ad, message];
 }

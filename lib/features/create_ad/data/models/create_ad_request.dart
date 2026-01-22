@@ -4,6 +4,7 @@ class CreateAdRequest {
   final String price;
   final int categoryId;
   final String location;
+  final bool isNegotiable;
 
   CreateAdRequest({
     required this.title,
@@ -11,6 +12,7 @@ class CreateAdRequest {
     required this.price,
     required this.categoryId,
     this.location = '',
+    this.isNegotiable = false,
   });
 
   Map<String, dynamic> toJson() {
@@ -20,6 +22,7 @@ class CreateAdRequest {
       'price': price,
       'category': categoryId,
       'location': location,
+      'is_negotiable': isNegotiable,
     };
   }
 }

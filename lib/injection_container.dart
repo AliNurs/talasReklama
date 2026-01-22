@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
-import 'package:talas_jarnama/core/constants/api_constants.dart';
+import 'package:talas_jarnama/core/network/api_constants.dart';
 import 'package:talas_jarnama/core/network/auth_interceptor.dart';
 import 'package:talas_jarnama/core/services/image_compres_service.dart';
 import 'package:talas_jarnama/core/services/push/notification_service.dart';
@@ -99,7 +99,8 @@ Future<void> init() async {
   sl.registerLazySingleton<Dio>(() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: ApiConstants.baseUrl,
+        // baseUrl: ApiConstants.baseUrl,
+        baseUrl: ApiConstant.baseUrl,
         connectTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
       ),
@@ -109,7 +110,7 @@ Future<void> init() async {
     dio.interceptors.add(
       AuthInterceptor(
         localDataSource: sl<AuthLocalDataSource>(),
-        baseUrl: ApiConstants.baseUrl,
+        baseUrl: ApiConstant.baseUrl,
       ),
     );
 
@@ -322,7 +323,10 @@ Future<void> init() async {
 
   // Cubit
   sl.registerFactory(
-    () => CreateAdCubit(createAdUseCase: sl<CreateAdUseCase>()),
+    () => CreateAdCubit(
+      createAdUseCase: sl<CreateAdUseCase>(),
+      getCategoriesUseCase: sl<GetCategoriesUseCase>(),
+    ),
   );
 
   // ================= Details Feature =================

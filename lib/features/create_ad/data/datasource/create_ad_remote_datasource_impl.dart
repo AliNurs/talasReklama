@@ -45,18 +45,7 @@ class CreateAdRemoteDataSourceImpl implements CreateAdRemoteDataSource {
         );
       }
 
-      final token = await localDataSource.getToken();
-      final options = token != null
-          ? Options(headers: {'Authorization': 'Bearer $token'})
-          : null;
-
-      if (token != null) {
-        log("Adding token to request: Bearer $token");
-      } else {
-        log("No token found");
-      }
-
-      await dio.post('api/ads/create/', data: formData, options: options);
+      await dio.post('api/ads/create/', data: formData);
     } on DioException catch (e) {
       log("DioException: ${e.message}");
       log("Response Status: ${e.response?.statusCode}");

@@ -1,4 +1,8 @@
 class ApiConstant {
+  static const String baseUrl = 'https://talasreklama.com/';
+  // static const String baseUrl = 'https://www.talasreklama.com/';
+
+  static const String deviceBaseUrl = '${baseUrl}phone/devices/';
   static const domain = 'https://www.talasreklama.com';
   static get login => '/auth/login/';
   static get register => '/auth/register/';
