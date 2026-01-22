@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:talas_jarnama/core/constants/api_constants.dart';
 import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
@@ -13,7 +14,6 @@ import 'package:talas_jarnama/features/details/presentation/widgets/image_carous
 import 'package:talas_jarnama/features/details/presentation/widgets/price_and_heart.dart';
 import 'package:talas_jarnama/features/details/presentation/widgets/user_contacts_card.dart';
 import 'package:talas_jarnama/features/details/presentation/widgets/user_widget.dart';
-import 'package:talas_jarnama/features/favorites/presentation/widgets/contact_button.dart';
 import 'package:talas_jarnama/injection_container.dart' as di;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -127,6 +127,21 @@ class _DetailsPageState extends State<DetailsPage> {
           onTap: () => _launchUrl('tg://resolve?domain=username'),
         ),
       ],
+    );
+  }
+}
+
+class ContactButton extends StatelessWidget {
+  final String iconPath;
+  final VoidCallback onTap;
+
+  const ContactButton({super.key, required this.iconPath, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: SvgPicture.asset(iconPath, width: 20, height: 20),
     );
   }
 }

@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:developer';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/ad_entity.dart';
@@ -24,8 +26,10 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
           emit(const AdsState.loading());
           final ads = await getAds();
           emit(AdsState.ready(ads));
-        } catch (_) {
-          emit(const AdsState.error('Наверное, у вас проблема с связью'));
+        } catch (e, s) {
+          final message = _mapErrorToMessage(e);
+
+          emit(AdsState.error(message));
         }
       },
 
@@ -52,5 +56,17 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
         }
       },
     );
+  }
+
+  String _mapErrorToMessage(Object error) {
+    if (error is DioException) {
+      return error.response?.data?['detail'] ?? error.message ?? 'Ошибка сети';
+    }
+
+    if (error is TimeoutException) {
+      return 'Превышено время ожидания';
+    }
+
+    return 'Неизвестная ошибка';
   }
 }

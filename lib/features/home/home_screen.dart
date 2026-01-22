@@ -55,8 +55,12 @@ class AdsPage extends StatelessWidget {
           builder: (context, state) {
             return state.when(
               loading: () => const AppLoader(),
-              error: (message) =>
-                  Center(child: Text("Невозможно загрузить объявления")),
+              error: (message) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Center(
+                  child: Text("Невозможно загрузить объявления, ${message}"),
+                ),
+              ),
               ready: (ads) {
                 if (ads.isEmpty) {
                   return const Center(child: Text('Объявлений пока нет'));

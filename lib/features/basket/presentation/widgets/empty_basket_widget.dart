@@ -24,7 +24,7 @@ class EmptyFavoritesScreen extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         const Text(
-          'Сохраняйте товары в «Избранное» и\nследите за их интересом.',
+          'Если вы зарегистрированы, Сохраняйте товары в «Избранное» и\nследите за их интересом.',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'Montserrat',

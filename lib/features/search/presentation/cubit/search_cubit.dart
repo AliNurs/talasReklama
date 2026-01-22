@@ -34,9 +34,7 @@ class SearchCubit extends Cubit<SearchState> {
   Future<void> _loadCategories() async {
     try {
       _allCategories = await getCategoriesUseCase();
-    } catch (e) {
-     
-    }
+    } catch (e) {}
   }
 
   void onSearchChanged(String query) {
@@ -48,9 +46,7 @@ class SearchCubit extends Cubit<SearchState> {
       return;
     }
 
-    if (_currentQuery.length < 3 && _appliedFilters.isEmpty) {
-    
-    }
+    if (_currentQuery.length < 3 && _appliedFilters.isEmpty) {}
 
     _searchDebounce?.cancel();
     _searchDebounce = Timer(const Duration(seconds: 3), () {
@@ -58,10 +54,8 @@ class SearchCubit extends Cubit<SearchState> {
     });
   }
 
-
-
   void _performSearch(String query) async {
-    _searchDebounce?.cancel(); 
+    _searchDebounce?.cancel();
 
     emit(SearchLoading());
 
@@ -69,9 +63,7 @@ class SearchCubit extends Cubit<SearchState> {
         ? _appliedFilters.first.id
         : null;
 
-    log(
-      'REQUEST PARAMS: q=$query, category=$categoryId',
-    ); 
+    log('REQUEST PARAMS: q=$query, category=$categoryId');
 
     try {
       final results = await searchAdsUseCase(
@@ -121,15 +113,14 @@ class SearchCubit extends Cubit<SearchState> {
     }
   }
 
-
   void applyFilter() {
     if (state is SearchFilterOpen) {
-      _searchDebounce?.cancel(); 
+      _searchDebounce?.cancel();
 
       final current = state as SearchFilterOpen;
       _appliedFilters = current.categories.where((c) => c.isSelected).toList();
 
-      _performSearch(_currentQuery); 
+      _performSearch(_currentQuery);
     }
   }
 

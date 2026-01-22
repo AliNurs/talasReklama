@@ -9,22 +9,36 @@ class AuthInterceptor extends Interceptor {
 
   AuthInterceptor({required this.localDataSource, required this.baseUrl});
 
+  bool _isRefreshing = false;
+  final List<Function(String token)> _refreshSubscribers = [];
+
+  void _subscribeTokenRefresh(Function(String token) callback) {
+    _refreshSubscribers.add(callback);
+  }
+
+  void _onRefreshed(String token) {
+    for (final callback in _refreshSubscribers) {
+      callback(token);
+    }
+    _refreshSubscribers.clear();
+  }
+
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    try {
-      final token = await localDataSource.getToken();
-      if (token != null && token.isNotEmpty) {
-        options.headers['Authorization'] = 'Bearer $token';
-        log('🔑 Token added to request: ${options.path}');
-      } else {
-        log('⚠️ No token found for request: ${options.path}');
-      }
-    } catch (e) {
-      log('⚠️ Error getting token: $e');
+    final token = await localDataSource.getToken();
+
+    if (token != null && token.isNotEmpty) {
+      options.headers['Authorization'] = 'Bearer $token';
+      log('🔑 AUTH → ${options.method} ${options.path}');
+    } else {
+      // 🔥 ВАЖНО
+      options.headers.remove('Authorization');
+      log('🌍 PUBLIC → ${options.method} ${options.path}');
     }
+
     return handler.next(options);
   }
 
@@ -33,114 +47,62 @@ class AuthInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    if (err.response?.statusCode == 401) {
-      log('🔄 Token expired (401), attempting refresh...');
-
-      try {
-        final refreshToken = await localDataSource.getRefreshToken();
-        if (refreshToken != null && refreshToken.isNotEmpty) {
-          final refreshDio = Dio(BaseOptions(baseUrl: baseUrl));
-
-          final response = await refreshDio.post(
-            '/auth/refresh/',
-            data: {'refresh': refreshToken},
-          );
-
-          if (response.statusCode == 200) {
-            final newAccessToken = response.data['access'];
-            await localDataSource.saveToken(newAccessToken);
-            log('✅ Token refreshed successfully');
-
-            final opts = err.requestOptions;
-            opts.headers['Authorization'] = 'Bearer $newAccessToken';
-
-            final retryDio = Dio(BaseOptions(baseUrl: baseUrl));
-            final cloneReq = await retryDio.fetch(opts);
-            return handler.resolve(cloneReq);
-          }
-        } else {
-          log('❌ No refresh token available');
-        }
-      } catch (e) {
-        log('❌ Token refresh failed: $e');
-        await localDataSource.clearToken();
-      }
-    }
-
-    return handler.next(err);
-  }
-}
-
-
-
-
-
-/**
-
-
- class AuthInterceptor extends Interceptor {
-  final AuthLocalDataSource localDataSource;
-  final Dio refreshDio;
-
-  bool _isRefreshing = false;
-  Completer<void>? _refreshCompleter;
-
-  AuthInterceptor({required this.localDataSource, required this.refreshDio});
-
-  @override
-  Future<void> onError(
-    DioException err,
-    ErrorInterceptorHandler handler,
-  ) async {
-    // ❗ не трогаем refresh-запрос
-    if (err.requestOptions.path.contains('/auth/refresh')) {
-      return handler.next(err);
-    }
-
     if (err.response?.statusCode != 401) {
       return handler.next(err);
     }
 
+    final refreshToken = await localDataSource.getRefreshToken();
+
+    if (refreshToken == null || refreshToken.isEmpty) {
+      await localDataSource.clearToken();
+      return handler.next(err);
+    }
+
+    // ⛔ если уже идёт refresh — ждём
     if (_isRefreshing) {
-      await _refreshCompleter!.future;
-    } else {
-      _isRefreshing = true;
-      _refreshCompleter = Completer();
+      _subscribeTokenRefresh((token) async {
+        final requestOptions = err.requestOptions;
+        requestOptions.headers['Authorization'] = 'Bearer $token';
 
-      try {
-        await _refreshToken();
-        _refreshCompleter!.complete();
-      } catch (e) {
-        _refreshCompleter!.completeError(e);
-        await localDataSource.clearToken();
-        return handler.next(err);
-      } finally {
-        _isRefreshing = false;
-      }
+        final clone = await Dio(
+          BaseOptions(baseUrl: baseUrl),
+        ).fetch(requestOptions);
+
+        handler.resolve(clone);
+      });
+
+      return;
     }
 
-    final newToken = await localDataSource.getToken();
-    err.requestOptions.headers['Authorization'] = 'Bearer $newToken';
+    _isRefreshing = true;
 
-    return handler.resolve(await refreshDio.fetch(err.requestOptions));
-  }
+    try {
+      final dio = Dio(BaseOptions(baseUrl: baseUrl));
 
-  Future<void> _refreshToken() async {
-    final refresh = await localDataSource.getRefreshToken();
-    if (refresh == null || refresh.isEmpty) {
-      throw Exception('No refresh token');
+      final response = await dio.post(
+        '/auth/refresh/',
+        data: {'refresh': refreshToken},
+      );
+
+      final newToken = response.data['access'] as String;
+
+      await localDataSource.saveToken(newToken);
+
+      _isRefreshing = false;
+      _onRefreshed(newToken);
+
+      final requestOptions = err.requestOptions;
+      requestOptions.headers['Authorization'] = 'Bearer $newToken';
+
+      final retryResponse = await Dio(
+        BaseOptions(baseUrl: baseUrl),
+      ).fetch(requestOptions);
+
+      return handler.resolve(retryResponse);
+    } catch (e) {
+      _isRefreshing = false;
+      await localDataSource.clearToken();
+      return handler.next(err);
     }
-
-    final response = await refreshDio.post(
-      '/auth/refresh/',
-      data: {'refresh': refresh},
-      options: Options(headers: {'Authorization': null}),
-    );
-
-    await localDataSource.saveToken(response.data['access']);
-    await localDataSource.saveRefreshToken(response.data['refresh']);
   }
 }
- 
- 
- */
