@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:talas_jarnama/core/constants/api_costants.dart';
+import 'package:talas_jarnama/core/network/api_constants.dart';
 import 'package:talas_jarnama/features/profile/data/model/my_ad_model.dart';
 import 'package:talas_jarnama/features/profile/data/model/profile_model.dart';
 import 'package:talas_jarnama/features/profile/data/model/update_profile_request.dart';

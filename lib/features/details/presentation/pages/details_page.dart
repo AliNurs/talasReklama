@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:talas_jarnama/core/constants/api_constants.dart';
+import 'package:talas_jarnama/core/network/api_constants.dart';
 import 'package:talas_jarnama/features/basket/presentation/pages/basket_page.dart';
 import 'package:talas_jarnama/features/details/domain/entities/ad_detail_entity.dart';
 import 'package:talas_jarnama/features/details/presentation/bloc/details_bloc.dart';
@@ -35,7 +35,7 @@ class _DetailsPageState extends State<DetailsPage> {
 
   void _shareAd(AdDetailEntity ad) {
     final String text =
-        '${ad.title}\n\nЦена: ${ad.price} сом\n\n${ApiConstants.baseUrl}ads/${ad.id}';
+        '${ad.title}\n\nЦена: ${ad.price} сом\n\n${ApiConstant.baseUrl}ads/${ad.id}';
     Share.share(text);
   }
 

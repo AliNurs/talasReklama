@@ -5,9 +5,6 @@ import 'package:talas_jarnama/features/auth/data/datasource/register/auth_local_
 import 'package:talas_jarnama/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:talas_jarnama/injection_container.dart';
 
-/// Отказоустойчивый интерцептор для обработки авторизации и обновления токенов.
-/// Использует QueuedInterceptor для обеспечения последовательного обновления токенов
-/// и предотвращения множественных запросов на рефреш при параллельных 401 ошибках.
 class AuthInterceptor extends QueuedInterceptor {
   final AuthLocalDataSource localDataSource;
   final String baseUrl;
@@ -37,7 +34,6 @@ class AuthInterceptor extends QueuedInterceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    // Обрабатываем только 401 ошибку (Unauthorized)
     if (err.response?.statusCode != 401) {
       return handler.next(err);
     }
@@ -46,7 +42,6 @@ class AuthInterceptor extends QueuedInterceptor {
 
     final refreshToken = await localDataSource.getRefreshToken();
 
-    // Если рефреш-токена нет, принудительный разлогин
     if (refreshToken == null || refreshToken.isEmpty) {
       log('⚠️ Рефреш-токен отсутствует. Инициация Logout.');
       _performLogout();
@@ -54,8 +49,6 @@ class AuthInterceptor extends QueuedInterceptor {
     }
 
     try {
-      // Создаем отдельный экземпляр Dio для рефреш-запроса,
-      // чтобы избежать зацикливания интерцептора.
       final dioRefresh = Dio(
         BaseOptions(
           baseUrl: baseUrl,
@@ -68,13 +61,11 @@ class AuthInterceptor extends QueuedInterceptor {
         '🔄 Отправка запроса на /auth/refresh/ с токеном: ${refreshToken.substring(0, 10)}...',
       );
 
-      // На основе анализа логов: бэкенд ожидает тело с ключом "refresh"
       final response = await dioRefresh.post(
         '/auth/refresh/',
         data: {'refresh': refreshToken},
       );
 
-      // Backend может прислать новый Refresh Token (Rotation strategy)
       final newAccessToken = response.data['access'] as String?;
       final newRefreshToken = response.data['refresh'] as String?;
 
@@ -82,7 +73,6 @@ class AuthInterceptor extends QueuedInterceptor {
         throw Exception('Новый access-токен не получен');
       }
 
-      // Сохраняем новые токены
       await localDataSource.saveToken(newAccessToken);
       if (newRefreshToken != null) {
         await localDataSource.saveRefreshToken(newRefreshToken);
@@ -91,15 +81,11 @@ class AuthInterceptor extends QueuedInterceptor {
         log('✅ Access-токен обновлен (Rotation: NO)');
       }
 
-      // Переповторяем исходный запрос с новым токеном
       final options = err.requestOptions;
       options.headers['Authorization'] = 'Bearer $newAccessToken';
 
       log('🔁 Повтор исходного запроса: ${options.path}');
 
-      // Используем новый инстанс для повтора или текущий (но без интерцепторов,
-      // чтобы не попасть в бесконечный 401 если новый токен тоже протухший
-      // — хотя это маловероятно для свежего токена)
       final retryResponse = await _retry(options);
       return handler.resolve(retryResponse);
     } on DioException catch (refreshErr) {
@@ -107,7 +93,6 @@ class AuthInterceptor extends QueuedInterceptor {
         '❌ Ошибка при обновлении токена: ${refreshErr.response?.statusCode} ${refreshErr.response?.data}',
       );
 
-      // Если рефреш-токен невалиден (400, 401, 403), разлогиниваем пользователя
       if (refreshErr.response?.statusCode == 400 ||
           refreshErr.response?.statusCode == 401 ||
           refreshErr.response?.statusCode == 403) {
@@ -120,12 +105,9 @@ class AuthInterceptor extends QueuedInterceptor {
     }
   }
 
-  /// Метод для принудительного разлогина и очистки данных
   Future<void> _performLogout() async {
     try {
-      // Очищаем локальное хранилище
       await localDataSource.clear();
-      // Вызываем логаут в Cubit для обновления UI
       if (sl.isRegistered<AuthCubit>()) {
         sl<AuthCubit>().logout();
       }
@@ -134,7 +116,6 @@ class AuthInterceptor extends QueuedInterceptor {
     }
   }
 
-  /// Утилита для повторного выполнения запроса
   Future<Response> _retry(RequestOptions requestOptions) {
     final options = Options(
       method: requestOptions.method,
